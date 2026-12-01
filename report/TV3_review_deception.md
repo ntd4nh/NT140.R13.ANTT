@@ -31,9 +31,9 @@ Mọi khẳng định "đã làm" dưới đây có minh chứng trong repo. Vi�
 
 ### Phần 1 – Nguyên lý deception và telemetry
 
-**Thông điệp:** honeypot là tài nguyên giả. Người dùng hợp lệ không có lý do chạm vào, nên mọi tương tác với nó đều đáng ngờ. Giá trị của honeypot nằm ở **mồi** (làm kẻ tấn công tin là thật) và **telemetry** (dữ liệu ghi được khi họ tương tác).
+**Thông điệp:** honeypot là tài nguyên giả. Người dùng hợp lệ không có lý do chạm vào, nên mọi tương tác với nó đều đáng quan sát và thường đáng ngờ. Dữ liệu lab của nhóm là tương tác mô phỏng do thành viên tạo ra. Giá trị của honeypot nằm ở **mồi** (làm kẻ tấn công tin là thật) và **telemetry** (dữ liệu ghi được khi họ tương tác).
 
-- **Deception dùng để làm gì:** phát hiện với ít báo động giả, làm chậm kẻ tấn công, nghiên cứu hành vi. Đề tài dùng mục đích thứ ba.
+- **Deception dùng để làm gì (theo các lợi ích thường nêu):** phát hiện với ít báo động giả khi tài nguyên giả không có người dùng hợp lệ (nhóm không đo tỉ lệ này), làm chậm kẻ tấn công (giả thuyết), nghiên cứu hành vi. Đề tài dùng mục đích thứ ba.
 - **Mức tương tác:** thấp (chỉ thấy banner, không vào được), trung bình (vào được shell giả lập), cao (vào hệ điều hành thật). Nhóm chọn **trung bình** (Cowrie `backend = shell`): quan sát được lệnh, còn rủi ro thì kiểm soát bằng cách ly ở mức máy ảo.
 - **Telemetry sinh ra từ đâu:** mỗi lớp tương tác tạo một nhóm sự kiện, tất cả cùng mang mã phiên.
 
@@ -83,9 +83,9 @@ Chạy lại: `python -I review/tai_hien/dem_doc_lap.py <thư mục lượt ch�
 | Điểm lộ | Căn cứ | Mức căn cứ |
 | --- | --- | --- |
 | Cấu hình trùng bản mặc định công khai: ai cũng đoán trước được tên máy, banner, nhân | So `cowrie.cfg` với gói Cowrie 3.1.6 | Đã kiểm |
-| Tên máy `svr04`, giá trị mặc định nổi tiếng của Cowrie | `cowrie.cfg:29`; file TTY hiện `labuser@svr04:~$` | Đã kiểm |
-| Banner công bố OpenSSH 9.2p1, nhưng `ssh -V` trong shell giả trả 7.9p1 (bản năm 2018) | `cowrie.cfg:738` và `cowrie.cfg:617` | Đã kiểm trên cấu hình; ghi vào log: dự kiến |
-| `wget` in "connected." rồi treo; `curl -m` không được hỗ trợ | Quan sát của TV1 khi tự kiểm cách ly | Dự kiến tái hiện |
+| Tên máy `svr04`, giá trị mặc định của Cowrie | `cowrie.cfg:29`; file TTY hiện `labuser@svr04:~$` | Đã kiểm |
+| Banner công bố OpenSSH 9.2p1, nhưng `ssh -V` trong shell giả trả 7.9p1 (bản năm 2018) | `cowrie.cfg:738` và `cowrie.cfg:617` | Đã kiểm trên cấu hình; bằng chứng phiên (transcript KB-01 `ssh -v`, TTY/transcript KB-03 `ssh -V`): dự kiến |
+| Với URL dạng IP, `wget` in "connected." rồi treo (máy thật không có tuyến ra ngoài sẽ báo lỗi ngay); `curl -m` không được hỗ trợ | Quan sát của TV1 khi tự kiểm cách ly | Dự kiến tái hiện |
 | Phản hồi khác máy thật; lệnh không được hỗ trợ | So transcript KB-03 với VM-A; đếm `command.failed` | Dự kiến (RUN-01, BG-07) |
 
 **Giới hạn:** người "tấn công" là thành viên nhóm, nên bảng chỉ cho biết điểm nào **có thể** lộ, không đo được kẻ tấn công thật có nhận ra hay không.

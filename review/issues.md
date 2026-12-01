@@ -15,7 +15,7 @@ cp -r evidence/smoke_test/{cowrie.json,cowrie.log,tty,SHA256SUMS} /tmp/tv3/RUN-S
 | ISS-01 | Trung bình | TV2 (+ TV4 cho nhật ký) | `analysis/process_run.py` | Kịch bản chỉ có một dòng nhật ký không khớp được phiên khi δ nhỏ | Mở |
 | ISS-02 | Thấp | TV2 | `analysis/process_run.py` | Báo cáo chất lượng tính phiên chỉ dò cổng là "thiếu trường bắt buộc" | Mở |
 | ISS-03 | Thấp | TV2 | `docs/04_hop_dong_du_lieu.md` | Trạng thái BG-05 trong hợp đồng lỗi thời | Mở |
-| ISS-04 | Thấp | TV1 | `docs/02_so_do_lab.md`, `docs/01_quyet_dinh_pham_vi_cong_cu.md` | Còn chỗ trống và ghi chú "[cần xem trên máy thật]" đã có câu trả lời | TV1 đã sửa, chờ TV3 kiểm lại |
+| ISS-04 | Thấp | TV1 | `docs/02_so_do_lab.md`, `docs/01_quyet_dinh_pham_vi_cong_cu.md` | Còn chỗ trống và ghi chú "[cần xem trên máy thật]" đã có câu trả lời | Đóng (TV3 kiểm lại 2026-12-01) |
 
 ---
 
@@ -60,3 +60,4 @@ cp -r evidence/smoke_test/{cowrie.json,cowrie.log,tty,SHA256SUMS} /tmp/tv3/RUN-S
 - **Thực tế và mong đợi:**
   - `docs/02_so_do_lab.md` mục 1 còn `VMware Workstation <phiên bản>`; mục 8 đã ghi 25H2.
   - `docs/01_quyet_dinh_pham_vi_cong_cu.md` mục 3.5 còn hai ghi chú "[cần xem trên máy thật]". Cả hai đã có câu trả lời: chỉ `[output_jsonlog]` được bật trong `cowrie.cfg` (các mục `enabled = true` duy nhất là `[ssh]`, `[telnet]`, `[output_jsonlog]`), và `[ssh] forwarding = false` (`cowrie.cfg:813`).
+- **Kiểm lại (TV3, 2026-12-01, commit sửa `512bdb8`):** `docs/02_so_do_lab.md` mục 1 đã ghi `VMware Workstation 25H2`; `docs/01_quyet_dinh_pham_vi_cong_cu.md` mục 3.5 đã thay hai ghi chú bằng kết quả kiểm (chỉ `[ssh]`, `[telnet]`, `[output_jsonlog]` bật; `forwarding = false` ở `cowrie.cfg:813`). Ghi chú "cần xem trên máy thật" còn lại ở mục 3.2 (tên file log sau xoay vòng) là phần chưa xác minh `[XM]` của hợp đồng dữ liệu, không thuộc lỗi này. **Đóng.**

@@ -1,28 +1,28 @@
 # Nguyên lý deception và cách honeypot sinh telemetry (WP-13)
 
-**Người viết:** TV3 · **Ngày:** 2026-11-11 · **Trạng thái:** bản ghi chú + quan sát điểm lộ ban đầu; chờ TV4 review, TV1 kiểm tra phần cấu hình (mục 4)
+**Người viết:** TV3 · **Ngày:** 2026-11-11, sửa 2026-12-01 theo review của TV4 (`review/review_TV4_WP-13_deception.md`, V1–V9) · **Trạng thái:** bản ghi chú + quan sát điểm lộ ban đầu; TV4 đã review (đạt có lưu ý), chờ TV1 kiểm tra phần cấu hình (mục 4)
 
 Mọi ví dụ về sự kiện trỏ tới log thật `evidence/smoke_test/cowrie.json` (viết tắt `json:<dòng>`) và cấu hình thật `Implement/lab/cowrie/cowrie.cfg` (viết tắt `cfg:<dòng>`). Phần chưa có trong log của repo ghi **dự kiến**.
 
 ## 1. Deception trong phòng vệ
 
-Deception (đánh lừa) là đặt vào hệ thống những tài nguyên **giả nhưng trông như thật**: một máy chủ, một tài khoản, một file. Người dùng hợp lệ không có lý do chạm vào chúng, nên **mọi tương tác với tài nguyên giả đều đáng ngờ**. Nhờ vậy deception cho ba lợi ích:
+Deception (đánh lừa) là đặt vào hệ thống những tài nguyên **giả nhưng trông như thật**: một máy chủ, một tài khoản, một file. Người dùng hợp lệ không có lý do chạm vào chúng, nên **mọi tương tác với tài nguyên giả đều đáng quan sát và thường đáng ngờ**. Không phải tương tác nào cũng có ý đồ xấu (quét nghiên cứu, cấu hình nhầm); dữ liệu lab của nhóm là tương tác mô phỏng do chính thành viên tạo ra. Các lợi ích thường được nêu của deception:
 
-- **Phát hiện** với tỉ lệ báo động giả thấp: không cần phân biệt lưu lượng tốt/xấu như IDS, vì tài nguyên giả vốn không có lưu lượng tốt.
-- **Làm chậm** kẻ tấn công: thời gian họ dành cho máy giả là thời gian không dành cho máy thật.
+- **Phát hiện** với ít báo động giả, **với điều kiện** tài nguyên giả không có người dùng hợp lệ nào: khi đó không cần phân biệt lưu lượng tốt/xấu như IDS. Đây là cơ chế thường nêu, nhóm không đo tỉ lệ báo động giả; honeypot đặt ngoài Internet vẫn nhận nhiều lưu lượng quét tự động.
+- **Làm chậm** kẻ tấn công (giả thuyết): thời gian họ dành cho máy giả là thời gian không dành cho máy thật.
 - **Nghiên cứu** hành vi: ghi lại kẻ tấn công thử mật khẩu nào, gõ lệnh gì, tải gì về. Đây là mục tiêu của đề tài.
 
-Honeypot là dạng deception phổ biến nhất: một máy hoặc dịch vụ giả, được theo dõi kỹ. Giá trị của nó nằm ở hai thứ: **mồi** (thứ làm kẻ tấn công tin là thật, mục 4) và **telemetry** (dữ liệu ghi được khi họ tương tác, mục 3). Mồi càng giống thật, kẻ tấn công càng ở lâu và telemetry càng nhiều; mồi lộ (mục 5) thì kẻ tấn công rời đi sớm hoặc cố tình cho dữ liệu giả.
+Honeypot là dạng deception phổ biến nhất: một máy hoặc dịch vụ giả, được theo dõi kỹ. Giá trị của nó nằm ở hai thứ: **mồi** (thứ làm kẻ tấn công tin là thật, mục 4) và **telemetry** (dữ liệu ghi được khi họ tương tác, mục 3). Có một **giả thuyết** thường nêu: mồi càng giống thật thì kẻ tấn công càng ở lâu và telemetry càng nhiều; mồi lộ (mục 5) thì họ rời đi sớm hoặc cố tình cho dữ liệu giả. Lab của nhóm không kiểm chứng được giả thuyết này, vì "kẻ tấn công" là thành viên nhóm chạy theo kịch bản.
 
 ## 2. Mức tương tác và đánh đổi
 
 | Mức | Kẻ tấn công được làm gì | Ví dụ | Độ thật | Rủi ro | Công sức |
 | --- | --- | --- | --- | --- | --- |
 | Thấp | Thấy banner, thử đăng nhập; không bao giờ vào được | OpenCanary: SSH luôn từ chối (`docs/01_quyet_dinh_pham_vi_cong_cu.md`, mục 2) | Thấp | Thấp: không có shell | Ít |
-| **Trung bình** | Đăng nhập được vào **shell giả lập**; lệnh do honeypot tự trả lời, không có hệ điều hành thật phía sau | **Cowrie `backend = shell`** (`cfg:124`) – nhóm đang dùng | Trung bình: lệnh phổ biến giống thật, lệnh lạ thì lộ | Trung bình: chỉ lỗi trong chính Cowrie mới chạm được máy thật | Vừa |
-| Cao | Vào **hệ điều hành thật** (VM), honeypot đứng giữa ghi lại | Cowrie chế độ proxy (`[proxy]`, `cfg:364`, nhóm không bật) | Cao | Cao: kẻ tấn công điều khiển máy thật, phải cách ly rất chặt | Nhiều |
+| **Trung bình** | Đăng nhập được vào **shell giả lập**; lệnh do honeypot tự trả lời, không có hệ điều hành thật phía sau | **Cowrie `backend = shell`** (`cfg:124`) – nhóm đang dùng | Trung bình: lệnh phổ biến giống thật, lệnh lạ thì lộ | Trung bình: lỗi trong chính Cowrie; tính năng tải tệp thật (`wget`/`curl`); chuyển tiếp cổng SSH (mặc định bật, lab đã tắt ở `cfg:813`) | Vừa |
+| Cao | Vào **hệ điều hành thật** (VM), honeypot đứng giữa ghi lại | Cowrie chế độ proxy (`[proxy]`, `cfg:359`, nhóm không bật) | Cao | Cao: kẻ tấn công điều khiển máy thật, phải cách ly rất chặt | Nhiều |
 
-Đánh đổi: tăng độ thật thì thu được hành vi sâu hơn nhưng rủi ro bị dùng làm bàn đạp cũng tăng. Nhóm chọn mức trung bình vì đủ để quan sát lệnh (Q2, Q3) mà rủi ro vẫn kiểm soát được bằng cách ly mức VM (`docs/02_so_do_lab.md`, mục 6). Ngay cả ở mức này, Cowrie vẫn **tải file thật** khi gặp `wget`/`curl`, nên cách ly vẫn bắt buộc (`evidence/kiem_tra_cach_ly_TV1.md`).
+Đánh đổi: tăng độ thật thì thu được hành vi sâu hơn nhưng rủi ro bị dùng làm bàn đạp cũng tăng. Nhóm chọn mức trung bình vì đủ để quan sát lệnh (Q2, Q3) mà rủi ro kiểm soát được bằng cách ly mức VM (`docs/02_so_do_lab.md`, mục 6). Căn cứ hiện có là bản tự kiểm của TV1; kiểm tra cách ly độc lập của TV3 (`review/kiem_tra_cach_ly.md`): dự kiến. Ngay cả ở mức này, Cowrie vẫn **tải file thật** khi gặp `wget`/`curl`, nên cách ly vẫn bắt buộc (`evidence/kiem_tra_cach_ly_TV1.md`).
 
 ## 3. Telemetry sinh ra từ đâu
 
@@ -33,7 +33,7 @@ Mỗi lớp tương tác sinh một nhóm sự kiện. Cowrie ghi mỗi sự ki�
 | Mạng | Mở kết nối TCP tới cổng 2222/2223 | `cowrie.session.connect` | `src_ip`, `src_port`, `dst_port`, `protocol` | `json:1` (SSH), `json:2` (Telnet) |
 | Mạng | Đóng kết nối | `cowrie.session.closed` | `duration_ms` | `json:4` (16 ms – chỉ dò cổng), `json:21` (287 ms) |
 | Giao thức SSH | Client gửi chuỗi phiên bản | `cowrie.client.version` | `version` | `json:7`; `json:3` có `version` rỗng vì chỉ mở cổng rồi đóng, không bắt tay SSH |
-| Giao thức SSH | Thỏa thuận thuật toán | `cowrie.client.kex` | `hassh` (vân tay client) | `json:8`, `json:13`: cùng HASSH vì cùng một client OpenSSH 9.6p1 |
+| Giao thức SSH | Thỏa thuận thuật toán | `cowrie.client.kex` | `hassh` (vân tay client) | `json:8`, `json:13`: cùng HASSH, đi cùng cùng chuỗi phiên bản client (`json:7`, `json:12`) và cùng nguồn `.10`. HASSH giống nhau một mình không chứng minh là cùng một máy |
 | Giao thức Telnet | Thỏa thuận tùy chọn Telnet | `cowrie.telnet.option` | – | `json:23` |
 | Xác thực | Thử username/password | `cowrie.login.failed`, `cowrie.login.success` | `username`, `password` | `json:9` (sai), `json:14` (đúng) |
 | Môi trường phiên | Mở terminal, gửi biến môi trường | `cowrie.client.size`, `cowrie.client.var`, `cowrie.session.params` | `name`, `arch` | `json:15`, `json:16`, `json:17` |
@@ -71,9 +71,9 @@ Nguồn: danh sách TV1 gửi (BG-08, `Implement/lab/cowrie/README.md`). TV3 đ�
 | # | Điểm lộ | Căn cứ | Mức căn cứ |
 | --- | --- | --- | --- |
 | L1 | Cấu hình trùng hoàn toàn bản mặc định công khai: ai đọc `cowrie.cfg.dist` trên GitHub cũng biết trước tên máy, banner, kernel | So khớp `cowrie.cfg` với gói 3.1.6 (mục 4) | Đã kiểm |
-| L2 | Tên máy `svr04` là giá trị mặc định nổi tiếng của Cowrie | `cfg:29`, TTY | Đã kiểm |
-| L3 | Hai phiên bản OpenSSH mâu thuẫn: banner 9.2p1 nhưng `ssh -V` trả 7.9p1 (bản năm 2018) | `cfg:738` và `cfg:617`; TV1 thấy cả hai khi chạy thử | Đã kiểm trên cấu hình; **dự kiến** ghi vào log ở KB-03 nếu thêm `ssh -V` |
-| L4 | `wget` in "connected." rồi treo, máy thật báo lỗi ngay | TV1 quan sát (`evidence/kiem_tra_cach_ly_TV1.md`) | Quan sát của TV1, log không thuộc repo; **dự kiến** tái hiện |
+| L2 | Tên máy `svr04` là giá trị mặc định của Cowrie | `cfg:29` (trùng `cowrie.cfg.dist` 3.1.6), TTY | Đã kiểm |
+| L3 | Hai phiên bản OpenSSH mâu thuẫn: banner 9.2p1 nhưng `ssh -V` trả 7.9p1 (bản năm 2018) | `cfg:738` và `cfg:617`; TV1 thấy cả hai khi chạy thử | Đã kiểm trên cấu hình. **Dự kiến** có bằng chứng phiên: banner 9.2p1 trong transcript phía client KB-01 (`ssh -v`), chuỗi 7.9p1 trong file TTY/transcript KB-03 (`ssh -V`). `cowrie.json` chỉ ghi lệnh gõ vào, không ghi đầu ra |
+| L4 | Với URL dạng địa chỉ IP, `wget` in "connected." rồi treo; trên máy không có tuyến ra ngoài (như VM-H), `wget` thật báo lỗi ngay. Với URL dạng tên miền, shell giả báo lỗi phân giải tên như máy thật | TV1 quan sát (`evidence/kiem_tra_cach_ly_TV1.md`) | Quan sát của TV1, log không thuộc repo; **dự kiến** tái hiện |
 | L5 | `curl -m 5` báo `option -m not recognized` dù tùy chọn này phổ biến | TV1 quan sát (như trên) | Như L4 |
 | L6 | Cổng 2222/2223 thay vì 22/23 | `json:1–2` | Đã kiểm; là lựa chọn của lab (kế hoạch D.6), không phải lỗi mồi |
 | L7 | Phản hồi khác máy thật với cùng danh sách lệnh KB-03 | So transcript KB-03 với kết quả trên VM-A | **Dự kiến**, chờ BG-07 |
