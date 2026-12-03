@@ -4,6 +4,7 @@ import argparse
 import csv
 import hashlib
 import json
+import math
 import re
 import sys
 from collections import Counter, defaultdict
@@ -569,12 +570,85 @@ def _load_logbook(path: Path | None, run_id: str) -> list[dict[str, Any]]:
     return rows
 
 
+def _build_scenario_windows(
+    logbook: list[dict[str, Any]],
+    clock_offset: float,
+    op_tolerance_seconds: float,
+) -> dict[tuple[str, str, int], dict[str, Any]]:
+    grouped: dict[tuple[str, str, int], list[dict[str, Any]]] = defaultdict(list)
+    for row in logbook:
+        scenario = str(row.get("scenario_id", "")).strip()
+        source_ip = str(row.get("ip_nguon", "")).strip()
+        port = row.get("_port")
+        if scenario and source_ip and port is not None:
+            grouped[(scenario, source_ip, port)].append(row)
+
+    tolerance = abs(clock_offset)
+    windows: dict[tuple[str, str, int], dict[str, Any]] = {}
+    for key in sorted(grouped):
+        rows = grouped[key]
+        times = [row["_timestamp"] for row in rows]
+        operations = [
+            str(row.get("thao_tac", "")).strip().upper()
+            for row in rows
+        ]
+        windows[key] = {
+            "start": min(times) - pd.to_timedelta(tolerance, unit="s"),
+            "end": (
+                max(times)
+                + pd.to_timedelta(tolerance + op_tolerance_seconds, unit="s")
+            ),
+            "row_count": len(rows),
+            "has_start": any(
+                operation.startswith("BAT_DAU") for operation in operations
+            ),
+            "has_end": any(
+                operation.startswith("KET_THUC") for operation in operations
+            ),
+        }
+    return windows
+
+
+def _find_overlapping_scenario_windows(
+    windows: dict[tuple[str, str, int], dict[str, Any]],
+) -> list[dict[str, Any]]:
+    keys = sorted(windows)
+    overlaps: list[dict[str, Any]] = []
+    for index, left_key in enumerate(keys):
+        left_scenario, left_ip, left_port = left_key
+        for right_key in keys[index + 1 :]:
+            right_scenario, right_ip, right_port = right_key
+            if (
+                left_scenario == right_scenario
+                or left_ip != right_ip
+                or left_port != right_port
+            ):
+                continue
+            left = windows[left_key]
+            right = windows[right_key]
+            overlap_start = max(left["start"], right["start"])
+            overlap_end = min(left["end"], right["end"])
+            if overlap_start <= overlap_end:
+                overlaps.append(
+                    {
+                        "scenario_a": left_scenario,
+                        "scenario_b": right_scenario,
+                        "src_ip": left_ip,
+                        "port": left_port,
+                        "start": overlap_start,
+                        "end": overlap_end,
+                    }
+                )
+    return overlaps
+
+
 def _attach_scenarios(
     sessions: list[dict[str, Any]],
     logbook: list[dict[str, Any]],
     clock_offset: float | None,
     has_logbook: bool,
     quality: dict[str, Any],
+    op_tolerance_seconds: float = 0.0,
 ) -> None:
     if not has_logbook:
         quality["scenario_warning"] = (
@@ -592,14 +666,21 @@ def _attach_scenarios(
             session["scenario_match_status"] = "needs_review"
         return
 
-    windows: dict[tuple[str, str, int], list[pd.Timestamp]] = defaultdict(list)
-    for row in logbook:
-        scenario = str(row.get("scenario_id", "")).strip()
-        source_ip = str(row.get("ip_nguon", "")).strip()
-        port = row.get("_port")
-        if scenario and source_ip and port is not None:
-            windows[(scenario, source_ip, port)].append(row["_timestamp"])
-    tolerance = abs(clock_offset)
+    windows = _build_scenario_windows(
+        logbook, clock_offset, op_tolerance_seconds
+    )
+    quality["scenario_windows"] = [
+        {
+            "scenario_id": scenario,
+            "src_ip": source_ip,
+            "port": port,
+            **window,
+        }
+        for (scenario, source_ip, port), window in windows.items()
+    ]
+    quality["scenario_window_overlaps"] = _find_overlapping_scenario_windows(
+        windows
+    )
 
     for session in sessions:
         start = session["_start"]
@@ -610,11 +691,11 @@ def _attach_scenarios(
             session["scenario_match_status"] = "needs_review"
             continue
         candidates: set[str] = set()
-        for (scenario, source_ip, port), times in windows.items():
+        for (scenario, source_ip, port), window in windows.items():
             if source_ip != session_ip or port != session_port:
                 continue
-            window_start = min(times) - pd.to_timedelta(tolerance, unit="s")
-            window_end = max(times) + pd.to_timedelta(tolerance, unit="s")
+            window_start = window["start"]
+            window_end = window["end"]
             if start <= window_end and end >= window_start:
                 candidates.add(scenario)
         ordered_candidates = sorted(candidates)
@@ -640,6 +721,7 @@ def _build_sessions(
     clock_offset: float | None,
     has_logbook: bool,
     quality: dict[str, Any],
+    op_tolerance_seconds: float = 0.0,
 ) -> list[dict[str, Any]]:
     grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for event in events:
@@ -750,7 +832,14 @@ def _build_sessions(
         }
         sessions.append(session)
 
-    _attach_scenarios(sessions, logbook, clock_offset, has_logbook, quality)
+    _attach_scenarios(
+        sessions,
+        logbook,
+        clock_offset,
+        has_logbook,
+        quality,
+        op_tolerance_seconds,
+    )
     return sessions
 
 
@@ -841,14 +930,72 @@ def _format_quality_report(
     else:
         lines.append("   Không có event lạ; known_auxiliary không tính là event lạ.")
 
-    lines.append("4. Trường bắt buộc thiếu theo event_type")
-    if transform_quality["missing_fields"]:
-        for (event_type, field), count in sorted(
-            transform_quality["missing_fields"].items()
-        ):
-            lines.append(f"   {event_type}.{field}: {count}")
+    kex_sessions = {
+        row["session_id"]
+        for row in event_rows
+        if row["event_type"] == "cowrie.client.kex" and row["session_id"]
+    }
+    login_sessions = {
+        row["session_id"]
+        for row in event_rows
+        if row["event_type"] in LOGIN_EVENTS and row["session_id"]
+    }
+    connect_sessions = {
+        row["session_id"]
+        for row in event_rows
+        if row["event_type"] == "cowrie.session.connect" and row["session_id"]
+    }
+    probe_sessions = sorted(
+        session["session_id"]
+        for session in sessions
+        if not session["client_version"]
+        and int(session["n_events"]) <= 3
+        and session["session_id"] not in kex_sessions
+        and session["session_id"] not in login_sessions
+        and session["session_id"] in connect_sessions
+    )
+    probe_session_set = set(probe_sessions)
+    genuine_missing_fields = Counter(transform_quality["missing_fields"])
+    normal_empty_versions = sum(
+        row["event_type"] == "cowrie.client.version"
+        and not row["client_version"]
+        and row["session_id"] in probe_session_set
+        for row in event_rows
+    )
+    if normal_empty_versions:
+        genuine_missing_fields[("cowrie.client.version", "version")] -= (
+            normal_empty_versions
+        )
+        if not genuine_missing_fields[("cowrie.client.version", "version")]:
+            del genuine_missing_fields[("cowrie.client.version", "version")]
+
+    lines.extend(
+        [
+            "4. Trường bắt buộc thiếu theo event_type",
+            "   Mất dữ liệu thật:",
+        ]
+    )
+    if genuine_missing_fields:
+        for (event_type, field), count in sorted(genuine_missing_fields.items()):
+            lines.append(f"      {event_type}.{field}: {count}")
     else:
-        lines.append("   Không có.")
+        lines.append("      Không có.")
+    lines.append(
+        "   Hệ quả bình thường của phiên chỉ dò cổng (không bắt tay SSH):"
+    )
+    lines.append(
+        "      Phiên chỉ dò cổng: "
+        f"{len(probe_sessions)}"
+        + (
+            f" (session_id: {', '.join(probe_sessions)})"
+            if probe_sessions
+            else ""
+        )
+    )
+    lines.append(
+        "      client.version rỗng, nếu có, ở các phiên này "
+        "được tách khỏi mất dữ liệu thật."
+    )
 
     lines.extend(
         [
@@ -888,6 +1035,33 @@ def _format_quality_report(
             "   Ghi đè clock_offset bằng --delta-seconds: "
             f"{transform_quality['delta_override']}s"
         )
+    if "op_tolerance_seconds" in transform_quality:
+        lines.append(
+            "   Dung sai thao tác cộng vào cuối cửa sổ: "
+            f"{transform_quality['op_tolerance_seconds']}s"
+        )
+    for window in transform_quality.get("scenario_windows", []):
+        lines.append(
+            "   Cửa sổ "
+            f"{window['scenario_id']} / {window['src_ip']}:{window['port']}: "
+            f"{window['row_count']} dòng; "
+            f"BAT_DAU={'có' if window['has_start'] else 'không'}; "
+            f"KET_THUC={'có' if window['has_end'] else 'không'}"
+        )
+        if not window["has_start"]:
+            lines.append("      CẢNH BÁO: thiếu nhãn BAT_DAU.")
+        if not window["has_end"]:
+            lines.append("      CẢNH BÁO: thiếu nhãn KET_THUC.")
+        if window["row_count"] == 1:
+            lines.append("      CẢNH BÁO: cửa sổ chỉ có một dòng nhật ký.")
+    if transform_quality.get("scenario_window_overlaps"):
+        lines.append("   CẢNH BÁO: cửa sổ của các kịch bản khác nhau chồng lấn:")
+        for overlap in transform_quality["scenario_window_overlaps"]:
+            lines.append(
+                f"      {overlap['scenario_a']} ↔ {overlap['scenario_b']} "
+                f"({overlap['src_ip']}:{overlap['port']}; "
+                f"{_iso_utc(overlap['start'])} – {_iso_utc(overlap['end'])})"
+            )
     if transform_quality.get("protocol_conflicts"):
         lines.append("   Protocol mâu thuẫn:")
         lines.extend(
@@ -904,7 +1078,7 @@ def _format_quality_report(
         parse_quality["malformed_lines"]
         or transform_quality["missing_timestamps"]
         or transform_quality["bad_timestamps"]
-        or transform_quality["missing_fields"]
+        or genuine_missing_fields
         or transform_quality["unknown_events"]
     )
     if has_review_issue:
@@ -926,7 +1100,13 @@ def process_run(
     out_processed: Path | None = None,
     out_results: Path | None = None,
     delta_seconds: float | None = None,
+    op_tolerance_seconds: float = 0.0,
 ) -> tuple[Path, Path, Path]:
+    if (
+        not math.isfinite(op_tolerance_seconds)
+        or op_tolerance_seconds < 0
+    ):
+        raise ProcessError("--op-tolerance-seconds không được âm hoặc vô hạn.")
     run_dir = run_dir.resolve()
     if not run_dir.is_dir():
         raise ProcessError(f"Không tìm thấy thư mục lượt chạy: {run_dir}")
@@ -956,6 +1136,7 @@ def process_run(
     logbook = _load_logbook(logbook_path, run_id)
     clock_offset = None
     if logbook_path is not None:
+        transform_quality["op_tolerance_seconds"] = op_tolerance_seconds
         if delta_seconds is not None:
             clock_offset = delta_seconds
             transform_quality["delta_override"] = delta_seconds
@@ -969,6 +1150,7 @@ def process_run(
         clock_offset,
         logbook_path is not None,
         transform_quality,
+        op_tolerance_seconds,
     )
     scenario_by_session = {
         session["session_id"]: session["scenario_id"]
@@ -1011,6 +1193,12 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--out-processed", type=Path)
     parser.add_argument("--out-results", type=Path)
     parser.add_argument("--delta-seconds", type=float, default=None)
+    parser.add_argument(
+        "--op-tolerance-seconds",
+        type=float,
+        default=0.0,
+        help="Dung sai thao tác cộng vào cuối cửa sổ; phải không âm.",
+    )
     return parser.parse_args(argv)
 
 
@@ -1027,6 +1215,7 @@ def main(argv: list[str] | None = None) -> int:
             out_processed=args.out_processed,
             out_results=args.out_results,
             delta_seconds=args.delta_seconds,
+            op_tolerance_seconds=args.op_tolerance_seconds,
         )
     except (ProcessError, OSError, UnicodeError) as error:
         print(f"Lỗi: {error}", file=sys.stderr)

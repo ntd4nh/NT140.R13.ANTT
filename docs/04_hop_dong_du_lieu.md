@@ -1,6 +1,6 @@
 # Hợp đồng dữ liệu A → B (TV1 → TV2)
 
-**Trạng thái:** BẢN CHỐT ĐỀ XUẤT – đã đối chiếu log smoke test; chờ TV3 review (BG-05 chưa gửi)
+**Trạng thái:** BẢN CHỐT ĐỀ XUẤT – đã đối chiếu log smoke test; BG-05 đã gửi; TV3 review kết luận Đạt
 **Người soạn:** TV2  
 **Ngày:** 2026-11-10
 
@@ -65,7 +65,7 @@ Mỗi dòng tương ứng một sự kiện thuộc một trong hai lớp đư�
 | `dst_port` | Cổng đích | `dst_port` | Công cụ cấp | Không | Để rỗng | Xác minh smoke test, câu c; `cowrie.json:1–58` |
 | `protocol` | Giao thức (`ssh`/`telnet`) | `protocol` ở các sự kiện, không chỉ connect | Công cụ cấp; dự phòng suy ra khi thiếu | Không | Lấy trực tiếp; chỉ dùng cổng dự phòng nếu thiếu, bật `protocol_inferred` | Xác minh smoke test, câu a/c; `cowrie.json:1–58` |
 | `sensor` | Tên sensor | `sensor` | Công cụ cấp | Không | Để rỗng | Xác minh smoke test, câu e; `cowrie.json:1` |
-| `client_version` | Phiên bản client SSH | `version` ở `cowrie.client.version` | Công cụ cấp | Với sự kiện `cowrie.client.version` | Rỗng hoặc chuỗi `""` đều coi là thiếu; phiên Telnet không có sự kiện này nên không tính là lỗi thiếu trường | Xác minh smoke test, câu b; `cowrie.json:3,7` |
+| `client_version` | Phiên bản client SSH | `version` ở `cowrie.client.version` | Công cụ cấp | Với sự kiện `cowrie.client.version` | Chuỗi rỗng được báo thiếu, trừ khi thuộc phiên chỉ dò cổng theo quy tắc mục 7; phiên Telnet không có sự kiện này nên không tính là lỗi thiếu trường | Xác minh smoke test, câu b; `cowrie.json:3,7` |
 | `client_hassh` | Fingerprint HASSH client SSH | `hassh` ở `cowrie.client.kex` | Công cụ cấp | Không | Để rỗng; với phiên Telnet rỗng là bình thường | `cowrie.json:8` |
 | `username` | Username thử đăng nhập | `username` ở sự kiện login | Công cụ cấp | Với sự kiện login | Để rỗng, đếm trường thiếu | `cowrie.json:9,14` |
 | `password` | Password thử đăng nhập | `password` ở sự kiện login | Công cụ cấp | Với sự kiện login khi có password | Để rỗng; không suy ra từ xác thực public key | Xác minh smoke test, câu d; `cowrie.json:9,14` |
@@ -140,6 +140,7 @@ Một dòng cho mỗi `session_id` xác định được trong một `run_id`.
 - **`protocol`:** log smoke test có `protocol` ở mọi event, không cần lan truyền cho log này (câu c). Với log khác, lấy giá trị hiện diện; nếu thiếu ở một event thì lan truyền theo phiên từ connect. Chỉ khi không có protocol trong phiên mới dự phòng suy từ `dst_port`: 2222 → `ssh`, 2223 → `telnet`; đặt `protocol_inferred=true`. Cổng là quy ước lab, không đủ căn cứ thì để rỗng.
 - **`duration_ms`:** chỉ lấy số nguyên `duration_ms` của `cowrie.session.closed`; không lấy từ `cowrie.log.closed` dù event này cũng có trường cùng tên (câu g; `cowrie.json:4,20`). Nếu thiếu ở `session.closed` nhưng có connect và close, tính từ close − connect theo mili giây cho cả event đóng và `sessions.csv`; đặt `duration_computed=true` ở event đóng và `duration_source=computed` ở phiên. Không có đủ mốc thì để rỗng; không dùng trường cũ `duration`.
 - **`client_version` và `client_hassh`:** chuỗi `""` coi như thiếu. Với sự kiện/phiên Telnet, `client_version` và `client_hassh` rỗng là bình thường, không báo lỗi chất lượng (câu b).
+- **Phiên chỉ dò cổng:** nếu phiên có `cowrie.session.connect`, không có đăng nhập, không có `cowrie.client.kex`, `client_version` rỗng và `n_events ≤ 3`, báo cáo chất lượng xếp phiên vào nhóm hệ quả bình thường của dò cổng thay vì mất dữ liệu thật. Những trường version rỗng ngoài điều kiện này vẫn được báo là thiếu thật.
 
 ## 6. Gắn kịch bản (`scenario_id`)
 
@@ -147,9 +148,11 @@ Khớp một phiên với nhật ký thử nghiệm theo cả ba điều kiện:
 
 1. `src_ip` của phiên bằng `ip_nguon` của nhật ký.
 2. `dst_port` của phiên bằng cổng suy từ `dich_vu_cong` (ví dụ `ssh/2222` → 2222, `telnet/2223` → 2223).
-3. Thời gian phiên giao với khoảng nhật ký `[bắt đầu − δ, kết thúc + δ]`, trong đó δ là độ lệch giờ đo trước lượt chạy.
+3. Thời gian phiên giao với cửa sổ `[min(giờ nhật ký) − |δ|, max(giờ nhật ký) + |δ|]`; `--op-tolerance-seconds` (mặc định `0.0`) chỉ cộng thêm vào cuối cửa sổ. δ là độ lệch giờ đo trước lượt chạy.
 
 Chỉ một kịch bản phù hợp thì gán `scenario_id` và `scenario_match_status=matched`. Không có kết quả hoặc không có file nhật ký thì `scenario_id` để rỗng, trạng thái `unmatched`; có nhiều hơn một kết quả thì không tự chọn, ghi `ambiguous` và liệt kê ứng viên ở `scenario_candidates`. Nếu có nhật ký nhưng thiếu δ hoặc dữ liệu cần để so khớp thì ghi `needs_review`; không tự giả định δ=0. Các phiên unmatched/ambiguous/needs_review được báo để TV3 review. Một kịch bản được phép khớp nhiều phiên (ví dụ KB-02 gồm hai kết nối).
+
+Các dòng được gom theo `(scenario_id, ip_nguon, cổng)`; chạy lặp cùng kịch bản trong một RUN tạo một cửa sổ chung. Nhãn `BAT_DAU`/`KET_THUC` chỉ được dùng để cảnh báo trong báo cáo chất lượng (cửa sổ một dòng, thiếu nhãn hoặc chồng lấn với kịch bản khác cùng IP/cổng), không quyết định giờ cửa sổ hay trạng thái khớp. Khoảng nghỉ được khuyến nghị phải tính cả dung sai thao tác: để hai cửa sổ không giao nhau, khoảng từ `KET_THUC` trước tới `BAT_DAU` sau phải lớn hơn `2×|δ| + op_tolerance_seconds`.
 
 Không ghép theo IP đơn thuần: KB-02 có thể có nhiều kết nối từ cùng nguồn; KB-05 và lượt SSH lặp KB-01 dùng chung nguồn 2. Ghép IP đơn thuần có thể gán nhầm phiên và làm sai số liệu theo kịch bản.
 
@@ -158,7 +161,7 @@ Không ghép theo IP đơn thuần: KB-02 có thể có nhiều kết nối từ
 - **JSON hỏng:** giữ nguyên file raw; bỏ qua dòng không đọc được, ghi `file:dòng` và thông báo lỗi parse vào `bao_cao_chat_luong.txt`; báo TV1 qua `review/issues.md`.
 - **Phân loại eventid:** dùng đúng allowlist ở mục 4. Sự kiện phân tích đọc trường riêng đã quy định; sự kiện phụ đã biết vẫn giữ trong `events.csv` với `event_type` và trường chung, không đọc trường riêng; eventid ngoài hai nhóm là event lạ thật sự.
 - **Event lạ thật sự:** ghi eventid và `file:dòng` vào báo cáo chất lượng, không ánh xạ, loại khỏi `events.csv` cho tới TV3 review; báo TV1 qua `review/issues.md`. Không coi event phụ đã biết là event lạ.
-- **Thiếu trường bắt buộc:** không tự điền. Giữ rỗng và đếm theo event type trong báo cáo chất lượng. Nếu thiếu `event_type` hoặc thời điểm không thể chuẩn hóa thì không đưa dòng vào `events.csv`; thiếu `session_id` thì không nhóm vào `sessions.csv`; các trường thiếu khác được giữ rỗng để không mất phần còn dùng được. `client_version`/`client_hassh` rỗng trong phiên Telnet không tính là lỗi.
+- **Thiếu trường bắt buộc:** không tự điền. Giữ rỗng và đếm theo event type trong nhóm "Mất dữ liệu thật". Nếu thiếu `event_type` hoặc thời điểm không thể chuẩn hóa thì không đưa dòng vào `events.csv`; thiếu `session_id` thì không nhóm vào `sessions.csv`; các trường thiếu khác được giữ rỗng để không mất phần còn dùng được. `client_version`/`client_hassh` rỗng trong phiên Telnet không tính là lỗi. Phiên chỉ dò cổng theo quy tắc trên được liệt kê riêng trong dòng "Phiên chỉ dò cổng", kèm session_id; version rỗng ở đó không bị tính là mất dữ liệu thật.
 - **Trùng:** theo H.4, trùng hoàn toàn là cùng loại sự kiện, phiên, thời điểm và nội dung. Chỉ giữ một bản, đếm bản dư và ghi nguồn các dòng trùng vào báo cáo chất lượng.
 - **Timestamp không parse được:** không thể sắp xếp hoặc so UTC đáng tin cậy; loại khỏi dữ liệu chuẩn hóa và ghi `file:dòng` vào báo cáo.
 - **Báo lỗi:** mỗi lỗi cần tái hiện được; tạo/cập nhật `review/issues.md` với file:dòng, loại/mức độ lỗi, kết quả mong đợi, kết quả thực tế và ảnh hưởng. Không sửa file raw để “chữa” lỗi.
@@ -172,12 +175,12 @@ có thể đổi riêng thư mục báo cáo bằng tùy chọn `--out-results`.
 3. Số event lạ thật sự theo event type và vị trí file:dòng; tách riêng số sự kiện phụ đã biết.
 4. Trường bắt buộc bị thiếu theo event type.
 5. Timestamp không parse được, vị trí và số dòng bị loại.
-6. Số phiên không khớp/khớp nhiều kịch bản; số protocol/duration được suy ra.
+6. Số phiên không khớp/khớp nhiều kịch bản; dung sai thao tác; số dòng và nhãn bắt đầu/kết thúc của từng cửa sổ; cảnh báo cửa sổ một dòng/chồng lấn; số protocol/duration được suy ra.
 7. Đường dẫn `review/issues.md` nếu có issue. Không ghi thời điểm chạy, để hai lần chạy cho kết quả giống hệt nhau.
 
 ## 8. Múi giờ
 
-`events.csv`, `sessions.csv`, báo cáo chất lượng và mọi đầu ra khác lưu thời gian UTC. Nhật ký thử nghiệm ghi UTC. δ (đơn vị giây) lấy từ độ lệch đồng hồ đo trước lượt chạy, lưu ở `clock_offset_s` trong `run_note.txt`; đây là nguồn duy nhất. Tham số dòng lệnh `--delta-seconds` chỉ dùng để ghi đè khi cần và phải được ghi vào báo cáo chất lượng. Không tự giả định δ bằng 0. Chỉ đổi sang giờ Việt Nam khi hiển thị, không thay giá trị lưu trữ.
+`events.csv`, `sessions.csv`, báo cáo chất lượng và mọi đầu ra khác lưu thời gian UTC. Nhật ký thử nghiệm ghi UTC. δ (đơn vị giây) lấy từ độ lệch đồng hồ đo trước lượt chạy, lưu ở `clock_offset_s` trong `run_note.txt`; đây là nguồn duy nhất. Tham số dòng lệnh `--delta-seconds` chỉ dùng để ghi đè khi cần và phải được ghi vào báo cáo chất lượng. `--op-tolerance-seconds` mặc định bằng 0, không âm, chỉ cộng thêm vào cuối cửa sổ và giá trị dùng được ghi trong báo cáo chất lượng. Không tự giả định δ bằng 0. Chỉ đổi sang giờ Việt Nam khi hiển thị, không thay giá trị lưu trữ.
 
 ## 9. Dữ liệu minh họa
 
@@ -206,6 +209,6 @@ Các trường chung `dst_ip`, `dst_port`, `eventid`, `message`, `protocol`, `se
 
 | Mã | Từ → Đến | Kích hoạt khi | Bàn giao gì | Vị trí | Điều kiện sẵn sàng (phải kiểm tra được) | Mở khóa việc | Trạng thái |
 |---|---|---|---|---|---|---|---|
-| **BG-05** | TV2 → TV1 | WP-05 chốt | Hợp đồng dữ liệu A→B | `docs/04_hop_dong_du_lieu.md` | Tên trường đã đối chiếu với log smoke test thật; có quy định nơi chuyển log, cách giữ log gốc, múi giờ UTC, xử lý trường thiếu; TV3 đã review | TV1 xuất log đúng quy định | Chưa – chờ TV3 review |
+| **BG-05** | TV2 → TV1 | WP-05 chốt | Hợp đồng dữ liệu A→B | `docs/04_hop_dong_du_lieu.md` | Tên trường đã đối chiếu với log smoke test thật; có quy định nơi chuyển log, cách giữ log gốc, múi giờ UTC, xử lý trường thiếu | TV1 xuất log đúng quy định | Đã gửi |
 
-*Ghi chú BG-05:* đã nhận BG-02 và ghi kết quả đối chiếu vào mục 10; trạng thái vẫn "Chưa" cho tới khi TV3 review. Các trường/tên file không xuất hiện trong smoke test được nêu rõ ở mục 4; chưa coi hợp đồng đã được review hoặc bàn giao.
+*Ghi chú BG-05:* đã nhận BG-02 và ghi kết quả đối chiếu vào mục 10. TV3 review tại `review/review_TV2_WP-05_WP-07.md` kết luận Đạt; review là bước riêng theo Bảng B, không phải điều kiện để ghi BG-05 "Đã gửi". Các trường/tên file không xuất hiện trong smoke test được nêu rõ ở mục 4.
