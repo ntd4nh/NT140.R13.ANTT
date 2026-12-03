@@ -9,13 +9,13 @@ Mọi khẳng định "đã làm" dưới đây có minh chứng. Smoke test là
 | Hạng mục | Việc thực tế đã thực hiện | Kết quả/sản phẩm hiện có | Mức độ hoàn thành | Minh chứng | Thành viên | Phần còn thiếu/vướng mắc |
 | --- | --- | --- | --- | --- | --- | --- |
 | 6. Xử lý/phân tích | Chốt hợp đồng dữ liệu; viết bộ xử lý kiểm SHA-256, chuẩn hóa và nhóm sự kiện theo phiên; TV3 chạy lại và đếm độc lập, TV4 lặp phép đối chiếu | Bảng chuẩn hóa sinh từ log Cowrie smoke test thật, không phải log RUN; phép đếm độc lập khớp | Smoke test: đã kiểm chứng. RUN theo kịch bản: **dự kiến** | `docs/04_hop_dong_du_lieu.md`; `analysis/`; `review/review_TV2_WP-05_WP-07.md`; `review/review_TV4_doi_chieu_smoke.md` | TV2; review TV3, TV4 | Chưa có RUN-01; ISS-01→03 đã sửa, chờ TV3 kiểm lại |
-| 7. Thống kê/báo cáo – phần TV2 | Dự kiến sinh bảng phiên O1, timeline O4 và ma trận nguồn × dịch vụ O6 từ đầu ra xử lý | O1/O4/O6 từ RUN: **dự kiến**, chưa có bảng RUN trong `results/` | Chưa có kết quả RUN | `analysis/`; `results/` | TV2 | Chờ RUN-01 và điều kiện bàn giao BG-06 |
+| 7. Thống kê/báo cáo – phần TV2 | Viết generator O1, O4, O6 và các bảng hỗ trợ O2/O3; kiểm thử trên fixture và bản sao smoke test | Generator đã có; **chưa có bảng thật từ RUN** trong `results/` | Chưa có kết quả RUN | `analysis/make_tables.py`; `analysis/tests/test_make_tables.py`; `analysis/README.md` | TV2 | Chờ RUN-01 và điều kiện bàn giao BG-06 |
 
 ## 2. Dòng cho bảng đóng góp B.5
 
 | Thành viên | Việc đã làm | Sản phẩm/minh chứng |
 | --- | --- | --- |
-| TV2 | Chốt hợp đồng dữ liệu; xây bộ xử lý Cowrie và kiểm thử; sửa các lỗi tích hợp được TV3 ghi nhận; viết phần báo cáo tiến độ | `docs/04_hop_dong_du_lieu.md`; `analysis/process_run.py`; `analysis/tests/`; `docs/bao_cao_cong_viec/2026-11-10_TV2_WP-05_chot-hop-dong.md`; `docs/bao_cao_cong_viec/2026-11-10_TV2_WP-07_bo-xu-ly.md`; `docs/bao_cao_cong_viec/2026-12-03_TV2_KHAC_dong-iss-01-03.md`; `review/review_TV2_WP-05_WP-07.md`; `report/TV2_xu_ly_du_lieu.md` |
+| TV2 | Chốt hợp đồng dữ liệu; xây bộ xử lý Cowrie, generator bảng và kiểm thử; sửa các lỗi tích hợp được TV3 ghi nhận; viết phần báo cáo tiến độ | `docs/04_hop_dong_du_lieu.md`; `analysis/`; `analysis/tests/`; `docs/bao_cao_cong_viec/`; `review/review_TV2_WP-05_WP-07.md`; `report/TV2_xu_ly_du_lieu.md` |
 
 ## 3. Nội dung cho các phần slide thuộc TV2
 
@@ -54,7 +54,7 @@ events=58 sessions=8 login_sessions=6 port_scan_sessions=2 failed=4 success=4 co
 ### Phần 7 – Dự định tiếp theo
 
 1. Nhận RUN-01 khi TV1/TV4 hoàn tất điều kiện bàn giao BG-06; chạy xử lý và đối chiếu log thật.
-2. Sau đó sinh O1/O4/O6 từ RUN, kiểm tra đơn vị đếm và bàn giao BG-09.
+2. Generator O1/O4/O6 và O2/O3 đã có; sau khi nhận RUN, sinh bảng thật, kiểm tra đơn vị đếm và bàn giao BG-09.
 3. Sau khi TV4 chốt quy tắc H.6, dự kiến hỗ trợ cài quy tắc phân loại behavior vào pipeline (WP-11).
 4. Dự kiến tiếp tục WP-12: mở rộng đầu ra và tạo security report theo mẫu H.9 khi có dữ liệu phù hợp.
 
@@ -97,7 +97,7 @@ Trong `report/bao_cao_tien_do.md`, các dòng dưới đây cần cập nhật �
 | --- | --- | --- |
 | 6 | Nguồn ghép nói TV2 chưa có phần tự viết | Bổ sung `report/TV2_xu_ly_du_lieu.md`; phần RUN chưa có vẫn ghi dự kiến |
 | 42 | Bảng B.3 hạng mục 6 ghi ISS-01→03 còn mở | Đổi thành đã sửa, **Chờ kiểm lại** |
-| 43 | Bảng B.3 hạng mục 7 ghi chưa có O1/O4/O6 từ RUN | Vẫn đúng; hiện generator chưa xong nên ghi **dự kiến** |
+| 43 | Bảng B.3 hạng mục 7 ghi chưa có O1/O4/O6 từ RUN | Vẫn đúng; generator đã xong nhưng chưa có RUN nên ghi **chưa có bảng thật** |
 | 44 | Bảng B.3 hạng mục 8 ghi TV2 chưa có phần viết | Thay bằng trạng thái BG-12; chưa đổi BG-12 vì còn thiếu điều kiện nhật ký |
 | 61 | Ghi ISS-01 đang tái hiện và TV2 chưa quyết định | Cập nhật cách khắc phục và trạng thái chờ TV3 kiểm lại |
 | 67 | Chưa có O1/O4/O6 và nhận xét từ RUN | Vẫn đúng, giữ rõ đây là phần chưa có dữ liệu |
