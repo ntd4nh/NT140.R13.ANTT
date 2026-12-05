@@ -41,11 +41,12 @@ def _write_manifest(run_dir):
 def _copy_fixture(tmp_path):
     run_dir = tmp_path / FIXTURE_DIR.name
     shutil.copytree(FIXTURE_DIR, run_dir)
+    _write_manifest(run_dir)
     return run_dir
 
 
-def _copy_smoke_test(tmp_path):
-    run_dir = tmp_path / "SMOKE-TEST"
+def _copy_smoke_test(tmp_path, run_id="SMOKE-TEST"):
+    run_dir = tmp_path / run_id
     shutil.copytree(SMOKE_DIR, run_dir)
     (run_dir / "README.md").unlink()
     return run_dir
@@ -193,12 +194,306 @@ def test_non_raw_non_fixture_requires_explicit_data_origin(tmp_path):
 def test_hash_mismatch_stops_before_writing_outputs(tmp_path):
     run_dir = _copy_fixture(tmp_path)
     log = run_dir / "cowrie.json"
-    log.write_text(log.read_text(encoding="utf-8") + "\n", encoding="utf-8")
+    content = bytearray(log.read_bytes())
+    content[0] ^= 1
+    log.write_bytes(content)
     result = _run_cli(run_dir, tmp_path)
     assert result.returncode != 0
     assert "FAIL:" in result.stdout
     assert "SHA256SUMS không khớp" in result.stderr
     assert not any(path.exists() for path in _outputs(tmp_path))
+
+
+def test_fixture_manifest_is_independent_of_log_line_endings(tmp_path):
+    for label, newline in (("lf", b"\n"), ("crlf", b"\r\n")):
+        case_dir = tmp_path / label
+        case_dir.mkdir()
+        run_dir = _copy_fixture(case_dir)
+        for log_file in run_dir.glob("cowrie.json*"):
+            content = log_file.read_bytes().replace(b"\r\n", b"\n")
+            log_file.write_bytes(content.replace(b"\n", newline))
+        _write_manifest(run_dir)
+
+        result = _run_cli(run_dir, case_dir)
+        assert result.returncode == 0, result.stderr
+        assert len(_read_csv(_outputs(case_dir)[0])) == 45
+        assert len(_read_csv(_outputs(case_dir)[1])) == 9
+
+
+def test_one_line_logbook_op_tolerance_matches_delayed_telnet_sessions(tmp_path):
+    run_dir = _copy_smoke_test(tmp_path, "RUN-SMOKE")
+    logbook = PROJECT_ROOT / "review" / "tai_hien" / "nhat_ky_smoke_tv3.csv"
+
+    before = _run_cli(
+        run_dir,
+        tmp_path,
+        "--data-origin",
+        "lab",
+        "--logbook",
+        logbook,
+        "--delta-seconds",
+        "0.5",
+    )
+    assert before.returncode == 0, before.stderr
+    before_sessions = _read_csv(_outputs(tmp_path)[1])
+    before_unmatched = {
+        row["session_id"]
+        for row in before_sessions
+        if row["scenario_match_status"] == "unmatched"
+        and int(row["n_login_failed"]) + int(row["n_login_success"]) > 0
+    }
+    assert before_unmatched == {"e02625c405d3", "d976c4e34a27"}
+
+    after = _run_cli(
+        run_dir,
+        tmp_path,
+        "--data-origin",
+        "lab",
+        "--logbook",
+        logbook,
+        "--delta-seconds",
+        "0.5",
+        "--op-tolerance-seconds",
+        "1.0",
+    )
+    assert after.returncode == 0, after.stderr
+    after_sessions = _read_csv(_outputs(tmp_path)[1])
+    login_sessions = [
+        row
+        for row in after_sessions
+        if int(row["n_login_failed"]) + int(row["n_login_success"]) > 0
+    ]
+    assert len(login_sessions) == 6
+    assert all(row["scenario_match_status"] == "matched" for row in login_sessions)
+    report = _outputs(tmp_path)[2].read_text(encoding="utf-8")
+    assert "Dung sai thao tác cộng vào cuối cửa sổ: 1.0s" in report
+    assert "1 dòng; BAT_DAU=không; KET_THUC=không" in report
+    assert "CẢNH BÁO: cửa sổ chỉ có một dòng nhật ký." in report
+
+
+def test_two_boundary_rows_match_six_scenarios_and_leave_port_scans_unmatched(
+    tmp_path,
+):
+    run_dir = _copy_smoke_test(tmp_path, "RUN-SMOKE")
+    logbook = (
+        FIXTURE_ROOT / "minh_hoa_nhat_ky_smoke_tv3_moc.csv"
+    )
+    result = _run_cli(
+        run_dir,
+        tmp_path,
+        "--data-origin",
+        "lab",
+        "--logbook",
+        logbook,
+        "--delta-seconds",
+        "0",
+    )
+    assert result.returncode == 0, result.stderr
+    sessions = _read_csv(_outputs(tmp_path)[1])
+    by_id = {row["session_id"]: row for row in sessions}
+    expected_scenarios = {
+        "0b41d23a26d6": "S-SSH-SAI-A",
+        "17f75198febf": "S-SSH-DUNG-A",
+        "e02625c405d3": "S-TEL-A",
+        "a19fc2e39c40": "S-SSH-SAI-W",
+        "67886ab3f25e": "S-SSH-DUNG-W",
+        "d976c4e34a27": "S-TEL-W",
+    }
+    for session_id, scenario_id in expected_scenarios.items():
+        assert by_id[session_id]["scenario_match_status"] == "matched"
+        assert by_id[session_id]["scenario_id"] == scenario_id
+    for session_id in ("3f8ff8b71f88", "0722a6a2bff3"):
+        assert by_id[session_id]["scenario_match_status"] == "unmatched"
+    report = _outputs(tmp_path)[2].read_text(encoding="utf-8")
+    assert "Phiên chỉ dò cổng: 2 (session_id: 0722a6a2bff3, 3f8ff8b71f88)" in report
+    assert "2 dòng; BAT_DAU=có; KET_THUC=có" in report
+    assert "CẢNH BÁO: cửa sổ của các kịch bản khác nhau chồng lấn:" not in report
+
+
+def test_overlapping_scenarios_are_ambiguous_and_reported(tmp_path):
+    run_dir = tmp_path / "RUN-OVERLAP"
+    run_dir.mkdir()
+    session_id = "123456abcdef"
+    events = [
+        {
+            "eventid": "cowrie.session.connect",
+            "timestamp": "2026-01-01T00:00:00Z",
+            "session": session_id,
+            "src_ip": "192.0.2.10",
+            "dst_port": 2222,
+            "protocol": "ssh",
+        },
+        {
+            "eventid": "cowrie.session.closed",
+            "timestamp": "2026-01-01T00:00:02Z",
+            "session": session_id,
+            "src_ip": "192.0.2.10",
+            "dst_port": 2222,
+            "protocol": "ssh",
+            "duration_ms": 2000,
+        },
+    ]
+    (run_dir / "cowrie.json").write_text(
+        "".join(json.dumps(event) + "\n" for event in events),
+        encoding="utf-8",
+    )
+    _write_manifest(run_dir)
+    logbook = tmp_path / "overlap.csv"
+    logbook.write_text(
+        "run_id,scenario_id,step_no,time_utc_client,may_nguon,ip_nguon,"
+        "dich_vu_cong,thao_tac,ket_qua_phia_client,nguoi_thuc_hien,ghi_chu\n"
+        "RUN-OVERLAP,SCENARIO-A,1,2026-01-01T00:00:01Z,VM-A,192.0.2.10,"
+        "ssh/2222,GO_LENH,ok,TV2,\n"
+        "RUN-OVERLAP,SCENARIO-B,1,2026-01-01T00:00:01Z,VM-A,192.0.2.10,"
+        "ssh/2222,GO_LENH,ok,TV2,\n",
+        encoding="utf-8",
+    )
+
+    result = _run_cli(
+        run_dir,
+        tmp_path,
+        "--data-origin",
+        "tham_khao",
+        "--logbook",
+        logbook,
+        "--delta-seconds",
+        "0",
+        "--op-tolerance-seconds",
+        "1",
+    )
+    assert result.returncode == 0, result.stderr
+    session = _read_csv(_outputs(tmp_path)[1])[0]
+    assert session["scenario_match_status"] == "ambiguous"
+    assert json.loads(session["scenario_candidates"]) == [
+        "SCENARIO-A",
+        "SCENARIO-B",
+    ]
+    report = _outputs(tmp_path)[2].read_text(encoding="utf-8")
+    assert "CẢNH BÁO: cửa sổ của các kịch bản khác nhau chồng lấn:" in report
+    assert "SCENARIO-A ↔ SCENARIO-B (192.0.2.10:2222" in report
+    assert "CẢNH BÁO: thiếu nhãn BAT_DAU." in report
+    assert "CẢNH BÁO: thiếu nhãn KET_THUC." in report
+
+
+def test_negative_op_tolerance_is_rejected(tmp_path):
+    run_dir = _copy_fixture(tmp_path)
+    result = _run_cli(run_dir, tmp_path, "--op-tolerance-seconds", "-0.1")
+    assert result.returncode != 0
+    assert "--op-tolerance-seconds không được âm" in result.stderr
+    assert not any(path.exists() for path in _outputs(tmp_path))
+
+
+def test_missing_field_report_separates_real_loss_from_port_scans(tmp_path):
+    run_dir = _copy_smoke_test(tmp_path)
+    session_id = "abcdef123456"
+    additional_events = [
+        {
+            "eventid": "cowrie.session.connect",
+            "timestamp": "2026-11-10T14:49:00Z",
+            "session": session_id,
+            "src_ip": "192.168.239.10",
+            "dst_port": 2222,
+            "protocol": "ssh",
+        },
+        {
+            "eventid": "cowrie.client.version",
+            "timestamp": "2026-11-10T14:49:01Z",
+            "session": session_id,
+            "src_ip": "192.168.239.10",
+            "dst_port": 2222,
+            "protocol": "ssh",
+            "version": "",
+        },
+        {
+            "eventid": "cowrie.client.kex",
+            "timestamp": "2026-11-10T14:49:02Z",
+            "session": session_id,
+            "src_ip": "192.168.239.10",
+            "dst_port": 2222,
+            "protocol": "ssh",
+        },
+        {
+            "eventid": "cowrie.session.closed",
+            "timestamp": "2026-11-10T14:49:03Z",
+            "session": session_id,
+            "src_ip": "192.168.239.10",
+            "dst_port": 2222,
+            "protocol": "ssh",
+            "duration_ms": 3000,
+        },
+    ]
+    log = run_dir / "cowrie.json"
+    with log.open("a", encoding="utf-8") as output:
+        for event in additional_events:
+            output.write(json.dumps(event, separators=(",", ":")) + "\n")
+    _write_manifest(run_dir)
+
+    result = _run_cli(run_dir, tmp_path, "--data-origin", "lab")
+    assert result.returncode == 0, result.stderr
+    report = _outputs(tmp_path)[2].read_text(encoding="utf-8")
+    assert "Mất dữ liệu thật:\n      cowrie.client.version.version: 1" in report
+    assert "Phiên chỉ dò cổng: 2 (session_id: 0722a6a2bff3, 3f8ff8b71f88)" in report
+
+
+def test_logbook_window_grouping_absolute_delta_and_rest_gap():
+    import pandas as pd
+
+    from analysis.process_run import (
+        _attach_scenarios,
+        _build_scenario_windows,
+        _find_overlapping_scenario_windows,
+    )
+
+    def row(scenario_id, time, operation=""):
+        return {
+            "scenario_id": scenario_id,
+            "ip_nguon": "192.0.2.10",
+            "_port": 2222,
+            "_timestamp": pd.Timestamp(time),
+            "thao_tac": operation,
+        }
+
+    logbook = [
+        row("SCENARIO-A", "2026-01-01T00:00:04Z", "NOT_A_START"),
+        row("SCENARIO-A", "2026-01-01T00:00:08Z", "NOT_AN_END"),
+    ]
+    sessions = [
+        {
+            "session_id": "at-start",
+            "src_ip": "192.0.2.10",
+            "dst_port": "2222",
+            "_start": pd.Timestamp("2026-01-01T00:00:01Z"),
+            "_end": pd.Timestamp("2026-01-01T00:00:01Z"),
+        },
+        {
+            "session_id": "at-end",
+            "src_ip": "192.0.2.10",
+            "dst_port": "2222",
+            "_start": pd.Timestamp("2026-01-01T00:00:11Z"),
+            "_end": pd.Timestamp("2026-01-01T00:00:11Z"),
+        },
+    ]
+    quality = {}
+    _attach_scenarios(sessions, logbook, -3, True, quality)
+    assert [session["scenario_match_status"] for session in sessions] == [
+        "matched",
+        "matched",
+    ]
+    assert len(quality["scenario_windows"]) == 1
+    assert quality["scenario_windows"][0]["row_count"] == 2
+    assert not quality["scenario_windows"][0]["has_start"]
+    assert not quality["scenario_windows"][0]["has_end"]
+
+    gap = max(10, 2 * abs(0.5) + 2)
+    separated = _build_scenario_windows(
+        [
+            row("BEFORE", "2026-01-01T00:00:00Z", "KET_THUC"),
+            row("AFTER", f"2026-01-01T00:00:{gap:02d}Z", "BAT_DAU"),
+        ],
+        0.5,
+        1.0,
+    )
+    assert _find_overlapping_scenario_windows(separated) == []
 
 
 def test_output_path_inside_raw_is_rejected(tmp_path):
@@ -553,10 +848,17 @@ def test_smoke_schema_on_temporary_copy(tmp_path):
         and row["raw_ref"] == "cowrie.json:3"
     )
     assert empty_version["client_version"] == ""
-    assert "cowrie.client.version.version: 1" in report
+    assert (
+        "Phiên chỉ dò cổng: 2 (session_id: 0722a6a2bff3, 3f8ff8b71f88)"
+        in report
+    )
     assert "Thiếu timestamp: 0" in report
     assert "JSON hỏng: 0" in report
     assert "Phiên tổng: 8" in report
+    assert (
+        "7. Báo lỗi review: không phát sinh issue cho review/issues.md"
+        in report
+    )
 
 
 def test_outputs_are_reproducible(tmp_path):

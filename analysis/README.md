@@ -28,6 +28,23 @@ Có thể ghi đè độ lệch giờ từ `run_note.txt` khi cần:
 python -m analysis.process_run --run-dir data/raw/RUN-01 --logbook experiments/nhat_ky_thu_nghiem.csv --delta-seconds 1.0
 ```
 
+`--op-tolerance-seconds` cộng thêm dung sai thao tác **chỉ vào cuối** cửa sổ
+nhật ký; mặc định `0.0` giây. Ví dụ:
+
+```bash
+python -m analysis.process_run --run-dir data/raw/RUN-01 --logbook experiments/nhat_ky_thu_nghiem.csv --op-tolerance-seconds 1.0
+```
+
+Giá trị âm hoặc không hữu hạn bị từ chối. Báo cáo chất lượng ghi giá trị dùng,
+số dòng và nhãn `BAT_DAU`/`KET_THUC` của từng cửa sổ, đồng thời cảnh báo khi
+thiếu nhãn, cửa sổ chỉ có một dòng hoặc chồng lấn với kịch bản khác cùng IP
+nguồn/cổng. Nhãn chỉ dùng để cảnh báo; thời gian cửa sổ vẫn lấy từ giờ
+sớm nhất/muộn nhất của toàn
+bộ dòng cùng kịch bản, IP nguồn và cổng. Lượt lặp cùng kịch bản trong một RUN
+được gộp thành một cửa sổ. Khi dùng quy tắc nghỉ
+`max(10 s, 2×|δ| + 2 s)`, mức nghỉ này vẫn tách cửa sổ nếu dung sai thao tác
+nhỏ hơn 2 giây; nếu đặt dung sai lớn hơn, cần tăng thời gian nghỉ tương ứng.
+
 Các tùy chọn `--data-origin`, `--out-processed` và `--out-results` dùng để
 khai báo nguồn dữ liệu hoặc đổi thư mục đầu ra. Mặc định, cả `events.csv`,
 `sessions.csv` và `bao_cao_chat_luong.txt` nằm trong
@@ -60,6 +77,10 @@ khai báo nguồn dữ liệu hoặc đổi thư mục đầu ra. Mặc định,
   `needs_review`; bộ xử lý không tự giả định độ lệch bằng 0. Có thể chỉ định
   `--delta-seconds` để ghi đè offset thiếu hoặc đã ghi; giá trị ghi đè xuất
   hiện trong Mục 6 của báo cáo chất lượng.
+- Cửa sổ ghép dùng `[min(giờ nhật ký) − |δ|, max(giờ nhật ký) + |δ|]`; nếu có
+  `--op-tolerance-seconds`, giá trị này chỉ cộng vào đầu cuối. Phiên được khớp
+  khi khoảng thời gian của phiên giao cửa sổ. Báo cáo tách riêng phiên chỉ dò
+  cổng có `client.version` rỗng khỏi trường thiếu thật.
 
 ## Bảo vệ log gốc
 
@@ -68,6 +89,43 @@ resolve; nếu đầu ra trỏ vào `data/raw/` hoặc thư mục đầu vào, c
 với mã thoát khác 0. Hash sai, thiếu manifest hoặc thiếu file log cũng làm
 chương trình dừng trước khi tạo đầu ra. Không sửa log gốc để xử lý lỗi.
 
+## Sinh bảng phân tích (WP-08)
+
+`analysis.make_tables` nhận thư mục đã xử lý có `events.csv` và `sessions.csv`.
+Mặc định chọn đầu ra `results/<run_id>/`:
+
+```bash
+python -m analysis.make_tables --run-dir data/processed/RUN-01 --out-results results/RUN-01
+```
+
+Lệnh trên sinh O1 (bảng phiên), O2 (sự kiện theo loại và kịch bản), O3 (lần
+đăng nhập và lệnh theo lệnh gốc) và hai ma trận O6 riêng: số phiên, số lần
+đăng nhập theo IP nguồn × giao thức. Mỗi bảng có CSV và Markdown. Các phiên
+không khớp, mơ hồ hoặc cần review vẫn được giữ trong O1; O6/O3 ghi chú số phiên
+chưa gắn kịch bản. IP nguồn trong bảng là máy tạo tương tác trong lab.
+
+Để sinh thêm O4, chọn phiên trực tiếp hoặc chọn một scenario chỉ có một phiên:
+
+```bash
+python -m analysis.make_tables --run-dir data/processed/RUN-01 --scenario KB-03 --out-results results/RUN-01
+python -m analysis.make_tables --run-dir data/processed/RUN-01 --session <session_id> --out-results results/RUN-01
+```
+
+Nếu một scenario khớp nhiều phiên, chương trình dừng và yêu cầu `--session`.
+O4 sắp sự kiện theo UTC, tính giây tương đối từ `cowrie.session.connect`, và
+không xuất trường password.
+
+Với dữ liệu có `data_origin` khác `lab`, phải chỉ rõ `--allow-minh-hoa` và
+`--out-results` ngoài workspace (thư mục tạm). Tên tệp có tiền tố
+`MINH_HOA_`, có dòng `DỮ LIỆU MINH HỌA – KHÔNG DÙNG TRONG KẾT QUẢ`, và không
+được ghi vào `results/` hoặc `data/raw/`. O3 chỉ hiển thị password giả của lab
+khi nguồn là `lab` hoặc fixture tự soạn `minh_hoa`; nguồn `tham_khao` được ẩn.
+CLI chỉ in đường dẫn đầu ra, không in password.
+
+Mỗi CSV/Markdown ghi đơn vị đếm, `run_id`, `data_origin` và tên script; không
+ghi thời điểm sinh nên cùng đầu vào tạo byte giống nhau. Bộ sinh không làm O5
+(đối chiếu nhật ký–log), O7 (điểm lộ) hoặc phân loại behavior.
+
 ## Kiểm thử
 
 ```bash
@@ -75,8 +133,10 @@ python -m pytest analysis/tests -q
 ```
 
 Test dùng fixture minh họa và bản sao của `evidence/smoke_test/` trong thư mục
-tạm. Không có đầu ra test nào được ghi vào `data/processed/` hoặc `results/`
-trong repo, và dữ liệu smoke test trong `evidence/` chỉ được đọc.
+tạm. Manifest của fixture được sinh lại từ byte trong bản sao, nên test không
+phụ thuộc checkout dùng LF hay CRLF. Không có đầu ra test nào được ghi vào
+`data/processed/` hoặc `results/` trong repo, và dữ liệu smoke test trong
+`evidence/` chỉ được đọc.
 
 ## Giới hạn đã biết
 
