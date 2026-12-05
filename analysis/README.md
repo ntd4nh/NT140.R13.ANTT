@@ -28,6 +28,23 @@ Có thể ghi đè độ lệch giờ từ `run_note.txt` khi cần:
 python -m analysis.process_run --run-dir data/raw/RUN-01 --logbook experiments/nhat_ky_thu_nghiem.csv --delta-seconds 1.0
 ```
 
+`--op-tolerance-seconds` cộng thêm dung sai thao tác **chỉ vào cuối** cửa sổ
+nhật ký; mặc định `0.0` giây. Ví dụ:
+
+```bash
+python -m analysis.process_run --run-dir data/raw/RUN-01 --logbook experiments/nhat_ky_thu_nghiem.csv --op-tolerance-seconds 1.0
+```
+
+Giá trị âm hoặc không hữu hạn bị từ chối. Báo cáo chất lượng ghi giá trị dùng,
+số dòng và nhãn `BAT_DAU`/`KET_THUC` của từng cửa sổ, đồng thời cảnh báo khi
+thiếu nhãn, cửa sổ chỉ có một dòng hoặc chồng lấn với kịch bản khác cùng IP
+nguồn/cổng. Nhãn chỉ dùng để cảnh báo; thời gian cửa sổ vẫn lấy từ giờ
+sớm nhất/muộn nhất của toàn
+bộ dòng cùng kịch bản, IP nguồn và cổng. Lượt lặp cùng kịch bản trong một RUN
+được gộp thành một cửa sổ. Khi dùng quy tắc nghỉ
+`max(10 s, 2×|δ| + 2 s)`, mức nghỉ này vẫn tách cửa sổ nếu dung sai thao tác
+nhỏ hơn 2 giây; nếu đặt dung sai lớn hơn, cần tăng thời gian nghỉ tương ứng.
+
 Các tùy chọn `--data-origin`, `--out-processed` và `--out-results` dùng để
 khai báo nguồn dữ liệu hoặc đổi thư mục đầu ra. Mặc định, cả `events.csv`,
 `sessions.csv` và `bao_cao_chat_luong.txt` nằm trong
@@ -60,6 +77,10 @@ khai báo nguồn dữ liệu hoặc đổi thư mục đầu ra. Mặc định,
   `needs_review`; bộ xử lý không tự giả định độ lệch bằng 0. Có thể chỉ định
   `--delta-seconds` để ghi đè offset thiếu hoặc đã ghi; giá trị ghi đè xuất
   hiện trong Mục 6 của báo cáo chất lượng.
+- Cửa sổ ghép dùng `[min(giờ nhật ký) − |δ|, max(giờ nhật ký) + |δ|]`; nếu có
+  `--op-tolerance-seconds`, giá trị này chỉ cộng vào đầu cuối. Phiên được khớp
+  khi khoảng thời gian của phiên giao cửa sổ. Báo cáo tách riêng phiên chỉ dò
+  cổng có `client.version` rỗng khỏi trường thiếu thật.
 
 ## Bảo vệ log gốc
 
@@ -75,8 +96,10 @@ python -m pytest analysis/tests -q
 ```
 
 Test dùng fixture minh họa và bản sao của `evidence/smoke_test/` trong thư mục
-tạm. Không có đầu ra test nào được ghi vào `data/processed/` hoặc `results/`
-trong repo, và dữ liệu smoke test trong `evidence/` chỉ được đọc.
+tạm. Manifest của fixture được sinh lại từ byte trong bản sao, nên test không
+phụ thuộc checkout dùng LF hay CRLF. Không có đầu ra test nào được ghi vào
+`data/processed/` hoặc `results/` trong repo, và dữ liệu smoke test trong
+`evidence/` chỉ được đọc.
 
 ## Giới hạn đã biết
 
