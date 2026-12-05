@@ -2,7 +2,7 @@
 
 **Người viết:** TV2 · **Ngày:** 2026-12-03 · **Dùng cho:** TV4 ghép báo cáo tiến độ WP-10
 
-Mọi khẳng định "đã làm" dưới đây có minh chứng. Smoke test là log Cowrie thật nhưng không phải lượt RUN theo kịch bản; fixture minh họa không dùng làm kết quả.
+Mọi khẳng định "đã làm" dưới đây có minh chứng. Smoke test là log Cowrie thật nhưng không phải lượt RUN theo kịch bản (`evidence/smoke_test/README.md`); fixture minh họa không dùng làm kết quả (`analysis/tests/fixtures/`).
 
 ## 1. Dòng cho bảng tiến độ B.3
 
@@ -48,7 +48,7 @@ events=58 sessions=8 login_sessions=6 port_scan_sessions=2 failed=4 success=4 co
 ### Phần 6 – Vướng mắc
 
 - ISS-01: bổ sung `--op-tolerance-seconds`, mặc định không nới cửa sổ; thêm cảnh báo nhật ký một dòng và cửa sổ chồng lấn. ISS-02: tách phiên chỉ dò cổng khỏi trường thiếu dữ liệu thật. ISS-03: đồng bộ trạng thái BG-05 trong hợp đồng. Cả ba hiện **Chờ kiểm lại**; không tự ghi là đã đóng. Minh chứng: `analysis/process_run.py`, `analysis/tests/test_fixtures.py`, `docs/04_hop_dong_du_lieu.md`, `review/issues.md`.
-- TV4 đề nghị xử lý test phụ thuộc line ending bằng `.gitattributes`. TV2 không thêm `-text`: `git ls-files --eol -- analysis/tests/fixtures/minh_hoa_RUN-TEST/SHA256SUMS analysis/tests/fixtures/minh_hoa_RUN-TEST/cowrie.json` cho `i/lf w/crlf`; thay vào đó test tạo manifest theo byte của bản sao tạm. `python -m pytest --cache-clear -v` → **22 passed**, 1 cảnh báo deprecation từ plugin `anyio`. Minh chứng: `analysis/tests/test_fixtures.py`.
+- TV4 đề nghị xử lý test phụ thuộc line ending bằng `.gitattributes` (`review/review_TV4_doi_chieu_smoke.md`). TV2 không thêm `-text`: `git ls-files --eol -- analysis/tests/fixtures/minh_hoa_RUN-TEST/SHA256SUMS analysis/tests/fixtures/minh_hoa_RUN-TEST/cowrie.json` cho `i/lf w/crlf`; thay vào đó test tạo manifest theo byte của bản sao tạm. `python -m pytest --cache-clear -v` → **22 passed**, 1 cảnh báo deprecation từ plugin `anyio`. Minh chứng: `analysis/tests/test_fixtures.py`.
 - RUN-01 chưa thể xử lý: `data/raw/` hiện chỉ có `.gitkeep`, không có `data/raw/RUN-01/`; BG-06 còn **Chưa**. Kịch bản mở rộng KB-06→KB-09, BG-04 (kiểm tra cách ly độc lập) và BG-01 cũng còn chờ. Không tạo log hoặc số liệu RUN. Căn cứ: `data/raw/`, `BAN_GIAO.md`, `docs/yeu_cau/2026-11-22_TV1-TV4_mo-rong-kich-ban.md`.
 
 ### Phần 7 – Dự định tiếp theo
@@ -98,7 +98,7 @@ Trong `report/bao_cao_tien_do.md`, các dòng dưới đây cần cập nhật �
 | 6 | Nguồn ghép nói TV2 chưa có phần tự viết | Bổ sung `report/TV2_xu_ly_du_lieu.md`; phần RUN chưa có vẫn ghi dự kiến |
 | 42 | Bảng B.3 hạng mục 6 ghi ISS-01→03 còn mở | Đổi thành đã sửa, **Chờ kiểm lại** |
 | 43 | Bảng B.3 hạng mục 7 ghi chưa có O1/O4/O6 từ RUN | Vẫn đúng; generator đã xong nhưng chưa có RUN nên ghi **chưa có bảng thật** |
-| 44 | Bảng B.3 hạng mục 8 ghi TV2 chưa có phần viết | Thay bằng trạng thái BG-12; chưa đổi BG-12 vì còn thiếu điều kiện nhật ký |
+| 44 | Bảng B.3 hạng mục 8 ghi TV2 chưa có phần viết | Cập nhật đường dẫn phần TV2; BG-12 đã gửi sau khi đủ ba phần TV1, TV2, TV3 |
 | 61 | Ghi ISS-01 đang tái hiện và TV2 chưa quyết định | Cập nhật cách khắc phục và trạng thái chờ TV3 kiểm lại |
 | 67 | Chưa có O1/O4/O6 và nhận xét từ RUN | Vẫn đúng, giữ rõ đây là phần chưa có dữ liệu |
 | 75 | Bảng B.5 ghi TV2 chưa gửi phần tự viết | Bổ sung phần đóng góp và minh chứng ở mục 2 |
@@ -108,14 +108,14 @@ Trong `report/bao_cao_tien_do.md`, các dòng dưới đây cần cập nhật �
 | 200 | Ghi TV2 chưa xem quy ước nhật ký | Thay bằng tài liệu xác nhận quy ước `docs/yeu_cau/2026-12-03_TV2-TV4_xac-nhan-quy-uoc-nhat-ky.md` |
 | 211 | Ghi TV2 còn phải xem quy ước và xử lý ISS-01→03 | Thay bằng các bước RUN-01 → O1/O4/O6 → WP-11 → WP-12 |
 
-BG-12 trong `BAN_GIAO.md` vẫn để **Chưa**. Nhật ký hiện có dòng TV1 gửi ngày 2026-11-11 10:47 và TV3 gửi ngày 2026-11-11 06:18; không tìm thấy dòng BG-12 riêng ngày 2026-11-10 như điều kiện được yêu cầu kiểm. Vì thiếu căn cứ đó, TV2 không tự đổi trạng thái hoặc thêm nhật ký gửi.
+Điều kiện BG-12 trong `BAN_GIAO.md` là: “Mọi khẳng định "đã làm" có minh chứng; việc chưa xong ghi "dự kiến".” Nhật ký đã có TV3 gửi ở dòng 135 và TV1 gửi ở dòng 136; phần của TV2 nằm trong file này. Các file minh chứng được trỏ trong các mục trên đã được kiểm tra tồn tại. Số liệu smoke test được chạy lại bằng lệnh ở mục 3 và kết quả vẫn là `events=58 sessions=8 login_sessions=6 port_scan_sessions=2 failed=4 success=4 command.input=8`. Các phần chưa hoàn tất (RUN-01, bảng từ RUN, WP-11/WP-12) đều ghi rõ là chưa có hoặc dự kiến. Do đó các điều kiện BG-12 đạt và trạng thái được chuyển sang **Đã gửi** trong `BAN_GIAO.md`.
 
-**Tin bàn giao dự thảo (chưa gửi):**
+**Tin bàn giao cho TV4 (soạn sẵn, không gửi):**
 
 ```text
 [BÀN GIAO BG-12] Phần báo cáo tiến độ TV2
 Từ: TV2 → Đến: TV4
 Sản phẩm: dòng B.3, B.5, nội dung slide TV2, số liệu smoke test và lưu ý khi ghép
 Vị trí: report/TV2_xu_ly_du_lieu.md
-Lưu ý: RUN-01 và O1/O4/O6 từ RUN còn dự kiến; BG-12 chưa đổi trạng thái do thiếu căn cứ nhật ký ngày 2026-11-10 cần đối chiếu.
+Lưu ý: RUN-01 và O1/O4/O6 từ RUN chưa có, đang ghi dự kiến; các phần TV1, TV2 và TV3 đã có trong repo.
 ```

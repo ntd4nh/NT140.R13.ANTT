@@ -68,7 +68,7 @@ Trạng thái hợp lệ: `Chưa` · `Đã gửi` · `Đã nhận` · `Trả l�
 | **BG-09** | TV2 → TV4 | WP-08 xong bảng/biểu đồ | Bảng O1, O4, O6 (và O2, O3 nếu có) | `results/RUN-xx/` | Sinh ra từ log thật bằng script; mỗi bảng ghi đơn vị đếm (sự kiện, lần đăng nhập hay phiên) và nguồn dữ liệu | TV4 viết nhận xét (WP-08) | Chưa |
 | **BG-10** | TV2 → TV3 | WP-07 xong | Script xử lý và README cách chạy | `analysis/` | Chạy được bằng một lệnh cho mỗi lượt; không ghi vào `data/raw/`; có báo cáo chất lượng dữ liệu | TV3 kiểm thử tích hợp (WP-09) | Đã nhận |
 | **BG-11** | TV3 → TV1, TV2 | WP-09 phát hiện lỗi | Danh sách lỗi kèm mức độ | `review/issues.md` | Mỗi lỗi có bước tái hiện, kết quả mong đợi, kết quả thực tế | Người xây sửa; xong thì gửi lại để TV3 kiểm tra lại | Đã gửi |
-| **BG-12** | TV1, TV2, TV3 → TV4 | Trước buổi báo cáo | Phần viết của từng người: cách làm, kết quả, minh chứng, vướng mắc | `report/` | Mọi khẳng định "đã làm" có minh chứng; việc chưa xong ghi "dự kiến" | TV4 ghép báo cáo (WP-10) | Chưa |
+| **BG-12** | TV1, TV2, TV3 → TV4 | Trước buổi báo cáo | Phần viết của từng người: cách làm, kết quả, minh chứng, vướng mắc | `report/` | Mọi khẳng định "đã làm" có minh chứng; việc chưa xong ghi "dự kiến" | TV4 ghép báo cáo (WP-10) | Đã gửi |
 | **BG-13** | TV4 → TV3 | WP-10 ghép xong | Báo cáo/slide đã ghép | `report/` | Đủ 7 phần theo dàn ý; phần "đã làm được tới đâu" đứng trước phần "dự định tiếp theo" | TV3 rà soát lần cuối | Chưa |
 
 ---
@@ -135,3 +135,4 @@ Chỉ thêm dòng mới ở cuối bảng, không sửa dòng cũ.
 | 2026-11-11 06:18 | BG-12 | TV3 → TV4 | Đã gửi | `8d4acfd` · `report/TV3_review_deception.md` | Phần của TV3: dòng B.3, B.5, nội dung slide phần 1, 2, 4, 5, 6, 7 và 5 lưu ý khi ghép. Mọi khẳng định "đã làm" có minh chứng; kiểm cách ly độc lập, dựng lại lab, RUN-TEST, bảng điểm lộ chính thức ghi "dự kiến". Dòng BG-12 có ba người gửi nên giữ "Chưa" cho tới khi đủ phần của TV1, TV2, TV3 |
 | 2026-11-11 10:47 | BG-12 | TV1 → TV4 | Đã gửi | `report/TV1_lab.md`, `report/noi_dung_slide_bao_cao_tien_do.md` | Phần của TV1: dòng B.3, B.5, nội dung slide phần 2–7, kịch bản demo. Thêm bản nháp nội dung cho cả 14 slide để TV4 ghép. Mọi khẳng định "đã làm" có minh chứng; RUN-01, kiểm cách ly độc lập ghi "dự kiến". Dòng BG-12 giữ "Chưa" cho tới khi có phần của TV2 |
 | 2026-12-01 | BG-11 | TV3 → TV1 | Đã gửi | `review/issues.md` | Cập nhật: TV3 kiểm lại ISS-04 trên `512bdb8` của TV1, đã sửa đúng, **đóng**. ISS-01 → ISS-03 (TV2) vẫn mở; quy ước dòng bắt đầu/kết thúc của TV4 xử lý được ca ISS-01, chờ TV2 xác nhận |
+| 2026-12-05 16:04 | BG-12 | TV2 → TV4 | Đã gửi | `report/TV2_xu_ly_du_lieu.md` | Phần B.3, B.5 và nội dung slide TV2; số liệu smoke test được chạy lại, minh chứng có trong repo; RUN-01 và O1/O4/O6 từ RUN ghi chưa có/dự kiến |
