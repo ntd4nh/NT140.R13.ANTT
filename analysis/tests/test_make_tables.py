@@ -160,6 +160,16 @@ def test_fixture_tables_counts_and_metadata(tmp_path):
     assert all(row["password"] for row in o3_logins)
     assert "password" not in result.stdout.lower()
     assert all(row["password"] not in result.stdout for row in o3_logins)
+    for path in output_dir.iterdir():
+        text = path.read_text(encoding="utf-8")
+        metadata_text = (
+            text.splitlines()[0]
+            if path.suffix == ".md"
+            else "\n".join(line for line in text.splitlines() if line.startswith("# "))
+        )
+        assert "ĐƠN VỊ ĐẾM:" in metadata_text
+        assert "NGUỒN DỮ LIỆU:" in metadata_text
+        assert "SCRIPT:" in metadata_text
 
 
 def test_smoke_matrix_is_split_by_sessions_and_logins_and_redacts_passwords(
@@ -218,6 +228,10 @@ def test_lab_o3_marks_passwords_as_fake_and_never_prints_them(tmp_path):
     assert o3_rows
     assert all(row["password"] != "[ĐÃ ẨN]" for row in o3_rows)
     assert all(row["password"] not in result.stdout for row in o3_rows)
+    assert all(
+        path.name.startswith(("O1_", "O2_", "O3_", "O4_", "O5_", "O6_"))
+        for path in output_dir.iterdir()
+    )
     assert "LabOnly-2026" not in result.stdout
 
 
