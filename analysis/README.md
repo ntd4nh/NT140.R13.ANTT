@@ -89,6 +89,43 @@ resolve; nếu đầu ra trỏ vào `data/raw/` hoặc thư mục đầu vào, c
 với mã thoát khác 0. Hash sai, thiếu manifest hoặc thiếu file log cũng làm
 chương trình dừng trước khi tạo đầu ra. Không sửa log gốc để xử lý lỗi.
 
+## Sinh bảng phân tích (WP-08)
+
+`analysis.make_tables` nhận thư mục đã xử lý có `events.csv` và `sessions.csv`.
+Mặc định chọn đầu ra `results/<run_id>/`:
+
+```bash
+python -m analysis.make_tables --run-dir data/processed/RUN-01 --out-results results/RUN-01
+```
+
+Lệnh trên sinh O1 (bảng phiên), O2 (sự kiện theo loại và kịch bản), O3 (lần
+đăng nhập và lệnh theo lệnh gốc) và hai ma trận O6 riêng: số phiên, số lần
+đăng nhập theo IP nguồn × giao thức. Mỗi bảng có CSV và Markdown. Các phiên
+không khớp, mơ hồ hoặc cần review vẫn được giữ trong O1; O6/O3 ghi chú số phiên
+chưa gắn kịch bản. IP nguồn trong bảng là máy tạo tương tác trong lab.
+
+Để sinh thêm O4, chọn phiên trực tiếp hoặc chọn một scenario chỉ có một phiên:
+
+```bash
+python -m analysis.make_tables --run-dir data/processed/RUN-01 --scenario KB-03 --out-results results/RUN-01
+python -m analysis.make_tables --run-dir data/processed/RUN-01 --session <session_id> --out-results results/RUN-01
+```
+
+Nếu một scenario khớp nhiều phiên, chương trình dừng và yêu cầu `--session`.
+O4 sắp sự kiện theo UTC, tính giây tương đối từ `cowrie.session.connect`, và
+không xuất trường password.
+
+Với dữ liệu có `data_origin` khác `lab`, phải chỉ rõ `--allow-minh-hoa` và
+`--out-results` ngoài workspace (thư mục tạm). Tên tệp có tiền tố
+`MINH_HOA_`, có dòng `DỮ LIỆU MINH HỌA – KHÔNG DÙNG TRONG KẾT QUẢ`, và không
+được ghi vào `results/` hoặc `data/raw/`. O3 chỉ hiển thị password giả của lab
+khi nguồn là `lab` hoặc fixture tự soạn `minh_hoa`; nguồn `tham_khao` được ẩn.
+CLI chỉ in đường dẫn đầu ra, không in password.
+
+Mỗi CSV/Markdown ghi đơn vị đếm, `run_id`, `data_origin` và tên script; không
+ghi thời điểm sinh nên cùng đầu vào tạo byte giống nhau. Bộ sinh không làm O5
+(đối chiếu nhật ký–log), O7 (điểm lộ) hoặc phân loại behavior.
+
 ## Kiểm thử
 
 ```bash
