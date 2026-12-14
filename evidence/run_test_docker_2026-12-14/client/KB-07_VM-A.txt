@@ -1,0 +1,6 @@
+Warning: Permanently added '[192.168.239.20]:2222' (ED25519) to the list of known hosts.
+labuser@192.168.239.20's password: 
+labuser
+Linux svr04 6.1.0-21-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.90-1 (2024-05-03) x86_64 GNU/Linux
+svr04
+uid=5212(labuser) gid=5212(labuser) groups=5212(labuser)

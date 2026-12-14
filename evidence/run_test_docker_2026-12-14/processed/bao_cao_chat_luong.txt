@@ -1,0 +1,52 @@
+run_id: RUN-TEST-DOCKER-01
+data_origin: lab
+1. Đầu vào và SHA-256
+   File log: cowrie.json
+   OK: cowrie.json
+   OK: downloads/f03e36aab0cfe7b032621bd9488b434a049fd1c87cd6be6ed837cf012afed553
+   OK: run_note.txt
+   OK: tty/2638f1c1c2018567a46a4cae049dd90db2d468e1538d60d328f2707d071f73c5
+   OK: tty/3003106954f04d4ac39c0e481897b7998c023070c919157cfd98e524739fe39b
+   OK: tty/4de557bad84b0a47eccd1b5cef543115fa9b0dd887d5c104ea6e200366209bf0
+   OK: tty/6a14caa12495c3e5b2b126700c82fbde385e97be1e29a9edbe000d95ca83aa9b
+   OK: tty/de14483d3cd2c6ace2d3b74269830ca039208789532dbff7dd21fe880bcc5b08
+2. Đọc dòng và khử trùng
+   Dòng vật lý: 104
+   JSON hợp lệ: 104
+   JSON hỏng: 0
+   Dòng trống: 0
+   Bản trùng dư đã loại: 0
+3. Phân loại sự kiện
+   Giữ - analysis: 89
+   Giữ - known_auxiliary: 15
+   Event lạ bị loại: 0
+   Không có event lạ; known_auxiliary không tính là event lạ.
+4. Trường bắt buộc thiếu theo event_type
+   Mất dữ liệu thật:
+      Không có.
+   Hệ quả bình thường của phiên chỉ dò cổng (không bắt tay SSH):
+      Phiên chỉ dò cổng: 0
+      client.version rỗng, nếu có, ở các phiên này được tách khỏi mất dữ liệu thật.
+5. Timestamp lỗi
+   Thiếu timestamp: 0
+   Không parse được: 0
+6. Phiên, suy luận và đơn vị đếm
+   Phiên tổng: 11
+   scenario unmatched: 0
+   scenario ambiguous: 0
+   scenario needs_review: 0
+   protocol suy từ cổng (event): 0
+   duration tự tính (event đóng phiên): 0
+   Đơn vị đếm: sự kiện = dòng JSON; lần đăng nhập = event login.failed/success; phiên = session_id duy nhất.
+   Sự kiện giữ trong events.csv: 104
+   Lần đăng nhập giữ: 16
+   Phiên giữ trong sessions.csv: 11
+   Dung sai thao tác cộng vào cuối cửa sổ: 0.0s
+   Cửa sổ KB-01 / 192.168.239.10:2222: 4 dòng; BAT_DAU=có; KET_THUC=có
+   Cửa sổ KB-02 / 192.168.239.10:2222: 12 dòng; BAT_DAU=có; KET_THUC=có
+   Cửa sổ KB-03 / 192.168.239.10:2222: 15 dòng; BAT_DAU=có; KET_THUC=có
+   Cửa sổ KB-06 / 192.168.239.10:2222: 14 dòng; BAT_DAU=có; KET_THUC=có
+   Cửa sổ KB-07 / 192.168.239.10:2222: 6 dòng; BAT_DAU=có; KET_THUC=có
+   Cửa sổ KB-08 / 192.168.239.10:2222: 12 dòng; BAT_DAU=có; KET_THUC=có
+   Cửa sổ KB-09 / 192.168.239.10:2223: 12 dòng; BAT_DAU=có; KET_THUC=có
+7. Báo lỗi review: không phát sinh issue cho review/issues.md

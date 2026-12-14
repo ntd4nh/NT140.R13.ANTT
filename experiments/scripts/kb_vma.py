@@ -569,8 +569,8 @@ def main() -> int:
     ap.add_argument("--nguoi", default=NGUOI, help="ghi vào cột nguoi_thuc_hien")
     args = ap.parse_args()
     globals()["NGUOI"] = args.nguoi
-    if not re.fullmatch(r"RUN-\d{2}|CHUAN-BI[A-Za-z0-9_-]*", args.run):
-        ap.error("--run phải dạng RUN-xx hoặc CHUAN-BI…")
+    if not re.fullmatch(r"RUN-\d{2}|RUN-TEST[A-Za-z0-9_-]*|CHUAN-BI[A-Za-z0-9_-]*", args.run):
+        ap.error("--run phải dạng RUN-xx, RUN-TEST… (WP-09) hoặc CHUAN-BI…")
     out = args.out.expanduser()
     out.mkdir(parents=True, exist_ok=True)
     ten_tr = {"KB-01": "KB-01_VM-A.txt", "KB-02": "KB-02_VM-A.txt", "KB-03": "KB-03_VM-A.txt",

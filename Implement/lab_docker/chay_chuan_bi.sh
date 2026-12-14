@@ -7,17 +7,14 @@
 set -eu
 export MSYS_NO_PATHCONV=1          # Git Bash: không đổi /home/... thành đường dẫn Windows
 RUN="${1:?Cần mã lượt, ví dụ CHUAN-BI-DOCKER-01}"; shift || true
-case "$RUN" in CHUAN-BI*) ;; *) echo "Lab Docker chỉ dùng mã CHUAN-BI…, không dùng RUN-xx" >&2; exit 2;; esac
+case "$RUN" in CHUAN-BI*|RUN-TEST*) ;; *) echo "Lab Docker chỉ dùng mã CHUAN-BI… hoặc RUN-TEST… (WP-09), không dùng RUN-xx" >&2; exit 2;; esac
 KBS="${*:-KB-01 KB-02 KB-03 KB-06 KB-07 KB-08 KB-09 KB-03-THAT}"
 OUT="/home/labadmin/tv4/out/$RUN"
 SC="/home/labadmin/tv4/scripts"
 for kb in $KBS; do
   echo "===== $kb ($(date -u +%H:%M:%SZ))"
-  if [ "$kb" = "KB-09" ]; then
-    docker compose exec -T attacker python3 "$SC/kb_host.py" --run "$RUN" --kb KB-09 --out "$OUT"
-  else
-    docker compose exec -T attacker python3 "$SC/kb_vma.py" --run "$RUN" --kb "$kb" --out "$OUT"
-  fi
+  # Từ RUN-01, KB-09 (Telnet từ VM-A) nằm trong kb_vma.py.
+  docker compose exec -T attacker python3 "$SC/kb_vma.py" --run "$RUN" --kb "$kb" --out "$OUT"
   sleep 12
 done
 echo "Xong. Nhật ký và transcript: du_lieu/attacker/$RUN/ ; log Cowrie: du_lieu/log/cowrie.json"

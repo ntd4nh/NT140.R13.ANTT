@@ -1,0 +1,14 @@
+So RUN-TEST-DOCKER-01 với RUN-01 (chỉ phiên nguồn VM-A 192.168.239.10). Mỗi ô: RUN-01 / RUN-TEST
+| KB | phien | su_kien | login_failed | login_success | lenh | Danh sách lệnh giống, cùng thứ tự |
+| --- | --- | --- | --- | --- | --- | --- |
+| KB-01 | 1 / 1 | 4 / 4 | 0 / 0 | 0 / 0 | 0 / 0 | có |
+| KB-02 | 2 / 2 | 19 / 19 | 5 / 5 | 1 / 1 | 1 / 1 | có |
+| KB-03 | 1 / 1 | 21 / 21 | 0 / 0 | 1 / 1 | 11 / 11 | có |
+| KB-06 | 4 / 4 | 20 / 20 | 4 / 4 | 0 / 0 | 0 / 0 | có |
+| KB-07 | 1 / 1 | 9 / 9 | 0 / 0 | 1 / 1 | 1 / 1 | có |
+| KB-08 | 1 / 1 | 18 / 18 | 0 / 0 | 1 / 1 | 8 / 8 | có |
+| KB-09 | 1 / 1 | 13 / 13 | 2 / 2 | 1 / 1 | 3 / 3 | có |
+| Tổng | 11 / 11 | 104 / 104 | 11 / 11 | 5 / 5 | 24 / 24 | |
+command_supported RUN-01: {'unknown': 23, 'unsupported': 1}
+command_supported RUN-TEST: {'unknown': 23, 'unsupported': 1}
+Số ô lệch: 0

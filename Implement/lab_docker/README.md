@@ -13,7 +13,7 @@ Lab này dựng lại phần VM-H và VM-A của lab VMware (`docs/02_so_do_lab.
 | Tập dượt quy trình RUN, thử bộ xử lý và bảng của TV2 trên log Cowrie thật | Nguồn Host `192.168.239.1` (KB-05, KB-01 lặp lại từ Windows): container không đóng vai này được |
 | | Đối chứng KB-03 "máy thật": container chạy trên nhân WSL2, không giống VM Ubuntu |
 
-Log sinh ở đây **không** đưa vào `data/raw/`. Script chỉ cho dùng mã lượt `CHUAN-BI…`.
+Log sinh ở đây **không** đưa vào `data/raw/`. Script chỉ cho dùng mã lượt `CHUAN-BI…` (phiên chuẩn bị) hoặc `RUN-TEST…` (kiểm thử tích hợp WP-09, xem `review/kiem_thu_tich_hop.md`); mã `RUN-xx` chính thức bị từ chối.
 
 ## Thành phần
 
@@ -36,6 +36,10 @@ docker compose up -d --build        # khởi động lab (lần đầu tự buil
 ./kiem_cach_ly.sh                   # BẮT BUỘC trước khi chạy kịch bản; phải ra "0 không đạt"
 ./chay_chuan_bi.sh CHUAN-BI-DOCKER-02            # chạy đủ KB nguồn VM-A
 ./chay_chuan_bi.sh CHUAN-BI-DOCKER-03 KB-07      # hoặc chỉ một vài KB
+# Lượt kiểm thử tích hợp: log phải bắt đầu trống, không lẫn phiên của kiem_cach_ly.sh
+docker compose stop honeypot && rm -rf du_lieu/log/* du_lieu/tty/* du_lieu/downloads/* && docker compose start honeypot
+docker compose logs honeypot | grep "Ready to accept"   # kiểm sẵn sàng bằng log, KHÔNG dùng nc (sẽ tạo phiên)
+./chay_chuan_bi.sh RUN-TEST-DOCKER-02
 docker compose down                 # tắt lab
 ```
 
