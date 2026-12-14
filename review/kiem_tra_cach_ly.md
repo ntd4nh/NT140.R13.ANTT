@@ -62,4 +62,8 @@ Phiên `74cc06546da7`, đăng nhập `labuser` bằng mật khẩu giả của l
 - Kết quả chung: **ĐẠT** (mọi dòng mục 1–4).
 - Giờ kết thúc (UTC): 2026-12-14T12:02:53Z
 - Log của lần kiểm này nằm trong `cowrie.json` ngày 2026-12-14 trước RUN-01, **không** đưa vào `data/raw/RUN-01/`.
-- TV3 đọc lại kết quả: chưa (không chặn BG-04).
+- TV3 đọc lại kết quả (2026-12-14): **khớp minh chứng**.
+  - Đã chạy `sha256sum -c SHA256SUMS` trong `evidence/kiem_tra_cach_ly_2026-12-14/`: 6/6 OK.
+  - Đối chiếu từng dòng 1.1, 1.3, 1.6, 2.1–2.6, 3.1–3.3 với file gốc (`muc1_vmx.txt`, `muc1_3.txt`, `muc1_2.txt`, `muc3_log_vmh.txt`): đúng như bảng.
+  - Lưu ý nhỏ, không đổi kết luận: phần đầu biên bản không ghi tên snapshot, trong khi điều kiện BG-04 nhắc tới snapshot. Biên bản chỉ ghi "kiểm trên trạng thái VM đang chạy", 12:02Z, trước RUN-01.
+  - Dòng 3.3 (`wget` in giả "connected.") được đưa vào bảng điểm lộ thành D8 (`results/RUN-01/diem_lo.md`).

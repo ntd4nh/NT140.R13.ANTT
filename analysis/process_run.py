@@ -400,7 +400,9 @@ def _classify_and_normalize(
         if event_type == "cowrie.command.failed" and session_id:
             input_value = event.get("input")
             if isinstance(input_value, str):
-                command_failures.add((session_id, input_value))
+                # Cowrie 3.1.6 ghi input của command.failed có khoảng trắng thừa ở cuối
+                # (ISS-06), nên chỉ so khớp sau khi bỏ khoảng trắng hai đầu.
+                command_failures.add((session_id, input_value.strip()))
         record["timestamp"] = timestamp
         record["event_type"] = event_type
         record["session_id"] = session_id
@@ -468,7 +470,8 @@ def _classify_and_normalize(
                 if event_type == "cowrie.command.input":
                     command_supported = (
                         "unsupported"
-                        if session_id and (session_id, command) in command_failures
+                        if session_id
+                        and (session_id, command.strip()) in command_failures
                         else "unknown"
                     )
                 else:

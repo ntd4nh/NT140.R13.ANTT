@@ -68,6 +68,8 @@ Nguồn: danh sách TV1 gửi (BG-08, `Implement/lab/cowrie/README.md`). TV3 đ�
 
 ## 5. Điểm lộ (O7) – quan sát ban đầu
 
+> **Cập nhật 2026-12-14:** đã có bảng điểm lộ chính thức từ RUN-01 ở `results/RUN-01/diem_lo.md` (D1–D11). Các dòng L3, L4, L7, L8 dưới đây đã có căn cứ ở bảng đó; L5 vẫn dự kiến. Bảng dưới giữ nguyên làm lịch sử quan sát ban đầu.
+
 Điểm lộ là dấu hiệu giúp kẻ tấn công nhận ra đây là honeypot. Bảng đầy đủ từ RUN-01 sẽ nằm ở `results/RUN-xx/diem_lo.md`. Hiện chỉ có cấu hình, log smoke test và quan sát của TV1, nên bảng dưới ghi rõ mức căn cứ.
 
 | # | Điểm lộ | Căn cứ | Mức căn cứ |
