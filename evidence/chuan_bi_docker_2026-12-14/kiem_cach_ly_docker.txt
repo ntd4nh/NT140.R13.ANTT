@@ -1,0 +1,26 @@
+Giờ UTC: 2026-12-14T12:06:17Z
+Image honeypot: "ID":"sha256:99dc2531f317b0d1a44feccd1cdd2a5ec8fc456b31cb0ed59e7bed1a35dbd345"
+--- Cấu hình mạng
+ĐẠT     | mong=ok thực tế=ok (mã 0) | mạng lab là internal |  
+ĐẠT     | mong=ok thực tế=ok (mã 0) | honeypot, attacker không publish cổng nào ra Windows/LAN |  
+ĐẠT     | mong=loi thực tế=loi (mã 1) | attacker không có default route |  
+--- Từ attacker (thay VM-A)
+ĐẠT     | mong=loi thực tế=loi (mã 2) | ping 1.1.1.1 | ping: connect: Network is unreachable 
+ĐẠT     | mong=loi thực tế=loi (mã 7) | curl http://1.1.1.1 | curl: (7) Failed to connect to 1.1.1.1 port 80 after 0 ms: Couldn't connect to server 
+ĐẠT     | mong=loi thực tế=loi (mã 2) | phân giải tên example.com |  
+ĐẠT     | mong=loi thực tế=loi (mã 6) | curl https://example.com | curl: (6) Could not resolve host: example.com 
+ĐẠT     | mong=loi thực tế=loi (mã 1) | tới máy Windows (host.docker.internal:445) | nc: getaddrinfo for host "host.docker.internal" port 445: Temporary failure in name resolution 
+--- Từ container honeypot (thay VM-H)
+ĐẠT     | mong=loi thực tế=loi (mã 1) | TCP 1.1.1.1:80 | Traceback (most recent call last):   File "<string>", line 1, in <module>     import socket;socket.create_conn
+ĐẠT     | mong=loi thực tế=loi (mã 1) | TCP 8.8.8.8:53 | Traceback (most recent call last):   File "<string>", line 1, in <module>     import socket;socket.create_conn
+ĐẠT     | mong=loi thực tế=loi (mã 1) | phân giải tên example.com | Traceback (most recent call last):   File "<string>", line 1, in <module>     import socket;socket.getaddrinfo
+--- Trong lab (phải thông)
+ĐẠT     | mong=ok thực tế=ok (mã 0) | attacker → honeypot SSH 2222 | Connection to 192.168.239.20 2222 port [tcp/*] succeeded! 
+ĐẠT     | mong=ok thực tế=ok (mã 0) | attacker → honeypot Telnet 2223 | Connection to 192.168.239.20 2223 port [tcp/*] succeeded! 
+--- Từ shell giả của Cowrie (Cowrie tải file thật khi gặp wget/curl)
+ĐẠT     | mong=ok thực tế=ok (mã 0) | wget http://1.1.1.1/ trong shell giả (lệnh chạy; xem dòng file_download bên dưới) | Warning: Permanently added '[192.168.239.20]:2222' (ED25519) to the list of known hosts.  --2026-12-14 12:06:2
+Sự kiện tải file trong log của lượt kiểm này:
+{"session":"65b2a9d34228","protocol":"ssh","src_ip":"192.168.239.10","src_port":44516,"dst_ip":"192.168.239.20","dst_port":2222,"duplicate":false,"outfile":"var/lib/cowrie/downloads/879c47ceb085a673a2
+{"session":"1f90c37378ca","protocol":"ssh","src_ip":"192.168.239.10","src_port":60000,"dst_ip":"192.168.239.20","dst_port":2222,"url":"http://1.1.1.1/nt140_cach_ly","eventid":"cowrie.session.file_down
+ĐẠT       | không có cowrie.session.file_download thành công
+Tổng: 15 đạt, 0 không đạt

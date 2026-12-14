@@ -1,6 +1,6 @@
 # Xác nhận quy ước nhật ký H.2 theo mã hiện tại
 
-**Từ:** TV2 · **Gửi:** TV4 · **Ngày:** 2026-12-03 · **Trạng thái:** Đã đối chiếu; có điểm cần TV4 cập nhật
+**Từ:** TV2 · **Gửi:** TV4 · **Ngày:** 2026-12-03 · **Trạng thái:** Đã đối chiếu; 5 điểm cần cập nhật đã sửa trong `experiments/quy_uoc_nhat_ky.md` ngày 2026-12-14 (TV3 soạn thay TV4, chờ TV4 duyệt)
 
 Đã đối chiếu `experiments/quy_uoc_nhat_ky.md` với `analysis/process_run.py`. Các trích dẫn `pr:` dưới đây là số dòng hiện tại, thay cho các số theo commit `9c75ec0`.
 

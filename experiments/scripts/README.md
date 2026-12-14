@@ -1,6 +1,6 @@
 # Script thực nghiệm của TV4 (WP-04, WP-06)
 
-**Người viết:** TV4 (có AI hỗ trợ) · **Ngày:** 2026-11-11
+**Người viết:** TV4 (có AI hỗ trợ) · **Ngày:** 2026-11-11 · **Cập nhật 2026-12-14:** TV3 soạn thay TV4 (TV4 đồng ý) phần KB-06 → KB-09, **chờ TV4 duyệt**
 
 > **Trạng thái:** đã chạy thật trên lab ngày 2026-12-14 (TV1): phiên chuẩn bị (`evidence/chuan_bi_RUN-01/`) và RUN-01 (`data/raw/RUN-01/`). Đã sửa K2 (`--nguoi`, mặc định `TV1`), K3 (askpass không còn để `sleep` treo) và thêm `--khoa` cho `do_lech_gio.py`. `doi_chieu.py` bổ sung 3 quy tắc gán theo log thật: `command.failed` có dấu cách cuối, `log.closed` của phiên exec, `session.file_download` của lệnh chuyển hướng.
 
@@ -23,7 +23,7 @@ Mỗi script ghi giờ UTC đúng lúc gửi thao tác và ghi transcript thô. 
 Các bước có `sudo` phải do người có quyền tự chạy; script không nhận mật khẩu.
 
 1. Kiểm cách ly (phép kiểm của TV4, theo các lệnh trong `review/kiem_tra_cach_ly.md`), lưu vào `evidence/kiem_tra_cach_ly_TV4/`. Không điền vào biên bản của TV3.
-2. Chép script sang VM-A qua cổng quản trị: `scp experiments/scripts/kb_vma.py labadmin@192.168.239.10:~/tv4/`.
+2. Chép script sang VM-A qua cổng quản trị: `scp experiments/scripts/kb_vma.py experiments/scripts/kb_host.py labadmin@192.168.239.10:~/tv4/` (`kb_host.py` cho KB-09).
 3. **Phiên chuẩn bị** (trước khi xoay log, không thuộc RUN), mỗi kịch bản một lần với `--run CHUAN-BI` và thư mục `--out` riêng. Đọc `cowrie.json` trên VM-H để xác nhận: cặp sai bị từ chối, cặp đúng vào được, số lần thử đúng thiết kế, KB-01 **không** có `cowrie.login.*`, Telnet cho thử 3 lần trong một kết nối.
 4. `python experiments/scripts/do_lech_gio.py --run RUN-xx --nhan truoc`.
 5. Xoay log có kiểm soát trên VM-H (prompt TV4 mục 7.2.5; cần sudo). Không chạy qua 00:00 UTC.
@@ -65,3 +65,5 @@ Một kịch bản chạy sai: dừng lượt, vẫn xuất RUN đó và ghi "l�
 Rủi ro cần xem ở phiên chuẩn bị: chuỗi dấu nhắc thật của Cowrie (`password:`, `login:`, `$ `); Telnet nhận `\r\n` hay `\n` (`--eol`); ssh của Git for Windows có chạy được askpass dạng `.sh` không; `kb_host.py` KB-01 dừng ssh bằng `taskkill /T` trước khi askpass trả về.
 
 Rủi ro riêng của KB-06..KB-09 (xem docs/03 các mục tương ứng, đánh dấu **[XM]**): KB-06 bốn username giả có bị từ chối không (userdb một dòng); KB-07 Cowrie ghi phiên `exec` ra sao (một `command.input` chứa cả chuỗi? có `log.closed`/`client.size` không?); KB-08 Cowrie có hỗ trợ `crontab`/`history` không (nếu không sinh `command.failed` — vẫn là dữ liệu O7) và shell giả có giữ chuỗi khóa trong `authorized_keys` trong cùng phiên không; KB-09 Telnet cho thử mấy lần/kết nối (nếu chỉ 2 thì bỏ cặp giả thứ hai).
+
+TV3 cũng đã chạy bản KB-06 → KB-09 do TV3 soạn trên lab Docker (`evidence/chuan_bi_docker_2026-12-14/`); bản đó không dùng cho RUN-01.

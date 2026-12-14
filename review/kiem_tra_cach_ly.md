@@ -1,7 +1,13 @@
 # Biên bản kiểm tra cách ly (WP-03, BG-04)
 
-**Người kiểm:** TV1 (có AI hỗ trợ, chạy qua SSH từ máy host) · **Người kiểm tra lại biên bản:** không có (nhóm bỏ bước review từ 2026-12-14)
+**Người kiểm:** TV1 (**tự kiểm của người dựng lab**, AI hỗ trợ chạy lệnh qua SSH từ máy host) · **Người đọc lại kết quả:** TV3 (không chặn BG-04)
 **Trạng thái:** **ĐẠT** toàn bộ (mục 1.3 chạy lúc 12:27 UTC, sau khi có sudo tạm).
+
+**Thay đổi quy trình (quyết định ngày 2026-12-14, TV3 đề xuất):** ban đầu biên bản này do TV3 kiểm độc lập; nhóm chấp nhận để TV1 tự kiểm. Cách làm lần này:
+
+- Chạy trên đúng lab VMware của RUN-01, sau lần sửa cấu hình cuối, ngay trước RUN-01 (RUN-01 bắt đầu 12:28:36 UTC).
+- Kết quả **nguyên văn** của từng lệnh lưu trong `evidence/kiem_tra_cach_ly_2026-12-14/` kèm `SHA256SUMS`. Không ghi phiên bằng `script` vì lệnh được chạy từ xa qua SSH; file kết quả là đầu ra trực tiếp của các lệnh đó.
+- Không chép kết quả lần tự kiểm ngày 10/11.
 
 Kết quả gốc nằm trong `evidence/kiem_tra_cach_ly_2026-12-14/`. Kết quả mong đợi của mọi thử kết nối ra ngoài là **thất bại**.
 
@@ -56,4 +62,4 @@ Phiên `74cc06546da7`, đăng nhập `labuser` bằng mật khẩu giả của l
 - Kết quả chung: **ĐẠT** (mọi dòng mục 1–4).
 - Giờ kết thúc (UTC): 2026-12-14T12:02:53Z
 - Log của lần kiểm này nằm trong `cowrie.json` ngày 2026-12-14 trước RUN-01, **không** đưa vào `data/raw/RUN-01/`.
-- Kiểm tra lại biên bản: không có (bỏ review).
+- TV3 đọc lại kết quả: chưa (không chặn BG-04).

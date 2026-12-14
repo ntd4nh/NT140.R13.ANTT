@@ -1,0 +1,55 @@
+# Lab Docker của NT140 – chỉ dùng cho phiên chuẩn bị, tập dượt và tái lập (WP-09).
+# KHÔNG thay lab VMware của TV1 cho RUN chính thức, KHÔNG thay kiểm tra cách ly BG-04.
+# Hướng dẫn: Implement/lab_docker/README.md
+name: nt140-lab
+
+services:
+  honeypot:                      # thay VM-H
+    # Cowrie 3.1.6, ghim theo digest đã kiểm ngày 2026-12-14 (tag sha-ea9513e)
+    image: cowrie/cowrie:3.1.6@sha256:99dc2531f317b0d1a44feccd1cdd2a5ec8fc456b31cb0ed59e7bed1a35dbd345
+    networks:
+      lab:
+        ipv4_address: 192.168.239.20
+    # Không có "ports:" → không mở cổng nào ra máy Windows hay mạng LAN.
+    configs:
+      - source: cowrie_cfg       # đúng file của TV1, chỉ khác mặc định ở dòng 813, 873
+        target: /cowrie/cowrie-git/etc/cowrie.cfg
+      - source: userdb
+        target: /cowrie/cowrie-git/etc/userdb.txt
+    volumes:
+      - ./du_lieu/log:/cowrie/cowrie-git/var/log/cowrie
+      - ./du_lieu/tty:/cowrie/cowrie-git/var/lib/cowrie/tty
+      - ./du_lieu/downloads:/cowrie/cowrie-git/var/lib/cowrie/downloads
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: "no"
+
+  attacker:                      # thay VM-A
+    build: ./attacker
+    image: nt140-lab-attacker:1
+    networks:
+      lab:
+        ipv4_address: 192.168.239.10
+    volumes:
+      - ../../experiments/scripts:/home/labadmin/tv4/scripts:ro
+      - ./du_lieu/attacker:/home/labadmin/tv4/out
+    cap_drop: [ALL]
+    cap_add: [NET_RAW]           # chỉ để chạy ping trong phép kiểm cách ly
+    security_opt: ["no-new-privileges:true"]
+    depends_on: [honeypot]
+    restart: "no"
+
+networks:
+  lab:
+    internal: true               # không có đường ra Internet, không NAT
+    ipam:
+      config:
+        - subnet: 192.168.239.0/24
+
+configs:
+  cowrie_cfg:
+    file: ../lab/cowrie/cowrie.cfg
+  userdb:
+    # Mật khẩu giả của lab, giống docs/03_kich_ban_thu_nghiem.md mục 0.2
+    content: |
+      labuser:x:LabOnly-2026

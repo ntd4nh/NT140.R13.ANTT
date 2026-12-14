@@ -1,5 +1,7 @@
 # Kịch bản thử nghiệm (WP-04)
 
+> **Bản kịch bản dùng cho RUN-01:** KB-06 → KB-09 trong file này là bản của TV4 (nhánh `tv4`, 2026-11-22), đúng bản script đã chạy RUN-01. Bản TV3 soạn thay TV4 cùng ngày 2026-12-14 (commit `a556490`) **không dùng**, vì RUN-01 đã chạy xong với bản của TV4; xem lịch sử Git nếu cần.
+>
 > **Kết quả các điểm [XM] trên lab thật (2026-12-14):** xem `evidence/chuan_bi_RUN-01/README.md`. Tóm tắt: KB-06 bốn username giả bị từ chối; KB-07 ghi **một** `command.input` chứa cả chuỗi exec; KB-08 `crontab -` không lỗi nhưng không lưu (`crontab -l` → `no crontab`), lệnh `echo ... >> .ssh/authorized_keys` sinh thêm `session.file_download` khi đóng phiên; KB-09 Telnet cho thử **3** lần/kết nối, Enter CRLF. Số liệu RUN-01 khớp đúng tổng mong đợi ở mục 0.4.
 
 **Người viết:** TV4 (có AI hỗ trợ) · **Ngày:** 2026-11-11, mở rộng 2026-11-22 · **Trạng thái:** bản đề xuất, chờ TV3 review; TV1 chưa xác nhận tính khả thi với cấu hình (kế hoạch E.4, WP-04)
@@ -94,7 +96,7 @@ Chi tiết theo kịch bản:
 
 ### 0.5. Tiền điều kiện chung
 
-1. Phép kiểm cách ly trước lượt đạt (bản của TV4: `evidence/kiem_tra_cach_ly_TV4/`). Bản này **không thay** biên bản độc lập của TV3 (`review/kiem_tra_cach_ly.md`, BG-04).
+1. BG-04 ở trạng thái "Đã gửi": biên bản `review/kiem_tra_cach_ly.md` do TV1 tự kiểm trên đúng lab sẽ chạy, kết quả đạt (quyết định ngày 2026-12-14, TV3 đề xuất). Với RUN-01: đạt, kiểm lúc 12:01–12:27 UTC ngày 2026-12-14.
 2. Cowrie nghe cổng 2222, 2223; `userdb.txt` đúng một dòng ở mục 0.2; hash `cowrie.cfg` và `userdb.txt` ghi vào `run_note.txt` (`config_version`).
 3. **Phiên chuẩn bị** (trước khi xoay log, không thuộc RUN): chạy thử từng script, xác nhận cặp sai bị từ chối, cặp đúng vào được, số lần thử trong log khớp thiết kế, KB-01 không sinh sự kiện đăng nhập, Telnet cho thử 3 lần trong một kết nối.
 4. Đo lệch giờ trước và sau lượt: `experiments/<RUN>/do_lech_gio.md`.

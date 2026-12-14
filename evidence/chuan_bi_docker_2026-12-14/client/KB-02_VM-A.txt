@@ -1,0 +1,22 @@
+Warning: Permanently added '[192.168.239.20]:2222' (ED25519) to the list of known hosts.
+labuser@192.168.239.20's password: 
+Permission denied, please try again.
+labuser@192.168.239.20's password: 
+Permission denied, please try again.
+labuser@192.168.239.20's password: 
+labuser@192.168.239.20: Permission denied (publickey,password).
+Warning: Permanently added '[192.168.239.20]:2222' (ED25519) to the list of known hosts.
+labuser@192.168.239.20's password: 
+Permission denied, please try again.
+labuser@192.168.239.20's password: 
+Permission denied, please try again.
+labuser@192.168.239.20's password: 
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+[4hlabuser@svr04:~$ exit
+[4lConnection to 192.168.239.20 closed.

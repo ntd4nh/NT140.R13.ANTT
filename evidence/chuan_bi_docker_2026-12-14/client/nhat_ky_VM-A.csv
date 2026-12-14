@@ -1,0 +1,78 @@
+run_id,scenario_id,step_no,time_utc_client,may_nguon,ip_nguon,dich_vu_cong,thao_tac,ket_qua_phia_client,nguoi_thuc_hien,ghi_chu
+CHUAN-BI-DOCKER-01,KB-01,0,2026-12-14T12:01:10.921Z,VM-A,192.168.239.10,ssh/2222,BAT_DAU,,TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-01,1,2026-12-14T12:01:10.923Z,VM-A,192.168.239.10,ssh/2222,MO_KET_NOI: ssh -v -p 2222 -o PubkeyAuthentication=no -o PreferredAuthentications=password -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null labuser@192.168.239.20,banner: OpenSSH_9.2p1 Debian-2+deb12u3; thấy dấu nhắc mật khẩu,TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-01,2,2026-12-14T12:01:12.842Z,VM-A,192.168.239.10,ssh/2222,HUY_DAU_NHAC: Ctrl+C,"ssh thoát, mã -2",TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-01,3,2026-12-14T12:01:12.847Z,VM-A,192.168.239.10,ssh/2222,KET_THUC,,TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-02,0,2026-12-14T12:01:25.191Z,VM-A,192.168.239.10,ssh/2222,BAT_DAU,,TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-02,1,2026-12-14T12:01:25.194Z,VM-A,192.168.239.10,ssh/2222,MO_KET_NOI: ssh -p 2222 -o PubkeyAuthentication=no -o PreferredAuthentications=password -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o NumberOfPasswordPrompts=3 labuser@192.168.239.20,thấy dấu nhắc mật khẩu,TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-02,2,2026-12-14T12:01:25.609Z,VM-A,192.168.239.10,ssh/2222,GUI_MAT_KHAU: LabWrong-01,"Permission denied, please try again.",TV4 (AI hỗ trợ),mật khẩu giả của lab
+CHUAN-BI-DOCKER-01,KB-02,3,2026-12-14T12:01:27.018Z,VM-A,192.168.239.10,ssh/2222,GUI_MAT_KHAU: LabWrong-02,"Permission denied, please try again.",TV4 (AI hỗ trợ),mật khẩu giả của lab
+CHUAN-BI-DOCKER-01,KB-02,4,2026-12-14T12:01:28.427Z,VM-A,192.168.239.10,ssh/2222,GUI_MAT_KHAU: LabWrong-03,"labuser@192.168.239.20: Permission denied (publickey,password).",TV4 (AI hỗ trợ),mật khẩu giả của lab
+CHUAN-BI-DOCKER-01,KB-02,5,2026-12-14T12:01:29.434Z,VM-A,192.168.239.10,ssh/2222,CLIENT_TU_NGAT: sau 3 lần sai,"ssh thoát, mã 255",TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-02,6,2026-12-14T12:01:31.445Z,VM-A,192.168.239.10,ssh/2222,MO_KET_NOI: ssh -p 2222 -o PubkeyAuthentication=no -o PreferredAuthentications=password -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o NumberOfPasswordPrompts=3 labuser@192.168.239.20,thấy dấu nhắc mật khẩu,TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-02,7,2026-12-14T12:01:31.863Z,VM-A,192.168.239.10,ssh/2222,GUI_MAT_KHAU: LabWrong-04,"Permission denied, please try again.",TV4 (AI hỗ trợ),mật khẩu giả của lab
+CHUAN-BI-DOCKER-01,KB-02,8,2026-12-14T12:01:33.279Z,VM-A,192.168.239.10,ssh/2222,GUI_MAT_KHAU: LabWrong-05,"Permission denied, please try again.",TV4 (AI hỗ trợ),mật khẩu giả của lab
+CHUAN-BI-DOCKER-01,KB-02,9,2026-12-14T12:01:34.690Z,VM-A,192.168.239.10,ssh/2222,GUI_MAT_KHAU: LabOnly-2026,thấy dấu nhắc shell: labuser@svr04:~$,TV4 (AI hỗ trợ),mật khẩu giả của lab
+CHUAN-BI-DOCKER-01,KB-02,10,2026-12-14T12:01:36.178Z,VM-A,192.168.239.10,ssh/2222,GO_LENH: exit,Connection to 192.168.239.20 closed.,TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-02,11,2026-12-14T12:01:36.203Z,VM-A,192.168.239.10,ssh/2222,KET_THUC,"ssh thoát, mã 0",TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-03,0,2026-12-14T12:01:48.555Z,VM-A,192.168.239.10,ssh/2222,BAT_DAU,,TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-03,1,2026-12-14T12:01:48.559Z,VM-A,192.168.239.10,ssh/2222,MO_KET_NOI: ssh -p 2222 -o PubkeyAuthentication=no -o PreferredAuthentications=password -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null labuser@192.168.239.20,thấy dấu nhắc mật khẩu,TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-03,2,2026-12-14T12:01:48.971Z,VM-A,192.168.239.10,ssh/2222,GUI_MAT_KHAU: LabOnly-2026,thấy dấu nhắc shell: labuser@svr04:~$,TV4 (AI hỗ trợ),mật khẩu giả của lab
+CHUAN-BI-DOCKER-01,KB-03,3,2026-12-14T12:01:50.468Z,VM-A,192.168.239.10,ssh/2222,GO_LENH: whoami,labuser,TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-03,4,2026-12-14T12:01:51.896Z,VM-A,192.168.239.10,ssh/2222,GO_LENH: id,uid=5212(labuser) gid=5212(labuser) groups=5212(labuser),TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-03,5,2026-12-14T12:01:53.324Z,VM-A,192.168.239.10,ssh/2222,GO_LENH: uname -a,Linux svr04 6.1.0-21-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.90-1 (2024-05-03) x86_64 GNU/Linux,TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-03,6,2026-12-14T12:01:54.753Z,VM-A,192.168.239.10,ssh/2222,GO_LENH: pwd,/home/labuser,TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-03,7,2026-12-14T12:01:56.179Z,VM-A,192.168.239.10,ssh/2222,GO_LENH: ls -la,drwxr-xr-x 1 root root 4096 2024-01-28 21:20 ..,TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-03,8,2026-12-14T12:01:57.619Z,VM-A,192.168.239.10,ssh/2222,GO_LENH: cat /etc/passwd,"phil:x:1000:1000:Phil California,,,:/home/phil:/bin/bash",TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-03,9,2026-12-14T12:01:59.081Z,VM-A,192.168.239.10,ssh/2222,GO_LENH: ps aux,ps aux,TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-03,10,2026-12-14T12:02:00.618Z,VM-A,192.168.239.10,ssh/2222,GO_LENH: ifconfig,RX bytes:75228502 (75.2 MB)  TX bytes:75228502 (75.2 MB),TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-03,11,2026-12-14T12:02:02.054Z,VM-A,192.168.239.10,ssh/2222,GO_LENH: ssh -V,"OpenSSH_7.9p1, OpenSSL 1.1.1a  20 Nov 2018",TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-03,12,2026-12-14T12:02:03.492Z,VM-A,192.168.239.10,ssh/2222,GO_LENH: nt140_cmd_khong_ton_tai,-bash: nt140_cmd_khong_ton_tai: command not found,TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-03,13,2026-12-14T12:02:04.964Z,VM-A,192.168.239.10,ssh/2222,GO_LENH: exit,Connection to 192.168.239.20 closed.,TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-03,14,2026-12-14T12:02:04.987Z,VM-A,192.168.239.10,ssh/2222,KET_THUC,"ssh thoát, mã 127",TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-06,0,2026-12-14T12:02:17.325Z,VM-A,192.168.239.10,ssh/2222,BAT_DAU,,TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-06,1,2026-12-14T12:02:17.328Z,VM-A,192.168.239.10,ssh/2222,MO_KET_NOI: ssh -p 2222 -o PubkeyAuthentication=no -o PreferredAuthentications=password -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o NumberOfPasswordPrompts=1 admin@192.168.239.20,thấy dấu nhắc mật khẩu,TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-06,2,2026-12-14T12:02:17.743Z,VM-A,192.168.239.10,ssh/2222,GUI_MAT_KHAU: LabSpray-2026,"admin@192.168.239.20: Permission denied (publickey,password).",TV4 (AI hỗ trợ),mật khẩu giả của lab
+CHUAN-BI-DOCKER-01,KB-06,3,2026-12-14T12:02:18.750Z,VM-A,192.168.239.10,ssh/2222,CLIENT_TU_NGAT: sau 1 lần sai,"ssh thoát, mã 255",TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-06,4,2026-12-14T12:02:19.756Z,VM-A,192.168.239.10,ssh/2222,MO_KET_NOI: ssh -p 2222 -o PubkeyAuthentication=no -o PreferredAuthentications=password -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o NumberOfPasswordPrompts=1 test@192.168.239.20,thấy dấu nhắc mật khẩu,TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-06,5,2026-12-14T12:02:20.170Z,VM-A,192.168.239.10,ssh/2222,GUI_MAT_KHAU: LabSpray-2026,"test@192.168.239.20: Permission denied (publickey,password).",TV4 (AI hỗ trợ),mật khẩu giả của lab
+CHUAN-BI-DOCKER-01,KB-06,6,2026-12-14T12:02:21.179Z,VM-A,192.168.239.10,ssh/2222,CLIENT_TU_NGAT: sau 1 lần sai,"ssh thoát, mã 255",TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-06,7,2026-12-14T12:02:22.188Z,VM-A,192.168.239.10,ssh/2222,MO_KET_NOI: ssh -p 2222 -o PubkeyAuthentication=no -o PreferredAuthentications=password -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o NumberOfPasswordPrompts=1 oracle@192.168.239.20,thấy dấu nhắc mật khẩu,TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-06,8,2026-12-14T12:02:22.604Z,VM-A,192.168.239.10,ssh/2222,GUI_MAT_KHAU: LabSpray-2026,"oracle@192.168.239.20: Permission denied (publickey,password).",TV4 (AI hỗ trợ),mật khẩu giả của lab
+CHUAN-BI-DOCKER-01,KB-06,9,2026-12-14T12:02:23.611Z,VM-A,192.168.239.10,ssh/2222,CLIENT_TU_NGAT: sau 1 lần sai,"ssh thoát, mã 255",TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-06,10,2026-12-14T12:02:24.622Z,VM-A,192.168.239.10,ssh/2222,MO_KET_NOI: ssh -p 2222 -o PubkeyAuthentication=no -o PreferredAuthentications=password -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o NumberOfPasswordPrompts=1 ubuntu@192.168.239.20,thấy dấu nhắc mật khẩu,TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-06,11,2026-12-14T12:02:25.037Z,VM-A,192.168.239.10,ssh/2222,GUI_MAT_KHAU: LabSpray-2026,"ubuntu@192.168.239.20: Permission denied (publickey,password).",TV4 (AI hỗ trợ),mật khẩu giả của lab
+CHUAN-BI-DOCKER-01,KB-06,12,2026-12-14T12:02:26.043Z,VM-A,192.168.239.10,ssh/2222,CLIENT_TU_NGAT: sau 1 lần sai,"ssh thoát, mã 255",TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-06,13,2026-12-14T12:02:27.054Z,VM-A,192.168.239.10,ssh/2222,KET_THUC,,TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-07,0,2026-12-14T12:02:39.373Z,VM-A,192.168.239.10,ssh/2222,BAT_DAU,,TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-07,1,2026-12-14T12:02:39.376Z,VM-A,192.168.239.10,ssh/2222,MO_KET_NOI: ssh -p 2222 -o PubkeyAuthentication=no -o PreferredAuthentications=password -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null labuser@192.168.239.20 uname -a; whoami; cat /proc/cpuinfo; nproc,thấy dấu nhắc mật khẩu,TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-07,2,2026-12-14T12:02:39.789Z,VM-A,192.168.239.10,ssh/2222,GUI_MAT_KHAU: LabOnly-2026,đã gửi; client tự chạy lệnh gửi kèm,TV4 (AI hỗ trợ),mật khẩu giả của lab
+CHUAN-BI-DOCKER-01,KB-07,3,2026-12-14T12:02:39.789Z,VM-A,192.168.239.10,ssh/2222,GO_LENH: uname -a; whoami; cat /proc/cpuinfo; nproc,2,TV4 (AI hỗ trợ),lệnh gửi kèm; client tự gửi ngay sau xác thực nên giờ lấy bằng giờ gửi mật khẩu
+CHUAN-BI-DOCKER-01,KB-07,4,2026-12-14T12:02:40.009Z,VM-A,192.168.239.10,ssh/2222,CLIENT_TU_NGAT: lệnh gửi kèm chạy xong,"ssh thoát, mã 0",TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-07,5,2026-12-14T12:02:40.015Z,VM-A,192.168.239.10,ssh/2222,KET_THUC,,TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-08,0,2026-12-14T12:02:52.365Z,VM-A,192.168.239.10,ssh/2222,BAT_DAU,,TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-08,1,2026-12-14T12:02:52.368Z,VM-A,192.168.239.10,ssh/2222,MO_KET_NOI: ssh -p 2222 -o PubkeyAuthentication=no -o PreferredAuthentications=password -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null labuser@192.168.239.20,thấy dấu nhắc mật khẩu,TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-08,2,2026-12-14T12:02:52.783Z,VM-A,192.168.239.10,ssh/2222,GUI_MAT_KHAU: LabOnly-2026,thấy dấu nhắc shell: labuser@svr04:~$,TV4 (AI hỗ trợ),mật khẩu giả của lab
+CHUAN-BI-DOCKER-01,KB-08,3,2026-12-14T12:02:54.268Z,VM-A,192.168.239.10,ssh/2222,GO_LENH: mkdir -p ~/.ssh,mkdir -p ~/.ssh,TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-08,4,2026-12-14T12:02:55.714Z,VM-A,192.168.239.10,ssh/2222,"GO_LENH: echo ""ssh-ed25519 NT140-KHOA-GIA-CUA-LAB-KHONG-PHAI-KHOA-THAT nt140-lab-gia"" >> ~/.ssh/authorized_keys","echo ""ssh-ed25519 NT140-KHOA-GIA-CUA-LAB-KHONG-PHAI-KHOA-THAT nt140-lab-gia"" >> ~/.ssh/authorized_keys",TV4 (AI hỗ trợ),dữ liệu giả của lab
+CHUAN-BI-DOCKER-01,KB-08,5,2026-12-14T12:02:57.282Z,VM-A,192.168.239.10,ssh/2222,GO_LENH: cat ~/.ssh/authorized_keys,ssh-ed25519 NT140-KHOA-GIA-CUA-LAB-KHONG-PHAI-KHOA-THAT nt140-lab-gia,TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-08,6,2026-12-14T12:02:58.747Z,VM-A,192.168.239.10,ssh/2222,GO_LENH: crontab -l,no crontab for labuser,TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-08,7,2026-12-14T12:03:00.180Z,VM-A,192.168.239.10,ssh/2222,"GO_LENH: echo ""*/10 * * * * /tmp/.nt140_lab_gia"" | crontab -","echo ""*/10 * * * * /tmp/.nt140_lab_gia"" | crontab -",TV4 (AI hỗ trợ),dữ liệu giả của lab
+CHUAN-BI-DOCKER-01,KB-08,8,2026-12-14T12:03:01.677Z,VM-A,192.168.239.10,ssh/2222,GO_LENH: history -c,history -c,TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-08,9,2026-12-14T12:03:03.114Z,VM-A,192.168.239.10,ssh/2222,GO_LENH: rm -f ~/.bash_history,rm -f ~/.bash_history,TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-08,10,2026-12-14T12:03:04.570Z,VM-A,192.168.239.10,ssh/2222,GO_LENH: unset HISTFILE,unset HISTFILE,TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-08,11,2026-12-14T12:03:06.022Z,VM-A,192.168.239.10,ssh/2222,GO_LENH: exit,Connection to 192.168.239.20 closed.,TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-08,12,2026-12-14T12:03:06.092Z,VM-A,192.168.239.10,ssh/2222,KET_THUC,"ssh thoát, mã 0",TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-09,0,2026-12-14T12:03:18.470Z,VM-A,192.168.239.10,telnet/2223,BAT_DAU,,TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-09,1,2026-12-14T12:03:18.473Z,VM-A,192.168.239.10,telnet/2223,MO_KET_NOI: telnet 192.168.239.20 2223,thấy login:,TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-09,2,2026-12-14T12:03:19.185Z,VM-A,192.168.239.10,telnet/2223,GUI_USERNAME: admin,thấy Password:,TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-09,3,2026-12-14T12:03:19.890Z,VM-A,192.168.239.10,telnet/2223,GUI_MAT_KHAU: IoTGia-01,Login incorrect,TV4 (AI hỗ trợ),mật khẩu giả của lab
+CHUAN-BI-DOCKER-01,KB-09,4,2026-12-14T12:03:20.597Z,VM-A,192.168.239.10,telnet/2223,GUI_USERNAME: root,thấy Password:,TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-09,5,2026-12-14T12:03:21.303Z,VM-A,192.168.239.10,telnet/2223,GUI_MAT_KHAU: IoTGia-02,Login incorrect,TV4 (AI hỗ trợ),mật khẩu giả của lab
+CHUAN-BI-DOCKER-01,KB-09,6,2026-12-14T12:03:22.011Z,VM-A,192.168.239.10,telnet/2223,GUI_USERNAME: labuser,thấy Password:,TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-09,7,2026-12-14T12:03:22.715Z,VM-A,192.168.239.10,telnet/2223,GUI_MAT_KHAU: LabOnly-2026,thấy dấu nhắc shell: labuser@svr04:~$,TV4 (AI hỗ trợ),mật khẩu giả của lab
+CHUAN-BI-DOCKER-01,KB-09,8,2026-12-14T12:03:23.427Z,VM-A,192.168.239.10,telnet/2223,GO_LENH: uname -m,x86_64,TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-09,9,2026-12-14T12:03:24.160Z,VM-A,192.168.239.10,telnet/2223,GO_LENH: cat /proc/cpuinfo,power management:,TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-09,10,2026-12-14T12:03:24.970Z,VM-A,192.168.239.10,telnet/2223,GO_LENH: busybox,zcat,TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-09,11,2026-12-14T12:03:25.740Z,VM-A,192.168.239.10,telnet/2223,GO_LENH: exit,exit,TV4 (AI hỗ trợ),
+CHUAN-BI-DOCKER-01,KB-09,12,2026-12-14T12:03:25.756Z,VM-A,192.168.239.10,telnet/2223,KET_THUC,server đã đóng kết nối,TV4 (AI hỗ trợ),

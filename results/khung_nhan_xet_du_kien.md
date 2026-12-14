@@ -29,7 +29,7 @@ Mỗi nhận xét khi viết thật phải đủ 4 phần: **quan sát → số 
 
 | Cần có | Ai | Trạng thái |
 | --- | --- | --- |
-| Phép kiểm cách ly trước lượt (của TV4) và biên bản độc lập của TV3 (BG-04) | TV4; TV3 | Chưa có |
+| Phép kiểm cách ly trước lượt (của TV4) và biên bản TV1 tự kiểm (BG-04, cập nhật 14/12) | TV4; TV1 | Chưa có |
 | `data/raw/<RUN>/` (log gốc, TTY, `run_note.txt`, `SHA256SUMS`) | TV4 + TV1 | Chưa có |
 | `experiments/nhat_ky_thu_nghiem.csv`, `experiments/transcript/<RUN>/`, `experiments/<RUN>/do_lech_gio.md` | TV4 | Chưa có |
 | `experiments/doi_chieu_<RUN>.csv` | TV4 | Chưa có (script sẵn: `experiments/scripts/doi_chieu.py`) |
