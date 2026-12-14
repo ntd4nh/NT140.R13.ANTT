@@ -195,8 +195,16 @@ def main() -> int:
                 them(r, k, sid, e, "khop" if e.get("input") == ct else "khong_khop",
                      "input khớp lệnh đã gõ" if e.get("input") == ct else f"input trong log là {e.get('input')!r}")
                 f = ke_tiep(cur, {"cowrie.command.failed"})
-                if f and f.get("input") == ct:
+                # Cowrie 3.1.6 ghi input của command.failed có dấu cách thừa ở cuối
+                # (phiên chuẩn bị lab Docker 2026-12-14), nên so sau khi bỏ khoảng trắng hai đầu.
+                if f and (f.get("input") or "").strip() == ct.strip():
                     them(r, k, sid, f, "khop", "shell giả báo lệnh không được hỗ trợ")
+                if ">" in ct:
+                    # Ghi file bằng chuyển hướng (KB-08): Cowrie sinh session.file_download có destfile,
+                    # không có url; đây là ghi file trong hệ thống file giả, không phải tải qua mạng.
+                    d = ke_tiep(cur, {"cowrie.session.file_download"})
+                    if d and d.get("destfile") and not d.get("url"):
+                        them(r, k, sid, d, "khop", f"Cowrie ghi việc ghi file {d.get('destfile')} (không phải tải qua mạng)")
                 if ct == "exit":
                     for loai in ("cowrie.log.closed", "cowrie.session.closed"):
                         e2 = ke_tiep(cur, {loai})

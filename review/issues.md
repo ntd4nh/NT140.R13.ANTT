@@ -17,6 +17,7 @@ cp -r evidence/smoke_test/{cowrie.json,cowrie.log,tty,SHA256SUMS} /tmp/tv3/RUN-S
 | ISS-03 | Thấp | TV2 | `docs/04_hop_dong_du_lieu.md` | Trạng thái BG-05 trong hợp đồng lỗi thời | Đóng (TV3 kiểm lại 2026-12-14) |
 | ISS-04 | Thấp | TV1 | `docs/02_so_do_lab.md`, `docs/01_quyet_dinh_pham_vi_cong_cu.md` | Còn chỗ trống và ghi chú "[cần xem trên máy thật]" đã có câu trả lời | Đóng (TV3 kiểm lại 2026-12-01) |
 | ISS-05 | Trung bình | TV2 | `analysis/make_tables.py` | O3 đếm một lệnh không tồn tại thành hai lần | Mở |
+| ISS-06 | Trung bình | TV2 | `analysis/process_run.py` | Lệnh không tồn tại bị gán `command_supported=unknown` vì `input` của `command.failed` có dấu cách thừa | Mở |
 
 ---
 
@@ -86,4 +87,17 @@ cp -r evidence/smoke_test/{cowrie.json,cowrie.log,tty,SHA256SUMS} /tmp/tv3/RUN-S
 - **Mong đợi:** `command_count` = 1. Theo hợp đồng (`docs/04_hop_dong_du_lieu.md` mục 10 câu h), `command.failed` đi ngay sau `command.input` cùng phiên, cùng `input`, nên đó là **một** lệnh. `sessions.csv` cũng chỉ đếm `command.input` vào `n_commands` (`analysis/process_run.py` khoảng dòng 818).
 - **Thực tế:** `command_count` = 2. Tổng O3 lệnh sẽ lệch với tổng `n_commands` của O1.
 - **Gợi ý (người xây quyết định):** chỉ đếm `cowrie.command.input`; nếu cần, thêm cột số lệnh `unsupported` dựa trên `command_supported`. Thêm test có cặp `input` + `failed`.
+- **Xác nhận trên log Cowrie thật (TV3, 2026-12-14):** phiên chuẩn bị trên lab Docker (`evidence/chuan_bi_docker_2026-12-14/`) cho tổng O3 lệnh = 27, tổng `n_commands` của O1 = 26; `nt140_cmd_khong_ton_tai` có `command_count` = 2.
 
+## ISS-06 – Lệnh không tồn tại bị gán `command_supported=unknown`
+
+- **Mức:** Trung bình. Cột `command_supported` sai cho mọi lệnh không được hỗ trợ, ảnh hưởng bảng điểm lộ O7 và mọi phép đếm lệnh `unsupported`.
+- **Vị trí:** `analysis/process_run.py`, khoảng dòng 400–403 (gom `command_failures` theo `(session_id, input)`) và 468–473 (tra cứu bằng `(session_id, command)`), so khớp chuỗi chính xác.
+- **Bước tái hiện:** dùng log thật `evidence/chuan_bi_docker_2026-12-14/` (chép ra thư mục tạm tên `CHUAN-BI-DOCKER-01`, thêm `run_note.txt` có `clock_offset_s=0`, tạo `SHA256SUMS` với tiền tố `./`), rồi:
+  ```bash
+  python -m analysis.process_run --run-dir <tmp>/CHUAN-BI-DOCKER-01 --data-origin lab --out-processed <tmp>/proc
+  grep nt140_cmd <tmp>/proc/events.csv
+  ```
+- **Mong đợi:** dòng `cowrie.command.input` của `nt140_cmd_khong_ton_tai` có `command_supported = unsupported`, theo hợp đồng mục 5 ("gán `unsupported` khi có `cowrie.command.failed` cùng `session_id` và cùng `input`").
+- **Thực tế:** `unknown`. Cowrie 3.1.6 ghi `input` của `command.failed` là `'nt140_cmd_khong_ton_tai '`, có dấu cách thừa ở cuối (`cowrie.json:41`), còn `command.input` là `'nt140_cmd_khong_ton_tai'` (`cowrie.json:40`). Hợp đồng mục 10 câu h ghi "cùng `input`" theo quan sát cũ của TV1; quan sát này chưa thấy được dấu cách.
+- **Gợi ý (người xây quyết định):** so sánh sau khi bỏ khoảng trắng hai đầu; cập nhật câu h của hợp đồng; thêm test có dấu cách thừa. `experiments/scripts/doi_chieu.py` đã sửa theo cách này.

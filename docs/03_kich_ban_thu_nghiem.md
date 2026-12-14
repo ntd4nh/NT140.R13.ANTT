@@ -10,6 +10,8 @@ File này chỉ ghi **mong đợi**. Kết quả thực tế của từng lượ
 
 Cách ghi nhật ký (dòng bắt đầu/kết thúc, định dạng giờ, khoảng nghỉ): `experiments/quy_uoc_nhat_ky.md`.
 
+**Phiên chuẩn bị trên lab Docker (2026-12-14):** Cowrie 3.1.6 cùng cấu hình của TV1 đã trả lời được phần lớn các điểm [XM] của các kịch bản nguồn VM-A. Chi tiết: `evidence/chuan_bi_docker_2026-12-14/README.md`. Trong file này, các ô đó ghi **[XM → Docker]**, nghĩa là đã quan sát trên Docker nhưng vẫn phải xác nhận lại ở phiên chuẩn bị trên lab VMware.
+
 ---
 
 ## 0. Quy ước chung
@@ -190,7 +192,7 @@ Trường đối chiếu chung: `src_ip`, `dst_port`, `protocol`, `session`, `ti
 | 9 | `ps aux` | `cowrie.command.input` | Log; transcript |
 | 10 | `ifconfig` | `cowrie.command.input` | Log; transcript |
 | 11 | `ssh -V` (gõ **bên trong** shell Cowrie) | `cowrie.command.input` | Log; transcript giữ cả stdout và stderr (mong đợi theo `cowrie.cfg:617`: `OpenSSH_7.9p1`) |
-| 12 | `nt140_cmd_khong_ton_tai` | `cowrie.command.input`; `cowrie.command.failed` **[XM]** (TV1 thấy cặp này khi gõ thêm ngoài smoke test) | Log; transcript |
+| 12 | `nt140_cmd_khong_ton_tai` | `cowrie.command.input`; `cowrie.command.failed` **[XM → Docker]**: có, nhưng `input` của `command.failed` có dấu cách thừa ở cuối | Log; transcript |
 | 13 | `exit` | `cowrie.command.input`, `cowrie.log.closed` (trường `ttylog`), `cowrie.session.closed` | Log; file TTY giải mã được bằng `review/tai_hien/doc_tty.py` |
 | 14 | Dòng **kết thúc** | Không có | Nhật ký |
 
@@ -279,11 +281,11 @@ Trường đối chiếu chung: `src_ip`, `dst_port`, `protocol`, `session`, `ti
 | 0 | Dòng **bắt đầu** | Không có | Nhật ký |
 | 1 | Mở kết nối (lệnh trên) | `session.connect`, `client.version`, `client.kex` | Log |
 | 2 | Gửi `LabOnly-2026` | `cowrie.login.success` | Log |
-| 3 | Lệnh gửi kèm chạy ngay sau đăng nhập, không gõ tay | **Một** `cowrie.command.input` có `input` là nguyên chuỗi `uname -a; whoami; cat /proc/cpuinfo; nproc` **[XM]** (TV1 thấy kiểu này khi chạy thử ngày 10/11; log không lưu trong repo). Có thể có `cowrie.command.failed` cho `nproc` **[XM]** | Log; transcript có output của lệnh |
-| 4 | Client tự thoát khi lệnh chạy xong | `cowrie.session.closed`; có thể có `cowrie.log.closed` **[XM]** | Log |
+| 3 | Lệnh gửi kèm chạy ngay sau đăng nhập, không gõ tay | **Một** `cowrie.command.input` có `input` là nguyên chuỗi `uname -a; whoami; cat /proc/cpuinfo; nproc` **[XM → Docker]**: đúng một. Không có `command.failed` cho `nproc` **[XM → Docker]** | Log; transcript có output của lệnh |
+| 4 | Client tự thoát khi lệnh chạy xong | `cowrie.log.closed`, `cowrie.session.closed` **[XM → Docker]** | Log |
 | 5 | Dòng **kết thúc** | Không có | Nhật ký |
 
-- **Không** mong đợi `cowrie.client.size` (không xin terminal) **[XM]**. Có hay không có file TTY: ghi đúng như thấy ở phiên chuẩn bị **[XM]**.
+- **Không** mong đợi `cowrie.client.size` (không xin terminal) **[XM → Docker]**: không có. Có `log.closed`, tức có file TTY **[XM → Docker]**.
 - Nếu phiên chuẩn bị cho thấy Cowrie tách thành nhiều `command.input`, ghi lại và sửa bảng này cùng tổng ở mục 0.4 **trước** RUN; nhật ký H.2 khi đó vẫn ghi một dòng `GO_LENH` với nguyên chuỗi (bảng đối chiếu sẽ báo phần chênh).
 - **Trường đối chiếu:** chung + `input`, có/không `client.size`, `duration_ms`, khoảng cách giữa `login.success` và `command.input`.
 - **Đơn vị đếm:** 1 phiên; 1 lần đăng nhập; 1 `command.input` **[XM]**.
@@ -306,10 +308,10 @@ Trường đối chiếu chung: `src_ip`, `dst_port`, `protocol`, `session`, `ti
 | 1 | Mở kết nối (như KB-03) | `session.connect`, `client.version`, `client.kex` | Log |
 | 2 | Gửi `LabOnly-2026` | `cowrie.login.success` (+ sự kiện phụ như KB-02 bước 9) | Log; transcript có dấu nhắc shell |
 | 3 | `mkdir -p ~/.ssh` | `cowrie.command.input` | Log |
-| 4 | `echo "ssh-ed25519 NT140-KHOA-GIA-CUA-LAB-KHONG-PHAI-KHOA-THAT nt140-lab-gia" >> ~/.ssh/authorized_keys` | `cowrie.command.input` (`input` chứa nguyên chuỗi khóa giả) | Log |
-| 5 | `cat ~/.ssh/authorized_keys` | `cowrie.command.input` | Log; transcript cho biết shell giả có giữ dòng vừa ghi trong cùng phiên không **[XM]** |
-| 6 | `crontab -l` | `cowrie.command.input`; có thể `cowrie.command.failed` **[XM]** | Log; transcript |
-| 7 | `echo "*/10 * * * * /tmp/.nt140_lab_gia" \| crontab -` | `cowrie.command.input`; có thể `cowrie.command.failed` cho `crontab` **[XM]** | Log; transcript |
+| 4 | `echo "ssh-ed25519 NT140-KHOA-GIA-CUA-LAB-KHONG-PHAI-KHOA-THAT nt140-lab-gia" >> ~/.ssh/authorized_keys` | `cowrie.command.input` (`input` chứa nguyên chuỗi khóa giả); `cowrie.session.file_download` có `destfile=/home/labuser/.ssh/authorized_keys`, **không có `url`** **[XM → Docker]**. Đây là ghi file trong hệ thống file giả, không phải tải qua mạng | Log |
+| 5 | `cat ~/.ssh/authorized_keys` | `cowrie.command.input` | Log; transcript **[XM → Docker]**: shell giả in lại đúng dòng vừa ghi |
+| 6 | `crontab -l` | `cowrie.command.input`; không có `command.failed` **[XM → Docker]** | Log; transcript in `no crontab for labuser` |
+| 7 | `echo "*/10 * * * * /tmp/.nt140_lab_gia" \| crontab -` | `cowrie.command.input`; không có `command.failed` **[XM → Docker]** | Log; transcript: `crontab -` không phản hồi gì |
 | 8 | `history -c` | `cowrie.command.input` | Log |
 | 9 | `rm -f ~/.bash_history` | `cowrie.command.input` | Log |
 | 10 | `unset HISTFILE` | `cowrie.command.input` | Log |
@@ -345,7 +347,7 @@ Trường đối chiếu chung: `src_ip`, `dst_port`, `protocol`, `session`, `ti
 | 7 | Gửi `LabOnly-2026` | `cowrie.login.success` | Log; transcript có dấu nhắc shell |
 | 8 | `uname -m` | `cowrie.command.input` | Log |
 | 9 | `cat /proc/cpuinfo` | `cowrie.command.input` | Log |
-| 10 | `busybox` | `cowrie.command.input`; có thể `cowrie.command.failed` **[XM]** | Log; transcript |
+| 10 | `busybox` | `cowrie.command.input`; không có `command.failed` **[XM → Docker]** | Log; transcript in `BusyBox v1.20.2 (Debian 1:1.20.0-7)`, hai phiên bản không khớp (ứng viên điểm lộ O7) |
 | 11 | `exit` | `cowrie.command.input`, `cowrie.log.closed`, `cowrie.session.closed` | Log |
 | 12 | Dòng **kết thúc** | Không có | Nhật ký |
 
