@@ -211,6 +211,9 @@ def main() -> int:
                 else:
                     them(r, k, sid, e, "khong_khop", f"phiên có {so_login} sự kiện đăng nhập")
             elif nhan == "CLIENT_TU_NGAT":
+                lc = ke_tiep(cur, {"cowrie.log.closed"})  # có thể có ở phiên lệnh gửi kèm (KB-07) [XM]
+                if lc:
+                    them(r, k, sid, lc, "khop", "đóng file TTY khi client thoát")
                 e = ke_tiep(cur, {"cowrie.session.closed"})
                 them(r, k, sid, e, "khop" if e else "khong_khop",
                      "phiên đóng sau khi client thoát" if e else "không thấy session.closed")

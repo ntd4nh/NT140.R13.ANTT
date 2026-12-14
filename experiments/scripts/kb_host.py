@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Chạy KB-05 (Telnet) và KB-01 lặp lại (SSH) từ máy host Windows vào honeypot.
+"""Chạy KB-05 (Telnet) và KB-01 lặp lại (SSH) từ máy host Windows vào honeypot; KB-09 (Telnet) từ VM-A.
 
-Người viết: TV4 (có AI hỗ trợ), 2026-11-11.
+Người viết: TV4 (có AI hỗ trợ), 2026-11-11. KB-09: TV3 soạn thay TV4 (có AI hỗ trợ), 2026-12-14,
+chờ TV4 duyệt. KB-09 phải chạy TRÊN VM-A (python3); script dừng nếu IP nguồn thật không phải 192.168.239.10.
 TRẠNG THÁI: CHƯA CHẠY THỬ TRÊN LAB. Phải chạy phiên chuẩn bị (``--run CHUAN-BI``)
 và đọc log Cowrie trước khi dùng cho một RUN thật.
 
@@ -19,6 +20,10 @@ Cách chạy trong PowerShell hoặc Git Bash trên máy host chạy lab:
 
     python experiments/scripts/kb_host.py --run RUN-01 --kb KB-05 --out experiments/RUN-01/host
     python experiments/scripts/kb_host.py --run RUN-01 --kb KB-01 --out experiments/RUN-01/host
+
+KB-09 chạy trên VM-A, cùng thư mục --out với kb_vma.py (ghi vào nhat_ky_VM-A.csv):
+
+    python3 kb_host.py --run RUN-01 --kb KB-09 --out ~/tv4/RUN-01
 
 Đầu ra trong --out: nhat_ky_Host.csv (dòng nhật ký H.2), KB-05_Host.txt (byte nhận được,
 đã bỏ byte điều khiển Telnet), KB-05_Host.raw (byte nhận được nguyên văn),
@@ -51,6 +56,10 @@ USER = "labuser"
 MK_KB05 = ["TelnetWrong-01", "TelnetWrong-02", "LabOnly-2026"]
 GHI_CHU_MK = "mật khẩu giả của lab"
 LENH_KB05 = ["whoami", "uname -a", "exit"]
+# KB-09: tài khoản "mặc định" giả của lab (không lấy từ danh sách mặc định thật), rồi cặp đúng.
+CAP_KB09 = [("admin", "IoTGia-01"), ("root", "IoTGia-02"), (USER, "LabOnly-2026")]
+LENH_KB09 = ["uname -m", "cat /proc/cpuinfo", "busybox", "exit"]
+IP_VMA = "192.168.239.10"
 SSH_MAC_DINH = "C:/Program Files/Git/usr/bin/ssh.exe"
 
 IAC, DONT, DO, WONT, WILL, SB, SE = 255, 254, 253, 252, 251, 250, 240
@@ -78,8 +87,10 @@ def truoc_dau_nhac(buf: bytes, moc: int, m: re.Match[bytes]) -> bytes:
 
 
 class NhatKy:
-    def __init__(self, path: Path, run_id: str, kb: str, dich_vu: str) -> None:
+    def __init__(self, path: Path, run_id: str, kb: str, dich_vu: str,
+                 may_nguon: str = MAY_NGUON, ip_nguon: str = IP_NGUON) -> None:
         self.path, self.run_id, self.kb, self.dich_vu = path, run_id, kb, dich_vu
+        self.may_nguon, self.ip_nguon = may_nguon, ip_nguon
 
     def dong(self, step: int, gio: str, thao_tac: str, ket_qua: str = "", ghi_chu: str = "") -> None:
         moi = not self.path.exists() or self.path.stat().st_size == 0
@@ -87,7 +98,7 @@ class NhatKy:
             w = csv.writer(f, lineterminator="\n")
             if moi:
                 w.writerow(COT)
-            w.writerow([self.run_id, self.kb, step, gio, MAY_NGUON, IP_NGUON,
+            w.writerow([self.run_id, self.kb, step, gio, self.may_nguon, self.ip_nguon,
                         self.dich_vu, thao_tac, ket_qua, NGUOI, ghi_chu])
         print(f"[{gio}] {self.kb} bước {step}: {thao_tac} -> {ket_qua}")
 
@@ -234,6 +245,35 @@ def kb05(run_id: str, out: Path, nghi: float, eol: bytes) -> None:
     nk.dong(step, gio_utc(), "KET_THUC", "server đã đóng kết nối")
 
 
+def kb09(run_id: str, out: Path, eol: bytes) -> None:
+    """Kiểu botnet IoT: thử nhanh vài cặp giả trong một kết nối, vào được thì dò thiết bị, không nghỉ."""
+    nk = NhatKy(out / "nhat_ky_VM-A.csv", run_id, "KB-09", "telnet/2223", "VM-A", IP_VMA)
+    nk.dong(0, gio_utc(), "BAT_DAU")
+    gio = gio_utc()
+    try:
+        tn = Telnet(2223, out / "KB-09_VM-A.txt", out / "KB-09_VM-A.raw", eol)
+        ip_that = tn.s.getsockname()[0]
+        if ip_that != IP_VMA:
+            tn.dong()
+            raise RuntimeError(f"IP nguồn là {ip_that}, không phải {IP_VMA}: KB-09 phải chạy trên VM-A")
+        tn.cho(MAU_LOGIN)
+    except Exception as loi:
+        nk.dong(1, gio, f"MO_KET_NOI: telnet {HONEYPOT} 2223", f"LỖI SCRIPT: {loi}")
+        raise
+    nk.dong(1, gio, f"MO_KET_NOI: telnet {HONEYPOT} 2223", "thấy login:")
+    step = 2
+    for i, (user, mk) in enumerate(CAP_KB09):
+        buoc_telnet(nk, tn, step, f"GUI_USERNAME: {user}", user, MAU_MK)
+        sau = MAU_SHELL if i == len(CAP_KB09) - 1 else MAU_LOGIN
+        buoc_telnet(nk, tn, step + 1, f"GUI_MAT_KHAU: {mk}", mk, sau, GHI_CHU_MK)
+        step += 2
+    for lenh in LENH_KB09:  # không nghỉ giữa lệnh: đặc trưng tự động
+        buoc_telnet(nk, tn, step, f"GO_LENH: {lenh}", lenh, None if lenh == "exit" else MAU_SHELL)
+        step += 1
+    tn.dong()
+    nk.dong(step, gio_utc(), "KET_THUC", "server đã đóng kết nối")
+
+
 ASKPASS_SH = """#!/bin/sh
 # Askpass cua TV4 cho KB-01: KHONG tra mat khau.
 # Ghi dau nhac ra file roi ngu; script chinh se dung ssh. Khong thoat som,
@@ -293,7 +333,7 @@ def main() -> int:
         luong.reconfigure(encoding="utf-8")  # console Windows mặc định cp1252
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--run", required=True, help="RUN-xx, hoặc CHUAN-BI cho phiên chuẩn bị")
-    ap.add_argument("--kb", required=True, choices=["KB-05", "KB-01"])
+    ap.add_argument("--kb", required=True, choices=["KB-05", "KB-01", "KB-09"])
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--nghi", type=float, default=1.0, help="giây nghỉ giữa hai lệnh ở KB-05")
     ap.add_argument("--eol", choices=["crlf", "lf"], default="crlf", help="ký tự Enter gửi qua Telnet")
@@ -301,12 +341,16 @@ def main() -> int:
     args = ap.parse_args()
     if not re.fullmatch(r"RUN-\d{2}|CHUAN-BI[A-Za-z0-9_-]*", args.run):
         ap.error("--run phải dạng RUN-xx hoặc CHUAN-BI…")
+    args.out = args.out.expanduser()
     args.out.mkdir(parents=True, exist_ok=True)
-    ten = {"KB-05": "KB-05_Host.txt", "KB-01": "KB-01_Host.txt"}[args.kb]
+    ten = {"KB-05": "KB-05_Host.txt", "KB-01": "KB-01_Host.txt", "KB-09": "KB-09_VM-A.txt"}[args.kb]
     if (args.out / ten).exists():
         ap.error(f"{args.out / ten} đã có; không ghi đè transcript. Dùng thư mục --out khác.")
+    eol = b"\r\n" if args.eol == "crlf" else b"\n"
     if args.kb == "KB-05":
-        kb05(args.run, args.out, args.nghi, b"\r\n" if args.eol == "crlf" else b"\n")
+        kb05(args.run, args.out, args.nghi, eol)
+    elif args.kb == "KB-09":
+        kb09(args.run, args.out, eol)
     else:
         kb01(args.run, args.out, args.ssh)
     return 0

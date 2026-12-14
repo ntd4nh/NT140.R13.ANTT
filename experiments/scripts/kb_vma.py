@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Chạy KB-01, KB-02, KB-03 từ VM-A vào honeypot, và đối chứng KB-03 trên VM-A thật.
+"""Chạy KB-01, KB-02, KB-03, KB-06, KB-07, KB-08 từ VM-A vào honeypot, và đối chứng KB-03 trên VM-A thật.
 
-Người viết: TV4 (có AI hỗ trợ), 2026-11-11.
+Người viết: TV4 (có AI hỗ trợ), 2026-11-11. KB-06, KB-07, KB-08: TV3 soạn thay TV4 (có AI hỗ trợ),
+2026-12-14, chờ TV4 duyệt. KB-09 (Telnet từ VM-A) nằm trong kb_host.py.
 TRẠNG THÁI: CHƯA CHẠY THỬ TRÊN LAB. Phải chạy phiên chuẩn bị (``--run CHUAN-BI``)
 và đọc log Cowrie trước khi dùng cho một RUN thật.
 
@@ -14,6 +15,9 @@ Cách chạy trên VM-A (user labadmin), mỗi kịch bản một lệnh:
     python3 kb_vma.py --run RUN-01 --kb KB-02 --out ~/tv4/RUN-01
     python3 kb_vma.py --run RUN-01 --kb KB-03 --out ~/tv4/RUN-01
     python3 kb_vma.py --run RUN-01 --kb KB-03-THAT --out ~/tv4/RUN-01   # đối chứng, không ghi nhật ký
+    python3 kb_vma.py --run RUN-01 --kb KB-06 --out ~/tv4/RUN-01
+    python3 kb_vma.py --run RUN-01 --kb KB-07 --out ~/tv4/RUN-01
+    python3 kb_vma.py --run RUN-01 --kb KB-08 --out ~/tv4/RUN-01
 
 Đầu ra trong thư mục --out:
     nhat_ky_VM-A.csv        dòng nhật ký H.2 (11 cột); giờ lấy đúng lúc gửi
@@ -54,6 +58,25 @@ LENH_KB03 = [
     "whoami", "id", "uname -a", "pwd", "ls -la", "cat /etc/passwd",
     "ps aux", "ifconfig", "ssh -V", "nt140_cmd_khong_ton_tai", "exit",
 ]
+# KB-06: một mật khẩu giả, nhiều username (docs/03 mục 0.2).
+USER_KB06 = ["admin", "test", "oracle", "ubuntu"]
+MK_KB06 = "LabSpray-2026"
+# KB-07: lệnh gửi kèm, không mở shell.
+LENH_KB07 = "uname -a; whoami; cat /proc/cpuinfo; nproc"
+# KB-08: khóa SSH giả chỉ là chuỗi văn bản, không phải khóa thật; dòng cron giả.
+KHOA_GIA = "ssh-ed25519 NT140-KHOA-GIA-CUA-LAB-KHONG-PHAI-KHOA-THAT nt140-lab-gia"
+LENH_KB08 = [
+    "mkdir -p ~/.ssh",
+    f'echo "{KHOA_GIA}" >> ~/.ssh/authorized_keys',
+    "cat ~/.ssh/authorized_keys",
+    "crontab -l",
+    'echo "*/10 * * * * /tmp/.nt140_lab_gia" | crontab -',
+    "history -c",
+    "rm -f ~/.bash_history",
+    "unset HISTFILE",
+    "exit",
+]
+GHI_CHU_GIA = "dữ liệu giả của lab"
 SSH_CO_BAN = [
     "ssh", "-p", str(CONG_SSH),
     "-o", "PubkeyAuthentication=no",
@@ -286,6 +309,59 @@ def kb03(nk: NhatKy, out: Path, nghi: float) -> None:
     nk.dong(3 + len(LENH_KB03), gio_utc(), "KET_THUC", f"ssh thoát, mã {ma}")
 
 
+def kb06(nk: NhatKy, out: Path) -> None:
+    """Rải mật khẩu: mỗi username một kết nối, một lần thử, client tự ngắt."""
+    tr = out / "KB-06_VM-A.txt"
+    nk.dong(0, gio_utc(), "BAT_DAU")
+    step = 1
+    for user in USER_KB06:
+        argv = SSH_CO_BAN + ["-o", "NumberOfPasswordPrompts=1", f"{user}@{HONEYPOT}"]
+        ph = mo_ket_noi(nk, step, argv, tr, MAU_MK)
+        buoc(nk, ph, step + 1, f"GUI_MAT_KHAU: {MK_KB06}", MK_KB06, None, GHI_CHU_MK)
+        ma = ph.dong_lai()
+        nk.dong(step + 2, gio_utc(), "CLIENT_TU_NGAT: sau 1 lần sai", f"ssh thoát, mã {ma}")
+        step += 3
+        time.sleep(1)
+    nk.dong(step, gio_utc(), "KET_THUC")
+
+
+def kb07(nk: NhatKy, out: Path) -> None:
+    """Bot: chuỗi lệnh là tham số của ssh, không xin terminal, không gõ tay."""
+    tr = out / "KB-07_VM-A.txt"
+    argv = SSH_CO_BAN + [DICH, LENH_KB07]
+    nk.dong(0, gio_utc(), "BAT_DAU")
+    ph = mo_ket_noi(nk, 1, argv, tr, MAU_MK)
+    moc = ph.pos
+    gio = gio_utc()
+    ph.gui_dong(MK_DUNG)
+    try:
+        ph.cho_het()
+    except Exception as loi:
+        nk.dong(2, gio, f"GUI_MAT_KHAU: {MK_DUNG}", f"LỖI SCRIPT: {loi}", GHI_CHU_MK)
+        raise
+    nk.dong(2, gio, f"GUI_MAT_KHAU: {MK_DUNG}", "đã gửi; client tự chạy lệnh gửi kèm", GHI_CHU_MK)
+    nk.dong(3, gio, f"GO_LENH: {LENH_KB07}", tom_tat(ph.buf[moc:]),
+            "lệnh gửi kèm; client tự gửi ngay sau xác thực nên giờ lấy bằng giờ gửi mật khẩu")
+    ma = ph.dong_lai()
+    nk.dong(4, gio_utc(), "CLIENT_TU_NGAT: lệnh gửi kèm chạy xong", f"ssh thoát, mã {ma}")
+    nk.dong(5, gio_utc(), "KET_THUC")
+
+
+def kb08(nk: NhatKy, out: Path, nghi: float) -> None:
+    """Duy trì truy cập và xóa dấu vết trong shell giả; mọi khóa, dòng cron đều giả."""
+    tr = out / "KB-08_VM-A.txt"
+    argv = SSH_CO_BAN + [DICH]
+    nk.dong(0, gio_utc(), "BAT_DAU")
+    ph = mo_ket_noi(nk, 1, argv, tr, MAU_MK)
+    buoc(nk, ph, 2, f"GUI_MAT_KHAU: {MK_DUNG}", MK_DUNG, MAU_SHELL, GHI_CHU_MK, kq_shell)
+    for i, lenh in enumerate(LENH_KB08):
+        time.sleep(nghi)
+        ghi_chu = GHI_CHU_GIA if ("nt140" in lenh) else ""
+        buoc(nk, ph, 3 + i, f"GO_LENH: {lenh}", lenh, None if lenh == "exit" else MAU_SHELL, ghi_chu)
+    ma = ph.dong_lai()
+    nk.dong(3 + len(LENH_KB08), gio_utc(), "KET_THUC", f"ssh thoát, mã {ma}")
+
+
 def kb03_that(out: Path, nghi: float) -> None:
     """Đối chứng: cùng danh sách lệnh trên VM-A thật, trong script + bash --noprofile --norc."""
     tr = out / "KB-03_VM-A_that.txt"
@@ -312,16 +388,17 @@ def main() -> int:
         luong.reconfigure(encoding="utf-8")  # console Windows mặc định cp1252
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--run", required=True, help="RUN-xx, hoặc CHUAN-BI cho phiên chuẩn bị")
-    ap.add_argument("--kb", required=True, choices=["KB-01", "KB-02", "KB-03", "KB-03-THAT"])
+    ap.add_argument("--kb", required=True, choices=["KB-01", "KB-02", "KB-03", "KB-03-THAT", "KB-06", "KB-07", "KB-08"])
     ap.add_argument("--out", required=True, type=Path)
-    ap.add_argument("--nghi", type=float, default=1.0, help="giây nghỉ giữa hai lệnh ở KB-03")
+    ap.add_argument("--nghi", type=float, default=1.0, help="giây nghỉ giữa hai lệnh ở KB-03, KB-08")
     args = ap.parse_args()
     if not re.fullmatch(r"RUN-\d{2}|CHUAN-BI[A-Za-z0-9_-]*", args.run):
         ap.error("--run phải dạng RUN-xx hoặc CHUAN-BI…")
     out = args.out.expanduser()
     out.mkdir(parents=True, exist_ok=True)
     ten_tr = {"KB-01": "KB-01_VM-A.txt", "KB-02": "KB-02_VM-A.txt",
-              "KB-03": "KB-03_VM-A.txt", "KB-03-THAT": "KB-03_VM-A_that.txt"}[args.kb]
+              "KB-03": "KB-03_VM-A.txt", "KB-03-THAT": "KB-03_VM-A_that.txt",
+              "KB-06": "KB-06_VM-A.txt", "KB-07": "KB-07_VM-A.txt", "KB-08": "KB-08_VM-A.txt"}[args.kb]
     if (out / ten_tr).exists():
         ap.error(f"{out / ten_tr} đã có; không ghi đè transcript. Dùng thư mục --out khác.")
     nk = NhatKy(out / "nhat_ky_VM-A.csv", args.run, args.kb)
@@ -331,6 +408,12 @@ def main() -> int:
         kb02(nk, out)
     elif args.kb == "KB-03":
         kb03(nk, out, args.nghi)
+    elif args.kb == "KB-06":
+        kb06(nk, out)
+    elif args.kb == "KB-07":
+        kb07(nk, out)
+    elif args.kb == "KB-08":
+        kb08(nk, out, args.nghi)
     else:
         kb03_that(out, args.nghi)
     return 0

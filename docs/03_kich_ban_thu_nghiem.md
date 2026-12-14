@@ -1,6 +1,8 @@
 # Kịch bản thử nghiệm (WP-04)
 
-**Người viết:** TV4 (có AI hỗ trợ) · **Ngày:** 2026-11-11 · **Trạng thái:** bản đề xuất, chờ TV3 review; TV1 chưa xác nhận tính khả thi với cấu hình (kế hoạch E.4, WP-04)
+**Người viết:** TV4 (có AI hỗ trợ) · **Ngày:** 2026-11-11 · **Trạng thái:** KB-01 → KB-05 đã được TV3 review (`review/review_TV4_WP-04_kich_ban.md`); TV1 chưa xác nhận tính khả thi với cấu hình (kế hoạch E.4, WP-04)
+
+**Cập nhật 2026-12-14:** thêm KB-06 → KB-09 theo yêu cầu của TV1 (`docs/yeu_cau/2026-11-22_TV1-TV4_mo-rong-kich-ban.md`). Phần này do **TV3 soạn thay TV4** (TV4 đồng ý), **chờ TV4 duyệt**; TV3 không tự review phần mình soạn, nên cần TV1 kiểm tính khả thi và TV4 duyệt trước RUN-01. KB-10 (tùy chọn) chưa thiết kế.
 
 File này chỉ ghi **mong đợi**. Kết quả thực tế của từng lượt chạy ghi ở bảng đối chiếu `experiments/doi_chieu_<RUN>.csv`, không sửa ngược vào đây.
 
@@ -36,6 +38,12 @@ labuser:x:LabOnly-2026
 | KB-02 | Kết nối 2 | `labuser` | `LabWrong-04`, `LabWrong-05`, `LabOnly-2026` | 2 lần thất bại, 1 lần thành công, rồi `exit` |
 | KB-03 | 1 kết nối | `labuser` | `LabOnly-2026` | 1 lần thành công |
 | KB-05 | 1 kết nối Telnet | `labuser` | `TelnetWrong-01`, `TelnetWrong-02`, `LabOnly-2026` | 2 lần thất bại, 1 lần thành công |
+| KB-06 | 4 kết nối SSH, mỗi kết nối 1 lần thử | `admin`, `test`, `oracle`, `ubuntu` (mỗi username một kết nối) | `LabSpray-2026` cho cả 4 | 4 lần thất bại (các username này không có trong `userdb.txt`) |
+| KB-07 | 1 kết nối SSH, lệnh gửi kèm | `labuser` | `LabOnly-2026` | 1 lần thành công |
+| KB-08 | 1 kết nối SSH | `labuser` | `LabOnly-2026` | 1 lần thành công |
+| KB-09 | 1 kết nối Telnet từ VM-A | `admin`, `root`, rồi `labuser` | `IoTGia-01`, `IoTGia-02`, `LabOnly-2026` (theo thứ tự username) | 2 lần thất bại, 1 lần thành công |
+
+KB-06 → KB-09 **không** đổi `userdb.txt`: các cặp sai bị từ chối vì username hoặc mật khẩu không có trong dòng duy nhất ở trên. `LabSpray-2026`, `IoTGia-01`, `IoTGia-02` là mật khẩu giả do nhóm đặt, không lấy từ danh sách mật khẩu mặc định thật của thiết bị nào.
 
 Việc các cặp sai bị từ chối và cặp đúng được nhận **phải kiểm trên VM-H** ở phiên chuẩn bị (mục 0.5), không suy ra chỉ từ tài liệu. Smoke test mới cho thấy một cặp sai (`json:9`) bị từ chối và cặp đúng (`json:14`) được nhận.
 
@@ -50,7 +58,8 @@ Không cộng các đơn vị khác nhau với nhau.
 ### 0.4. Thứ tự trong một lượt chạy (RUN)
 
 ```text
-KB-01 (VM-A, SSH) → KB-02 (VM-A, SSH) → KB-03 (VM-A, SSH) → KB-05 (Host, Telnet) → KB-01 lặp lại (Host, SSH)
+KB-01 (VM-A, SSH) → KB-02 (VM-A, SSH) → KB-03 (VM-A, SSH) → KB-06 (VM-A, SSH) → KB-07 (VM-A, SSH) → KB-08 (VM-A, SSH)
+→ KB-09 (VM-A, Telnet) → KB-05 (Host, Telnet) → KB-01 lặp lại (Host, SSH)
 ```
 
 - Giữa hai kịch bản liên tiếp **cùng nguồn, cùng cổng** nghỉ ít nhất `max(10 s, 2×|δ| + 2 s)`, δ là độ lệch giờ đo trước lượt (`experiments/quy_uoc_nhat_ky.md`, mục 4).
@@ -58,7 +67,21 @@ KB-01 (VM-A, SSH) → KB-02 (VM-A, SSH) → KB-03 (VM-A, SSH) → KB-05 (Host, T
 - Đối chứng KB-03 trên VM-A thật chạy sau lượt, **không** ghi vào nhật ký H.2 (không phải tương tác với honeypot).
 - Một kịch bản chạy sai (sai số lần thử, sai nguồn, gõ nhầm): dừng lượt, vẫn xuất RUN đó và ghi "lượt chưa đạt"; chạy lại toàn bộ trong một RUN mới. Không chạy lại một kịch bản bên trong cùng RUN.
 
-Tổng mong đợi của một RUN cơ bản (chưa tính KB-04): **6 phiên**; **7** `login.failed`, **3** `login.success` (10 lần đăng nhập); **15** `command.input` (KB-02: 1, KB-03: 11, KB-05: 3).
+Tổng mong đợi của một RUN cơ bản (chưa tính KB-04):
+
+| Kịch bản | Phiên | `login.failed` | `login.success` | `command.input` |
+| --- | --- | --- | --- | --- |
+| KB-01 (2 nguồn) | 2 | 0 | 0 | 0 |
+| KB-02 | 2 | 5 | 1 | 1 |
+| KB-03 | 1 | 0 | 1 | 11 |
+| KB-05 | 1 | 2 | 1 | 3 |
+| KB-06 | 4 | 4 | 0 | 0 |
+| KB-07 | 1 | 0 | 1 | 1 **[XM]** |
+| KB-08 | 1 | 0 | 1 | 9 |
+| KB-09 | 1 | 2 | 1 | 4 |
+| **Tổng** | **13** | **13** | **6** (19 lần đăng nhập) | **29** |
+
+KB-01 → KB-05 cũ cho 6 phiên, 7 `login.failed`, 3 `login.success`, 15 `command.input` như trước. Số `command.input` của KB-07 phụ thuộc cách Cowrie ghi lệnh gửi kèm (xem KB-07).
 
 ### 0.5. Tiền điều kiện chung
 
@@ -206,6 +229,144 @@ Trường đối chiếu chung: `src_ip`, `dst_port`, `protocol`, `session`, `ti
 - **Minh chứng:** `KB-05_Host.txt` (byte nhận được đã giải mã, bỏ byte điều khiển Telnet nhưng ghi rõ đã bỏ).
 - **Đạt:** 1 phiên Telnet từ `.1` có đúng 2 `login.failed`, 1 `login.success`, 3 `command.input` đúng thứ tự.
 - **Không đạt:** Cowrie ngắt kết nối trước lần thử thứ 3; số lần thử hoặc số lệnh khác thiết kế.
+
+## KB-06 – Rải mật khẩu (password spraying) qua SSH
+
+- **Mục tiêu:** chỉ từ log mà phân biệt được *rải mật khẩu* (một mật khẩu, nhiều username) với *đoán mật khẩu* (KB-02: một username, nhiều mật khẩu) (Q1, Q3; H.6 nhóm B2 kiểu rải; ATT&CK ứng viên T1110.003).
+- **Chứng minh gì về honeypot:** honeypot ghi đủ cặp `username`/`password` của **mọi** lần thử, kể cả username không tồn tại, nên đặc trưng "nhiều username, một mật khẩu, mỗi username một lần" đọc được trực tiếp từ `cowrie.login.failed`.
+- **Nguồn → đích:** VM-A → VM-H `2222`. Bốn kết nối (OpenSSH cố định username trong một kết nối), **một** cặp dòng bắt đầu/kết thúc bao cả bốn.
+- **Tiền điều kiện:** mục 0.5; phiên chuẩn bị xác nhận cả 4 username bị từ chối với `LabSpray-2026` **[XM]**.
+- **Lệnh** (mỗi kết nối, `<user>` lần lượt `admin`, `test`, `oracle`, `ubuntu`):
+
+  ```bash
+  ssh -p 2222 -o PubkeyAuthentication=no -o PreferredAuthentications=password \
+      -o NumberOfPasswordPrompts=1 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+      <user>@192.168.239.20
+  ```
+
+| Bước | Thao tác | Sự kiện mong đợi | Kiểm bằng |
+| --- | --- | --- | --- |
+| 0 | Dòng **bắt đầu** | Không có | Nhật ký |
+| 1, 4, 7, 10 | Mở kết nối với `admin`, `test`, `oracle`, `ubuntu` | Mỗi kết nối: `session.connect`, `client.version`, `client.kex` (4 phiên, `session` khác nhau) | Log |
+| 2, 5, 8, 11 | Gửi `LabSpray-2026` | Mỗi kết nối một `cowrie.login.failed` (`username` là username của kết nối, `password=LabSpray-2026`) | Log; transcript có `Permission denied` |
+| 3, 6, 9, 12 | Client tự ngắt sau 1 lần sai | Không có sự kiện riêng; `cowrie.session.closed` | Phiên đóng |
+| 13 | Dòng **kết thúc** | Không có | Nhật ký |
+
+- Nghỉ khoảng 1 s giữa hai kết nối để các phiên tách rõ trên trục thời gian; không cần khoảng nghỉ của mục 0.4 vì cùng `scenario_id`.
+- **Trường đối chiếu:** chung + `username`, `password`, số username khác nhau trên cùng một `password`.
+- **Đơn vị đếm:** 4 phiên; 4 lần đăng nhập (4 thất bại); 0 lệnh.
+- **Minh chứng:** `KB-06_VM-A.txt`; dòng nhật ký; đoạn log 4 phiên.
+- **Đạt:** đúng 4 phiên, mỗi phiên đúng 1 `login.failed` với `password=LabSpray-2026` và 4 `username` khác nhau.
+- **Không đạt:** có `login.success`; một phiên có nhiều hơn 1 lần thử; username trong log khác username đã gửi.
+- **Gợi ý quy tắc phân loại (dự kiến, H.6):** trong một cửa sổ thời gian, cùng `src_ip`, số `username` khác nhau ≥ 3 với cùng một `password` → "rải"; cùng một `username` với số `password` khác nhau ≥ 3 → "đoán" (KB-02).
+
+## KB-07 – Bot tự động: đăng nhập và gửi lệnh kèm, không mở shell
+
+- **Mục tiêu:** phân biệt phiên của bot với phiên người gõ tay (KB-03) chỉ từ log (Q1, Q3; H.6 nhóm B3 kèm thuộc tính "tự động"; ATT&CK ứng viên T1059.004, T1082, T1033).
+- **Chứng minh gì về honeypot:** honeypot vẫn ghi được lệnh của client không xin terminal. Dấu hiệu tự động mong đợi: lệnh đến cùng lúc với đăng nhập, không có `cowrie.client.size` (không xin terminal), thời lượng phiên ngắn.
+- **Nguồn → đích:** VM-A → VM-H `2222`, một kết nối, `labuser` / `LabOnly-2026`.
+- **Tiền điều kiện:** mục 0.5; phiên chuẩn bị ghi lại Cowrie ghi lệnh gửi kèm ra sao **[XM]**.
+- **Lệnh** (chuỗi lệnh là tham số cuối của `ssh`; không có `-t`, nên client không xin terminal):
+
+  ```bash
+  ssh -p 2222 -o PubkeyAuthentication=no -o PreferredAuthentications=password \
+      -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+      labuser@192.168.239.20 'uname -a; whoami; cat /proc/cpuinfo; nproc'
+  ```
+
+| Bước | Thao tác | Sự kiện mong đợi | Kiểm bằng |
+| --- | --- | --- | --- |
+| 0 | Dòng **bắt đầu** | Không có | Nhật ký |
+| 1 | Mở kết nối (lệnh trên) | `session.connect`, `client.version`, `client.kex` | Log |
+| 2 | Gửi `LabOnly-2026` | `cowrie.login.success` | Log |
+| 3 | Lệnh gửi kèm chạy ngay sau đăng nhập, không gõ tay | **Một** `cowrie.command.input` có `input` là nguyên chuỗi `uname -a; whoami; cat /proc/cpuinfo; nproc` **[XM]** (TV1 thấy kiểu này khi chạy thử ngày 10/11; log không lưu trong repo). Có thể có `cowrie.command.failed` cho `nproc` **[XM]** | Log; transcript có output của lệnh |
+| 4 | Client tự thoát khi lệnh chạy xong | `cowrie.session.closed`; có thể có `cowrie.log.closed` **[XM]** | Log |
+| 5 | Dòng **kết thúc** | Không có | Nhật ký |
+
+- **Không** mong đợi `cowrie.client.size` (không xin terminal) **[XM]**. Có hay không có file TTY: ghi đúng như thấy ở phiên chuẩn bị **[XM]**.
+- Nếu phiên chuẩn bị cho thấy Cowrie tách thành nhiều `command.input`, ghi lại và sửa bảng này cùng tổng ở mục 0.4 **trước** RUN; nhật ký H.2 khi đó vẫn ghi một dòng `GO_LENH` với nguyên chuỗi (bảng đối chiếu sẽ báo phần chênh).
+- **Trường đối chiếu:** chung + `input`, có/không `client.size`, `duration_ms`, khoảng cách giữa `login.success` và `command.input`.
+- **Đơn vị đếm:** 1 phiên; 1 lần đăng nhập; 1 `command.input` **[XM]**.
+- **Minh chứng:** `KB-07_VM-A.txt`; dòng nhật ký; đoạn log của phiên.
+- **Đạt:** 1 phiên, 1 `login.success`, lệnh gửi kèm có trong log, phiên tự đóng không cần `exit`.
+- **Không đạt:** không có `command.input` nào; lệnh rơi vào phiên khác; client mở shell tương tác.
+- **So sánh với KB-03 (dự kiến, dùng cho H.6):** KB-03 có `client.size`, 11 `command.input` cách nhau ≥ 1 s và `exit`; KB-07 không có các dấu hiệu đó.
+
+## KB-08 – Duy trì truy cập và xóa dấu vết
+
+- **Mục tiêu:** tạo hành vi nhóm **B5** để bộ phân loại B1–B5 (H.6) có dữ liệu đánh giá; thu chuỗi khóa của "kẻ tấn công" làm IOC (Q1, Q2; ATT&CK ứng viên T1098.004, T1053.003, T1070.003).
+- **Chứng minh gì về honeypot:** honeypot ghi được ý đồ ở lại lâu dài (cài khóa, đặt lịch chạy) và ý đồ xóa dấu vết, dù hệ thống file là giả. Chuỗi khóa nằm nguyên văn trong `input`, trích được làm IOC.
+- **Nguồn → đích:** VM-A → VM-H `2222`, một kết nối, `labuser` / `LabOnly-2026`, mở shell tương tác như KB-03.
+- **Dữ liệu giả của lab:** khóa SSH giả chỉ là một chuỗi văn bản, **không** tạo cặp khóa thật: `ssh-ed25519 NT140-KHOA-GIA-CUA-LAB-KHONG-PHAI-KHOA-THAT nt140-lab-gia`. Dòng cron giả: `*/10 * * * * /tmp/.nt140_lab_gia`. Tệp `/tmp/.nt140_lab_gia` không tồn tại và không được tạo.
+- **Tiền điều kiện:** mục 0.5.
+
+| Bước | Lệnh gõ | Sự kiện mong đợi | Kiểm bằng |
+| --- | --- | --- | --- |
+| 0 | Dòng **bắt đầu** | Không có | Nhật ký |
+| 1 | Mở kết nối (như KB-03) | `session.connect`, `client.version`, `client.kex` | Log |
+| 2 | Gửi `LabOnly-2026` | `cowrie.login.success` (+ sự kiện phụ như KB-02 bước 9) | Log; transcript có dấu nhắc shell |
+| 3 | `mkdir -p ~/.ssh` | `cowrie.command.input` | Log |
+| 4 | `echo "ssh-ed25519 NT140-KHOA-GIA-CUA-LAB-KHONG-PHAI-KHOA-THAT nt140-lab-gia" >> ~/.ssh/authorized_keys` | `cowrie.command.input` (`input` chứa nguyên chuỗi khóa giả) | Log |
+| 5 | `cat ~/.ssh/authorized_keys` | `cowrie.command.input` | Log; transcript cho biết shell giả có giữ dòng vừa ghi trong cùng phiên không **[XM]** |
+| 6 | `crontab -l` | `cowrie.command.input`; có thể `cowrie.command.failed` **[XM]** | Log; transcript |
+| 7 | `echo "*/10 * * * * /tmp/.nt140_lab_gia" \| crontab -` | `cowrie.command.input`; có thể `cowrie.command.failed` cho `crontab` **[XM]** | Log; transcript |
+| 8 | `history -c` | `cowrie.command.input` | Log |
+| 9 | `rm -f ~/.bash_history` | `cowrie.command.input` | Log |
+| 10 | `unset HISTFILE` | `cowrie.command.input` | Log |
+| 11 | `exit` | `cowrie.command.input`, `cowrie.log.closed`, `cowrie.session.closed` | Log; file TTY |
+| 12 | Dòng **kết thúc** | Không có | Nhật ký |
+
+- Ở bước 7, dấu `\|` trong bảng là ký tự `|` của lệnh. Cowrie ghi **một** `command.input` cho mỗi dòng gõ, kể cả dòng có ống `|`.
+- Không bước nào phụ thuộc vào việc file giả còn ở phiên sau (lưu ý của TV1). Lệnh xóa dấu vết **không** xóa được log của Cowrie; đây chính là điểm cần chứng minh.
+- `command.failed` (nếu có) là dữ liệu tốt cho bảng điểm lộ O7 (WP-13).
+- **Trường đối chiếu:** chung + `input` (nội dung, thứ tự), `ttylog`.
+- **Đơn vị đếm:** 1 phiên; 1 lần đăng nhập; 9 lệnh (`command.input`).
+- **Minh chứng:** `KB-08_VM-A.txt`; dòng nhật ký; đoạn log; file TTY giải mã bằng `review/tai_hien/doc_tty.py`.
+- **IOC mong đợi (dự kiến, H.7):** chuỗi khóa giả ở bước 4; đường dẫn `/tmp/.nt140_lab_gia` ở bước 7. Mọi IOC ghi rõ "giả của lab".
+- **Đạt:** 9 `command.input` đúng nội dung và thứ tự trong 1 phiên; chuỗi khóa giả có trong `input`; có `log.closed` và `session.closed`.
+- **Không đạt:** thiếu hoặc sai thứ tự lệnh; chuỗi khóa trong log bị cắt hoặc khác chuỗi đã gửi.
+
+## KB-09 – Kiểu botnet IoT qua Telnet
+
+- **Mục tiêu:** cho Telnet một kiểu tấn công riêng, không chỉ là bản sao của SSH: thử nhanh vài cặp tài khoản "mặc định" giả rồi chạy liền vài lệnh xem loại thiết bị, gần như không nghỉ (Q1, Q3, O6; H.6 nhóm B2 + B3; ATT&CK ứng viên T1110, T1082).
+- **Chứng minh gì về honeypot:** honeypot nhận ra kiểu tấn công tự động nhắm thiết bị IoT (nhiều username "mặc định" trong một kết nối, lệnh dò kiến trúc, khoảng cách giữa các thao tác rất ngắn), khác kiểu từng bước của KB-05 và KB-03. Telnet có dữ liệu từ cả hai nguồn (KB-05 từ Host, KB-09 từ VM-A).
+- **Nguồn → đích:** **VM-A** (`.10`) → VM-H `2223`.
+- **Tiền điều kiện:** mục 0.5; giống KB-05, phiên chuẩn bị phải xác nhận Telnet cho thử **3 lần trong một kết nối** **[XM]**.
+
+| Bước | Thao tác | Sự kiện mong đợi | Kiểm bằng |
+| --- | --- | --- | --- |
+| 0 | Dòng **bắt đầu** | Không có | Nhật ký |
+| 1 | Mở Telnet tới `192.168.239.20:2223` | `cowrie.session.connect` (`protocol=telnet`, `src_ip=192.168.239.10`, `dst_port=2223`); sự kiện phụ `cowrie.telnet.option` | Log; transcript có `login:` |
+| 2 | Gửi `admin` | Không có sự kiện riêng | Transcript có `Password:` |
+| 3 | Gửi `IoTGia-01` | `cowrie.login.failed` (`username=admin`) | Log |
+| 4 | Gửi `root` | Không có sự kiện riêng | Như bước 2 |
+| 5 | Gửi `IoTGia-02` | `cowrie.login.failed` (`username=root`) | Log |
+| 6 | Gửi `labuser` | Không có sự kiện riêng | Như bước 2 |
+| 7 | Gửi `LabOnly-2026` | `cowrie.login.success` | Log; transcript có dấu nhắc shell |
+| 8 | `uname -m` | `cowrie.command.input` | Log |
+| 9 | `cat /proc/cpuinfo` | `cowrie.command.input` | Log |
+| 10 | `busybox` | `cowrie.command.input`; có thể `cowrie.command.failed` **[XM]** | Log; transcript |
+| 11 | `exit` | `cowrie.command.input`, `cowrie.log.closed`, `cowrie.session.closed` | Log |
+| 12 | Dòng **kết thúc** | Không có | Nhật ký |
+
+- Gửi mỗi thao tác ngay khi thấy dấu nhắc, **không** nghỉ thêm (khác KB-05 nghỉ 1 s giữa lệnh).
+- `root` không có trong `userdb.txt` nên bị từ chối; chỉ dùng tối đa 3 lần thử (lưu ý của TV1).
+- **Trường đối chiếu:** chung + `username`, `password`, `input`, khoảng cách thời gian giữa các sự kiện.
+- **Đơn vị đếm:** 1 phiên; 3 lần đăng nhập (2 thất bại, 1 thành công); 4 lệnh.
+- **Minh chứng:** `KB-09_VM-A.txt`, `KB-09_VM-A.raw`.
+- **Đạt:** 1 phiên Telnet từ `.10` có đúng 2 `login.failed` (`admin`, `root`), 1 `login.success`, 4 `command.input` đúng thứ tự.
+- **Không đạt:** Cowrie ngắt trước lần thử thứ 3; phiên mang IP `.1`; số lần thử hoặc số lệnh khác thiết kế.
+
+## Nhãn kỳ vọng cho đánh giá phân loại (H.6) và ATT&CK ứng viên (H.8)
+
+Trạng thái: **dự kiến**. Chỉ dùng để đánh giá bộ phân loại sau RUN-01; mỗi mã ATT&CK chỉ được ghi vào kết quả khi có sự kiện làm căn cứ.
+
+| Kịch bản | Nhãn H.6 kỳ vọng | ATT&CK ứng viên | Sự kiện căn cứ dự kiến |
+| --- | --- | --- | --- |
+| KB-06 | B2 (kiểu rải) | T1110.003 Password Spraying | 4 `login.failed`, cùng `password`, 4 `username` |
+| KB-07 | B3 + thuộc tính "tự động" | T1059.004 Unix Shell; T1082 System Information Discovery; T1033 System Owner/User Discovery | `command.input` gửi kèm (`uname -a`, `whoami`, `cat /proc/cpuinfo`) |
+| KB-08 | B5 | T1098.004 SSH Authorized Keys; T1053.003 Cron; T1070.003 Clear Command History | `command.input` bước 4, 7, 8–10 |
+| KB-09 | B2 + B3 | T1110 Brute Force; T1082 System Information Discovery | 2 `login.failed` + `login.success` trong một phiên Telnet; `uname -m`, `cat /proc/cpuinfo` |
 
 ## KB-04 – Tải tệp vô hại từ máy trong lab (nâng cao, lượt riêng)
 

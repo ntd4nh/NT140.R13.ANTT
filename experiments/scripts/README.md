@@ -1,6 +1,6 @@
 # Script thực nghiệm của TV4 (WP-04, WP-06)
 
-**Người viết:** TV4 (có AI hỗ trợ) · **Ngày:** 2026-11-11
+**Người viết:** TV4 (có AI hỗ trợ) · **Ngày:** 2026-11-11 · **Cập nhật 2026-12-14:** TV3 soạn thay TV4 (TV4 đồng ý) phần KB-06 → KB-09, **chờ TV4 duyệt**
 
 > **Trạng thái:** các script chạy vào lab (`kb_vma.py`, `kb_host.py`, `do_lech_gio.py`) **chưa chạy thử trên lab**, vì lab không có trên máy TV4 (`evidence/van_hanh_TV4/2026-11-11.md`, Giai đoạn 2). Mới kiểm cú pháp (`python -m py_compile`). Phải chạy **phiên chuẩn bị** và đọc log Cowrie trước khi dùng cho RUN thật. `doi_chieu.py` đã thử trên bản sao log smoke test với nhật ký thử (mục 3).
 
@@ -10,8 +10,8 @@ Mọi script chỉ dùng thư viện chuẩn của Python, chỉ nhắm `192.168
 
 | Script | Chạy ở | Việc |
 | --- | --- | --- |
-| `kb_vma.py` | VM-A (`python3`, dùng `pty`) | KB-01, KB-02, KB-03 vào honeypot; `KB-03-THAT` chạy cùng 11 lệnh trên VM-A thật trong `script` + `bash --noprofile --norc` (không ghi nhật ký H.2) |
-| `kb_host.py` | Máy host Windows chạy lab | KB-05 Telnet (socket, tự xử lý byte IAC); KB-01 lặp lại qua SSH (ssh của Git for Windows + `SSH_ASKPASS` không trả mật khẩu) |
+| `kb_vma.py` | VM-A (`python3`, dùng `pty`) | KB-01, KB-02, KB-03, KB-06 (rải mật khẩu), KB-07 (lệnh gửi kèm), KB-08 (duy trì truy cập, xóa dấu vết) vào honeypot; `KB-03-THAT` chạy cùng 11 lệnh trên VM-A thật trong `script` + `bash --noprofile --norc` (không ghi nhật ký H.2) |
+| `kb_host.py` | Máy host Windows chạy lab; riêng KB-09 chạy trên VM-A | KB-05 Telnet (socket, tự xử lý byte IAC); KB-01 lặp lại qua SSH (ssh của Git for Windows + `SSH_ASKPASS` không trả mật khẩu); KB-09 Telnet kiểu botnet IoT từ VM-A (dừng nếu IP nguồn thật không phải `192.168.239.10`) |
 | `do_lech_gio.py` | Máy host | Đo lệch giờ VM-A, VM-H so với host, 5 lần, lấy trung vị; ghi `experiments/<RUN>/do_lech_gio.md` |
 | `gop_nhat_ky.py` | Máy host | Gộp `nhat_ky_VM-A.csv`, `nhat_ky_Host.csv` vào `experiments/nhat_ky_thu_nghiem.csv` (chỉ thêm dòng) |
 | `doi_chieu.py` | Máy host | Lập `experiments/doi_chieu_<RUN>.csv` từ log gốc + nhật ký (không dùng mã `analysis/`) |
@@ -23,7 +23,7 @@ Mỗi script ghi giờ UTC đúng lúc gửi thao tác và ghi transcript thô. 
 Các bước có `sudo` phải do người có quyền tự chạy; script không nhận mật khẩu.
 
 1. Kiểm cách ly (phép kiểm của TV4, theo các lệnh trong `review/kiem_tra_cach_ly.md`), lưu vào `evidence/kiem_tra_cach_ly_TV4/`. Không điền vào biên bản của TV3.
-2. Chép script sang VM-A qua cổng quản trị: `scp experiments/scripts/kb_vma.py labadmin@192.168.239.10:~/tv4/`.
+2. Chép script sang VM-A qua cổng quản trị: `scp experiments/scripts/kb_vma.py experiments/scripts/kb_host.py labadmin@192.168.239.10:~/tv4/` (`kb_host.py` cho KB-09).
 3. **Phiên chuẩn bị** (trước khi xoay log, không thuộc RUN), mỗi kịch bản một lần với `--run CHUAN-BI` và thư mục `--out` riêng. Đọc `cowrie.json` trên VM-H để xác nhận: cặp sai bị từ chối, cặp đúng vào được, số lần thử đúng thiết kế, KB-01 **không** có `cowrie.login.*`, Telnet cho thử 3 lần trong một kết nối.
 4. `python experiments/scripts/do_lech_gio.py --run RUN-xx --nhan truoc`.
 5. Xoay log có kiểm soát trên VM-H (prompt TV4 mục 7.2.5; cần sudo). Không chạy qua 00:00 UTC.
@@ -32,6 +32,10 @@ Các bước có `sudo` phải do người có quyền tự chạy; script khôn
    VM-A:  python3 ~/tv4/kb_vma.py --run RUN-xx --kb KB-01 --out ~/tv4/RUN-xx
    VM-A:  python3 ~/tv4/kb_vma.py --run RUN-xx --kb KB-02 --out ~/tv4/RUN-xx
    VM-A:  python3 ~/tv4/kb_vma.py --run RUN-xx --kb KB-03 --out ~/tv4/RUN-xx
+   VM-A:  python3 ~/tv4/kb_vma.py --run RUN-xx --kb KB-06 --out ~/tv4/RUN-xx
+   VM-A:  python3 ~/tv4/kb_vma.py --run RUN-xx --kb KB-07 --out ~/tv4/RUN-xx
+   VM-A:  python3 ~/tv4/kb_vma.py --run RUN-xx --kb KB-08 --out ~/tv4/RUN-xx
+   VM-A:  python3 ~/tv4/kb_host.py --run RUN-xx --kb KB-09 --out ~/tv4/RUN-xx
    Host:  python experiments/scripts/kb_host.py --run RUN-xx --kb KB-05 --out experiments/RUN-xx/host
    Host:  python experiments/scripts/kb_host.py --run RUN-xx --kb KB-01 --out experiments/RUN-xx/host
    VM-A:  python3 ~/tv4/kb_vma.py --run RUN-xx --kb KB-03-THAT --out ~/tv4/RUN-xx
@@ -52,6 +56,8 @@ Một kịch bản chạy sai: dừng lượt, vẫn xuất RUN đó và ghi "l�
 | Cả 5 script | `python -I -m py_compile` | Không lỗi cú pháp |
 | `doi_chieu.py` | Chạy trên bản sao `evidence/smoke_test` (thư mục tạm) với một **nhật ký thử** dựng quanh mốc giờ trong `evidence/smoke_test/README.md` (không lưu vào repo), `--delta-seconds 0.5` | 6 phiên có đăng nhập gán đúng từng bước: 40 dòng `khop`, 16 dòng `khong_co_su_kien_rieng` (dòng mốc, gửi username), 2 phiên chỉ dò cổng `khong_khop` vì nhật ký thử không có dòng cho chúng. Tổng 40 sự kiện được gán + 13 sự kiện phụ + 5 sự kiện của 2 phiên dò cổng = 58 dòng log |
 | `doi_chieu.py` – ca âm | Đổi một mật khẩu trong nhật ký thử; chạy với δ = 10 s; chạy thiếu δ | Mật khẩu lệch → `khong_khop`; cửa sổ chồng nhau → `mo_ho`; thiếu δ → dừng, mã 1 |
-| `kb_vma.py`, `kb_host.py`, `do_lech_gio.py` | Chưa chạy | **Dự kiến** kiểm ở phiên chuẩn bị trên máy có lab |
+| `kb_host.py` KB-09 (2026-12-14, TV3) | Chạy trên máy Windows với một **server Telnet giả** tự viết (`127.0.0.1:2223`, không phải Cowrie), đổi tạm `HONEYPOT`, `IP_VMA` trong bộ nhớ | Đủ 12 bước, nhật ký ghi đúng `step_no` như bảng KB-09; khi IP nguồn không phải `192.168.239.10` script ghi `LỖI SCRIPT` ở bước 1 và dừng, không gửi username nào |
+| `doi_chieu.py` sau khi sửa `CLIENT_TU_NGAT` (2026-12-14, TV3) | So bản cũ và bản mới trên bản sao smoke test với nhật ký thử có nhãn kiểu KB-06, KB-07 | Khác nhau đúng một chỗ: `cowrie.log.closed` của phiên lệnh gửi kèm được gán cho bước `CLIENT_TU_NGAT` thay vì báo "không ứng với bước nào" |
+| `kb_vma.py` (gồm KB-06, KB-07, KB-08), `kb_host.py` (KB-01, KB-05, KB-09 trên Cowrie thật), `do_lech_gio.py` | Chưa chạy trên lab; `kb_vma.py` cần `pty` nên không chạy được trên Windows | **Dự kiến** kiểm ở phiên chuẩn bị trên máy có lab |
 
-Rủi ro cần xem ở phiên chuẩn bị: chuỗi dấu nhắc thật của Cowrie (`password:`, `login:`, `$ `); Telnet nhận `\r\n` hay `\n` (`--eol`); ssh của Git for Windows có chạy được askpass dạng `.sh` không; `kb_host.py` KB-01 dừng ssh bằng `taskkill /T` trước khi askpass trả về.
+Rủi ro cần xem ở phiên chuẩn bị (thêm cho KB-06 → KB-09: Cowrie ghi lệnh gửi kèm của KB-07 thành một hay nhiều `command.input`; `crontab`, `nproc`, `busybox` có sinh `command.failed` không; Telnet cho 3 lần thử với username khác nhau): chuỗi dấu nhắc thật của Cowrie (`password:`, `login:`, `$ `); Telnet nhận `\r\n` hay `\n` (`--eol`); ssh của Git for Windows có chạy được askpass dạng `.sh` không; `kb_host.py` KB-01 dừng ssh bằng `taskkill /T` trước khi askpass trả về.
