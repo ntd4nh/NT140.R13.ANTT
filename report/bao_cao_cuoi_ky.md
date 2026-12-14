@@ -75,7 +75,7 @@ Mọi credential và khóa trong kịch bản đều là giá trị giả của 
   2. Phép đếm độc lập không dùng mã của TV2.
   3. Đối chiếu nhật ký ↔ log.
   4. Tái lập trên máy khác: RUN-TEST-DOCKER-01, `review/kiem_thu_tich_hop.md`.
-  5. Test tự động: 33 passed.
+  5. Test tự động: 40 passed.
 - Bảy lỗi tìm được trong quá trình làm (`review/issues.md`): ISS-01→07 đều đã sửa và đóng (ISS-07 đóng ngày 2026-12-14 bằng kiểm tự động).
 
 ## 3. Thống kê tổng quan (O2, O3, O6)
@@ -225,7 +225,7 @@ Mapping thể hiện **phương pháp gắn hành vi với kỹ thuật**, khôn
 | Thành viên | Việc chính | Sản phẩm, minh chứng |
 | --- | --- | --- |
 | TV1 – Lab và thu thập | Chọn công cụ, thiết kế và dựng lab, cấu hình Cowrie; smoke test; kiểm cách ly; phiên chuẩn bị; chạy RUN-01 (làm thay TV4 phần chạy lượt); chạy bộ xử lý và sinh bảng | `report/TV1_bao_cao_cuoi_ky.md` mục 1; `Implement/lab/`; `data/raw/RUN-01/`; `experiments/` |
-| TV2 – Xử lý dữ liệu | Hợp đồng dữ liệu; bộ xử lý `process_run` (kiểm hash, chuẩn hóa, gắn kịch bản, báo cáo chất lượng); bộ sinh bảng O1–O6; test tự động; kiểm nhận BG-06 (RUN-01); sửa ISS-01→03 và ISS-07 | `report/TV2_bao_cao_cuoi_ky.md` mục 1; `docs/04_hop_dong_du_lieu.md`; `analysis/`; `results/RUN-01/O3_commands.*` |
+| TV2 – Xử lý dữ liệu | Hợp đồng dữ liệu; bộ xử lý `process_run` (kiểm hash, chuẩn hóa, gắn kịch bản, báo cáo chất lượng); bộ sinh bảng O1–O6; tích hợp phân loại `analysis.classify` và tự sinh security report H.9 (`analysis.generate_report`); 40 test tự động; kiểm nhận BG-06 (RUN-01); sửa ISS-01→03 và ISS-07 | `report/TV2_bao_cao_cuoi_ky.md` mục 1; `docs/04_hop_dong_du_lieu.md`; `analysis/`; `results/RUN-01/O3_commands.*`; `report/security_report.md` |
 | TV3 – Kiểm chứng và deception | Review; danh sách lỗi ISS-01→06 (sửa thay TV2 hai lỗi ISS-05/06); phép đếm độc lập; lab Docker và kiểm thử tích hợp WP-09; ghi chú deception; bảng điểm lộ O7 | `report/TV3_bao_cao_cuoi_ky.md` mục 1; `review/`; `results/RUN-01/diem_lo.md` |
 | TV4 – Kịch bản, phân tích, tổng hợp | Câu hỏi và kịch bản KB-01→KB-09; quy ước nhật ký; nhận xét RUN-01 (WP-08); quy tắc phân loại, observable, mapping ATT&CK (WP-11); ghép báo cáo | `docs/03_kich_ban_thu_nghiem.md`; `experiments/quy_uoc_nhat_ky.md`; `results/RUN-01/nhan_xet.md`; `experiments/scripts/phan_loai_hanh_vi.py`; file này |
 
@@ -236,6 +236,6 @@ Mapping thể hiện **phương pháp gắn hành vi với kỹ thuật**, khôn
 | Phần viết cuối kỳ của TV2 | TV2 | Xong 2026-12-14 (`report/TV2_bao_cao_cuoi_ky.md`) |
 | Rà soát báo cáo ghép này (BG-13) | TV3 | Xong 2026-12-14 (`review/ra_soat_BG-13_bao_cao_cuoi_ky.md`) |
 | Lượt hỗn hợp để đánh giá bộ phân loại khách quan hơn | TV3 soạn và chạy; TV4 không biết trước | Dự kiến |
-| Cài quy tắc phân loại vào `analysis/` và tự sinh security report từ `results/` | TV2 | Dự kiến (WP-12) |
+| Cài quy tắc phân loại vào `analysis/` và tự sinh security report từ `results/` | TV2 | Xong 2026-12-14 (`analysis/classify.py`, `analysis/generate_report.py`, `report/security_report.md`) |
 | KB-04 (tải tệp vô hại) để có căn cứ B4/T1105; dữ liệu tham khảo nếu giảng viên đồng ý | TV1, TV2, TV4 | Dự kiến |
 | Thử cải thiện mồi (mục 8) và so điểm lộ trước/sau, với `config_version` mới | TV1, TV3 | Dự kiến |
