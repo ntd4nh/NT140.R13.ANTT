@@ -389,3 +389,40 @@ def test_o3_counts_each_command_once_and_matches_o1(tmp_path):
     assert o3["no-such-command"] == 1
     sessions = _read_source_csv(processed_dir / "sessions.csv")
     assert sum(o3.values()) == sum(int(row["n_commands"]) for row in sessions)
+
+
+def test_o3_command_root_strips_compound_separators_and_counts_compound():
+    """ISS-07: gốc lệnh cắt trước ;/&&/||/| và đếm riêng số dòng lệnh ghép/pipe."""
+    from analysis.make_tables import _command_root, _o3_command_rows
+
+    assert _command_root("whoami; uname -a; hostname; id") == "whoami"
+    assert _command_root("echo 'test' | crontab -") == "echo"
+    assert _command_root("id&&pwd") == "id"
+    assert _command_root("ls||true") == "ls"
+
+    events = [
+        {"event_type": "cowrie.command.input", "command": "whoami"},
+        {"event_type": "cowrie.command.input", "command": "whoami; uname -a; hostname; id"},
+        {"event_type": "cowrie.command.input", "command": "echo 'line' >> ~/.ssh/authorized_keys"},
+        {"event_type": "cowrie.command.input", "command": "echo '* * * * * true' | crontab -"},
+        {"event_type": "cowrie.command.input", "command": "id&&pwd"},
+        {"event_type": "cowrie.command.failed", "command": "whoami; uname -a; hostname; id"},
+    ]
+    rows = {row["command_root"]: row for row in _o3_command_rows(events)}
+    assert "whoami;" not in rows
+    assert rows["whoami"] == {
+        "command_root": "whoami",
+        "command_count": "2",
+        "compound_count": "1",
+    }
+    assert rows["echo"] == {
+        "command_root": "echo",
+        "command_count": "2",
+        "compound_count": "1",
+    }
+    assert rows["id"] == {
+        "command_root": "id",
+        "command_count": "1",
+        "compound_count": "1",
+    }
+    assert sum(int(row["command_count"]) for row in rows.values()) == 5

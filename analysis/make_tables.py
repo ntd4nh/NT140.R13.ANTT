@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
 import sys
 import tempfile
 from collections import Counter
@@ -14,6 +15,7 @@ SCRIPT_NAME = "analysis.make_tables"
 DISCLAIMER = "DỮ LIỆU MINH HỌA – KHÔNG DÙNG TRONG KẾT QUẢ"
 NON_LAB_ORIGINS = {"minh_hoa", "tham_khao"}
 UNASSIGNED_STATUSES = {"unmatched", "ambiguous", "needs_review"}
+COMPOUND_CMD_RE = re.compile(r";|&&|\|\||\|")
 
 SESSION_REQUIRED = {
     "session_id",
@@ -215,20 +217,32 @@ def _o3_login_rows(
 
 
 def _command_root(command: str) -> str:
-    parts = command.split(maxsplit=1)
+    # Cắt tại dấu phân cách lệnh ghép/pipe trước khi lấy từ đầu tiên (ISS-07).
+    first_segment = COMPOUND_CMD_RE.split(command, maxsplit=1)[0]
+    parts = first_segment.split(maxsplit=1)
     return parts[0] if parts else "(trống)"
 
 
 def _o3_command_rows(events: list[dict[str, str]]) -> list[dict[str, str]]:
     # Chỉ đếm command.input: command.failed đi kèm đúng lệnh đó nên không phải
     # lệnh mới (ISS-05). Tổng O3 vì vậy bằng tổng n_commands của O1.
-    counts = Counter(
-        _command_root(row["command"])
-        for row in events
-        if row["event_type"] == "cowrie.command.input"
-    )
+    # compound_count đếm các dòng có dấu ghép/pipe (;, &&, ||, |) (ISS-07).
+    counts: Counter[str] = Counter()
+    compound_counts: Counter[str] = Counter()
+    for row in events:
+        if row["event_type"] != "cowrie.command.input":
+            continue
+        command = row["command"]
+        root = _command_root(command)
+        counts[root] += 1
+        if COMPOUND_CMD_RE.search(command):
+            compound_counts[root] += 1
     return [
-        {"command_root": root, "command_count": str(count)}
+        {
+            "command_root": root,
+            "command_count": str(count),
+            "compound_count": str(compound_counts[root]),
+        }
         for root, count in sorted(counts.items())
     ]
 
@@ -485,7 +499,7 @@ def make_tables(
         (
             "O3_commands",
             "Tần suất lệnh theo lệnh gốc (O3)",
-            ["command_root", "command_count"],
+            ["command_root", "command_count", "compound_count"],
             o3_commands,
             "lệnh",
         ),
