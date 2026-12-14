@@ -22,7 +22,7 @@ Honeypot là dạng deception phổ biến nhất: một máy hoặc dịch vụ
 | **Trung bình** | Đăng nhập được vào **shell giả lập**; lệnh do honeypot tự trả lời, không có hệ điều hành thật phía sau | **Cowrie `backend = shell`** (`cfg:124`) – nhóm đang dùng | Trung bình: lệnh phổ biến giống thật, lệnh lạ thì lộ | Trung bình: lỗi trong chính Cowrie; tính năng tải tệp thật (`wget`/`curl`); chuyển tiếp cổng SSH (mặc định bật, lab đã tắt ở `cfg:813`) | Vừa |
 | Cao | Vào **hệ điều hành thật** (VM), honeypot đứng giữa ghi lại | Cowrie chế độ proxy (`[proxy]`, `cfg:359`, nhóm không bật) | Cao | Cao: kẻ tấn công điều khiển máy thật, phải cách ly rất chặt | Nhiều |
 
-Đánh đổi: tăng độ thật thì thu được hành vi sâu hơn nhưng rủi ro bị dùng làm bàn đạp cũng tăng. Nhóm chọn mức trung bình vì đủ để quan sát lệnh (Q2, Q3) mà rủi ro kiểm soát được bằng cách ly mức VM (`docs/02_so_do_lab.md`, mục 6). Căn cứ hiện có là bản tự kiểm của TV1; kiểm tra cách ly độc lập của TV3 (`review/kiem_tra_cach_ly.md`): dự kiến. Ngay cả ở mức này, Cowrie vẫn **tải file thật** khi gặp `wget`/`curl`, nên cách ly vẫn bắt buộc (`evidence/kiem_tra_cach_ly_TV1.md`).
+Đánh đổi: tăng độ thật thì thu được hành vi sâu hơn nhưng rủi ro bị dùng làm bàn đạp cũng tăng. Nhóm chọn mức trung bình vì đủ để quan sát lệnh (Q2, Q3) mà rủi ro kiểm soát được bằng cách ly mức VM (`docs/02_so_do_lab.md`, mục 6). Căn cứ hiện có là bản tự kiểm của TV1 ngày 10/11. Nhóm chấp nhận không có kiểm tra cách ly độc lập: TV1 tự kiểm lại theo biên bản `review/kiem_tra_cach_ly.md` trước RUN-01 (dự kiến). Ngay cả ở mức này, Cowrie vẫn **tải file thật** khi gặp `wget`/`curl`, nên cách ly vẫn bắt buộc (`evidence/kiem_tra_cach_ly_TV1.md`).
 
 ## 3. Telemetry sinh ra từ đâu
 

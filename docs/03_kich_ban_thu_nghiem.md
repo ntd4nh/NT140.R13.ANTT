@@ -87,7 +87,7 @@ KB-01 → KB-05 cũ cho 6 phiên, 7 `login.failed`, 3 `login.success`, 15 `comma
 
 ### 0.5. Tiền điều kiện chung
 
-1. Phép kiểm cách ly trước lượt đạt (bản của TV4: `evidence/kiem_tra_cach_ly_TV4/`). Bản này **không thay** biên bản độc lập của TV3 (`review/kiem_tra_cach_ly.md`, BG-04).
+1. BG-04 ở trạng thái "Đã gửi": biên bản `review/kiem_tra_cach_ly.md` do TV1 tự kiểm trên đúng lab sẽ chạy, kết quả đạt (quyết định ngày 2026-12-14 (TV3 đề xuất; chờ TV1, TV2, TV4 xác nhận)). Phép kiểm trước mỗi lượt của TV4 (`evidence/kiem_tra_cach_ly_TV4/`) vẫn giữ.
 2. Cowrie nghe cổng 2222, 2223; `userdb.txt` đúng một dòng ở mục 0.2; hash `cowrie.cfg` và `userdb.txt` ghi vào `run_note.txt` (`config_version`).
 3. **Phiên chuẩn bị** (trước khi xoay log, không thuộc RUN): chạy thử từng script, xác nhận cặp sai bị từ chối, cặp đúng vào được, số lần thử trong log khớp thiết kế, KB-01 không sinh sự kiện đăng nhập, Telnet cho thử 3 lần trong một kết nối.
 4. Đo lệch giờ trước và sau lượt: `experiments/<RUN>/do_lech_gio.md`.
