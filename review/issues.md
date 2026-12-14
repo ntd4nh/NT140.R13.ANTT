@@ -12,10 +12,11 @@ cp -r evidence/smoke_test/{cowrie.json,cowrie.log,tty,SHA256SUMS} /tmp/tv3/RUN-S
 
 | Mã | Mức | Người sửa | Sản phẩm | Tóm tắt | Trạng thái |
 | --- | --- | --- | --- | --- | --- |
-| ISS-01 | Trung bình | TV2 (+ TV4 cho nhật ký) | `analysis/process_run.py` | Kịch bản chỉ có một dòng nhật ký không khớp được phiên khi δ nhỏ | Chờ kiểm lại |
-| ISS-02 | Thấp | TV2 | `analysis/process_run.py` | Báo cáo chất lượng tính phiên chỉ dò cổng là "thiếu trường bắt buộc" | Chờ kiểm lại |
-| ISS-03 | Thấp | TV2 | `docs/04_hop_dong_du_lieu.md` | Trạng thái BG-05 trong hợp đồng lỗi thời | Chờ kiểm lại |
+| ISS-01 | Trung bình | TV2 (+ TV4 cho nhật ký) | `analysis/process_run.py` | Kịch bản chỉ có một dòng nhật ký không khớp được phiên khi δ nhỏ | Đóng (TV3 kiểm lại 2026-12-14) |
+| ISS-02 | Thấp | TV2 | `analysis/process_run.py` | Báo cáo chất lượng tính phiên chỉ dò cổng là "thiếu trường bắt buộc" | Đóng (TV3 kiểm lại 2026-12-14) |
+| ISS-03 | Thấp | TV2 | `docs/04_hop_dong_du_lieu.md` | Trạng thái BG-05 trong hợp đồng lỗi thời | Đóng (TV3 kiểm lại 2026-12-14) |
 | ISS-04 | Thấp | TV1 | `docs/02_so_do_lab.md`, `docs/01_quyet_dinh_pham_vi_cong_cu.md` | Còn chỗ trống và ghi chú "[cần xem trên máy thật]" đã có câu trả lời | Đóng (TV3 kiểm lại 2026-12-01) |
+| ISS-05 | Trung bình | TV2 | `analysis/make_tables.py` | O3 đếm một lệnh không tồn tại thành hai lần | Mở |
 
 ---
 
@@ -35,6 +36,8 @@ cp -r evidence/smoke_test/{cowrie.json,cowrie.log,tty,SHA256SUMS} /tmp/tv3/RUN-S
 - **Nguyên nhân:** cửa sổ khớp là `[giờ dòng đầu − δ, giờ dòng cuối + δ]`. Kịch bản chỉ có một dòng thì cửa sổ rộng 2δ quanh một thời điểm. Giờ client ghi đến giây và kết nối luôn mở **sau** thời điểm ghi, nên phiên bắt đầu trễ hơn δ là trượt. δ là độ lệch đồng hồ, không bao gồm độ trễ thao tác.
 - **Gợi ý (người xây quyết định):** thêm một khoảng dung sai thao tác riêng, ghi vào báo cáo chất lượng; hoặc thống nhất với TV4 là nhật ký H.2 phải có dòng bắt đầu và dòng kết thúc cho mỗi kịch bản. Sau khi sửa cần thêm test cho trường hợp này.
 
+- **Kiểm lại (TV3, 2026-12-14, commit `3e415ad`):** δ=0,5 s không dung sai vẫn cho 2 phiên Telnet `unmatched` như cũ; thêm `--op-tolerance-seconds 1.0` thì 6/6 phiên đăng nhập `matched` đúng kịch bản, có cảnh báo cửa sổ một dòng. Thử dung sai 5 s: không gán nhầm, 2 phiên chuyển `ambiguous` kèm cảnh báo chồng lấn. Chi tiết: `review/review_TV2_WP-08_va_kiem_lai_ISS-01-03.md` mục 1. **Đóng.**
+
 ## ISS-02 – Phiên chỉ dò cổng bị tính là thiếu trường bắt buộc
 
 - **Mức:** Thấp.
@@ -47,12 +50,16 @@ cp -r evidence/smoke_test/{cowrie.json,cowrie.log,tty,SHA256SUMS} /tmp/tv3/RUN-S
 - **Thực tế:** mục 4 ghi `cowrie.client.version.version: 1`. Đó là `json:3` của phiên `3f8ff8b71f88`: client mở cổng 2222 rồi đóng, không gửi chuỗi phiên bản; `cowrie.log` ghi `Bad protocol version identification: b''`. Hành vi đúng theo hợp đồng mục 7 (chuỗi rỗng là thiếu), nhưng báo cáo không phân biệt với trường hợp mất dữ liệu thật.
 - **Gợi ý:** tách dòng riêng trong báo cáo, ví dụ "client.version rỗng ở phiên không bắt tay SSH (n_events ≤ 3, không có kex)", hoặc ghi chú trong hợp đồng mục 7.
 
+- **Kiểm lại (TV3, 2026-12-14, commit `3e415ad`):** mục 4 báo cáo chất lượng ghi "Mất dữ liệu thật: Không có" và tách riêng "Phiên chỉ dò cổng: 2 (`0722a6a2bff3`, `3f8ff8b71f88`)". Chi tiết: `review/review_TV2_WP-08_va_kiem_lai_ISS-01-03.md` mục 1. **Đóng.**
+
 ## ISS-03 – Trạng thái BG-05 trong hợp đồng lỗi thời
 
 - **Mức:** Thấp.
 - **Bước tái hiện:** mở `docs/04_hop_dong_du_lieu.md`, dòng 3 và mục 11.
 - **Mong đợi:** khớp `BAN_GIAO.md` (BG-05 `Đã gửi`, TV3 đã review: `review/review_TV2_WP-05_WP-07.md`).
 - **Thực tế:** dòng 3 ghi "BG-05 chưa gửi"; mục 11 ghi trạng thái "Chưa – chờ TV3 review" và điều kiện "TV3 đã review", trong khi bảng A của `BAN_GIAO.md` đã tách review khỏi điều kiện bàn giao.
+
+- **Kiểm lại (TV3, 2026-12-14, commit `3e415ad`):** dòng 3 và mục 11 của hợp đồng đã ghi BG-05 "Đã gửi", điều kiện khớp Bảng A của `BAN_GIAO.md`. Chi tiết: `review/review_TV2_WP-08_va_kiem_lai_ISS-01-03.md` mục 1. **Đóng.**
 
 ## ISS-04 – Tài liệu lab còn chỗ trống đã có câu trả lời
 
@@ -61,3 +68,22 @@ cp -r evidence/smoke_test/{cowrie.json,cowrie.log,tty,SHA256SUMS} /tmp/tv3/RUN-S
   - `docs/02_so_do_lab.md` mục 1 còn `VMware Workstation <phiên bản>`; mục 8 đã ghi 25H2.
   - `docs/01_quyet_dinh_pham_vi_cong_cu.md` mục 3.5 còn hai ghi chú "[cần xem trên máy thật]". Cả hai đã có câu trả lời: chỉ `[output_jsonlog]` được bật trong `cowrie.cfg` (các mục `enabled = true` duy nhất là `[ssh]`, `[telnet]`, `[output_jsonlog]`), và `[ssh] forwarding = false` (`cowrie.cfg:813`).
 - **Kiểm lại (TV3, 2026-12-01, commit sửa `512bdb8`):** `docs/02_so_do_lab.md` mục 1 đã ghi `VMware Workstation 25H2`; `docs/01_quyet_dinh_pham_vi_cong_cu.md` mục 3.5 đã thay hai ghi chú bằng kết quả kiểm (chỉ `[ssh]`, `[telnet]`, `[output_jsonlog]` bật; `forwarding = false` ở `cowrie.cfg:813`). Ghi chú "cần xem trên máy thật" còn lại ở mục 3.2 (tên file log sau xoay vòng) là phần chưa xác minh `[XM]` của hợp đồng dữ liệu, không thuộc lỗi này. **Đóng.**
+
+## ISS-05 – O3 đếm một lệnh không tồn tại thành hai lần
+
+- **Mức:** Trung bình. Không lộ trên smoke test, nhưng sẽ làm sai bảng O3 của RUN-01 vì KB có lệnh `nt140_cmd_khong_ton_tai` (`docs/03_kich_ban_thu_nghiem.md` dòng 170).
+- **Vị trí:** `analysis/make_tables.py`, hàm `_o3_command_rows` (khoảng dòng 222–231): đếm cả `cowrie.command.input` và `cowrie.command.failed`.
+- **Bước tái hiện:**
+  ```bash
+  python -I - "$PWD" <<'PY'
+  import sys; sys.path.insert(0, sys.argv[1])
+  from analysis.make_tables import _o3_command_rows
+  rows = [{"event_type": "cowrie.command.input", "command": "nt140_cmd_khong_ton_tai"},
+          {"event_type": "cowrie.command.failed", "command": "nt140_cmd_khong_ton_tai"}]
+  print(_o3_command_rows(rows))
+  PY
+  ```
+- **Mong đợi:** `command_count` = 1. Theo hợp đồng (`docs/04_hop_dong_du_lieu.md` mục 10 câu h), `command.failed` đi ngay sau `command.input` cùng phiên, cùng `input`, nên đó là **một** lệnh. `sessions.csv` cũng chỉ đếm `command.input` vào `n_commands` (`analysis/process_run.py` khoảng dòng 818).
+- **Thực tế:** `command_count` = 2. Tổng O3 lệnh sẽ lệch với tổng `n_commands` của O1.
+- **Gợi ý (người xây quyết định):** chỉ đếm `cowrie.command.input`; nếu cần, thêm cột số lệnh `unsupported` dựa trên `command_supported`. Thêm test có cặp `input` + `failed`.
+
