@@ -371,3 +371,21 @@ def test_table_outputs_are_byte_reproducible(tmp_path):
         if path.is_file()
     }
     assert after == before
+
+
+def test_o3_counts_each_command_once_and_matches_o1(tmp_path):
+    """ISS-05: command.failed đi kèm command.input không làm lệnh bị đếm hai lần."""
+    processed_dir = _processed_fixture(tmp_path)
+    output_dir = tmp_path / "tables"
+    result = _run_tables(processed_dir, output_dir, "--allow-minh-hoa")
+    assert result.returncode == 0, result.stderr
+
+    events = _read_source_csv(processed_dir / "events.csv")
+    assert any(row["event_type"] == "cowrie.command.failed" for row in events)
+    o3 = {
+        row["command_root"]: int(row["command_count"])
+        for row in _read_output_csv(output_dir / "MINH_HOA_O3_commands.csv")
+    }
+    assert o3["no-such-command"] == 1
+    sessions = _read_source_csv(processed_dir / "sessions.csv")
+    assert sum(o3.values()) == sum(int(row["n_commands"]) for row in sessions)
