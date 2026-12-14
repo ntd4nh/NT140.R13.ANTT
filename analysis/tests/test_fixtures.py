@@ -907,3 +907,38 @@ def test_quality_report_without_issues_uses_stable_review_status(tmp_path):
     assert result.returncode == 0, result.stderr
     report = _outputs(tmp_path)[2].read_text(encoding="utf-8")
     assert "7. Báo lỗi review: không phát sinh issue cho review/issues.md" in report
+
+
+def test_command_failed_with_trailing_space_marks_input_unsupported(tmp_path):
+    """ISS-06: Cowrie 3.1.6 ghi input của command.failed có khoảng trắng thừa ở cuối."""
+    run_dir = _copy_fixture(tmp_path)
+    log = run_dir / "cowrie.json"
+    rewritten = []
+    for line in log.read_text(encoding="utf-8").splitlines():
+        event = json.loads(line)
+        if event.get("eventid") == "cowrie.command.failed":
+            event["input"] = event["input"] + " "
+            line = json.dumps(event, separators=(",", ":"))
+        rewritten.append(line)
+    log.write_text("\n".join(rewritten) + "\n", encoding="utf-8")
+    _write_manifest(run_dir)
+
+    result = _run_cli(run_dir, tmp_path)
+    assert result.returncode == 0, result.stderr
+    events = _read_csv(_outputs(tmp_path)[0])
+    command_input = next(
+        row
+        for row in events
+        if row["event_type"] == "cowrie.command.input"
+        and row["command"] == "no-such-command"
+    )
+    assert command_input["command_supported"] == "unsupported"
+    failed = next(row for row in events if row["event_type"] == "cowrie.command.failed")
+    assert failed["command"] == "no-such-command "  # giá trị gốc giữ nguyên
+    assert failed["command_supported"] == "unsupported"
+    assert all(
+        row["command_supported"] == "unknown"
+        for row in events
+        if row["event_type"] == "cowrie.command.input"
+        and row["command"] != "no-such-command"
+    )

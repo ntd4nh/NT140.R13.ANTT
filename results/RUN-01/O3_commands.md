@@ -13,7 +13,7 @@
 | ifconfig | 1 |
 | ls | 1 |
 | mkdir | 1 |
-| nt140_cmd_khong_ton_tai | 2 |
+| nt140_cmd_khong_ton_tai | 1 |
 | ps | 1 |
 | pwd | 1 |
 | rm | 1 |

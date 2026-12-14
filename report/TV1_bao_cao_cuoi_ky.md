@@ -55,5 +55,5 @@ Từ 2026-12-14 nhóm bỏ bước review chéo; TV1 làm thêm phần chạy l�
 - Dữ liệu do nhóm tự tạo trong lab cô lập; IP nguồn là máy trong lab, **không phải IOC độc hại**.
 - Một lượt chạy (RUN-01), cỡ mẫu nhỏ; không có KB-04 (tải tệp).
 - Cách ly chỉ có tự kiểm của người dựng lab.
-- Hai lỗi mã còn mở ảnh hưởng một phần bảng: ISS-05 (O3 đếm 28 lệnh, đúng là 27), ISS-06 (`command_supported` của lệnh không tồn tại là `unknown`). Sửa xong chạy lại `process_run` và `make_tables`, không cần lab (`review/issues.md`).
+- ~~Hai lỗi mã còn mở ảnh hưởng một phần bảng: ISS-05 (O3 đếm 28 lệnh, đúng là 27), ISS-06 (`command_supported` của lệnh không tồn tại là `unknown`).~~ **Cập nhật 2026-12-14 (TV3):** đã sửa ISS-05, ISS-06 và chạy lại `process_run`, `make_tables` trên `data/raw/RUN-01`: O3 = 27 = O1, lệnh không tồn tại là `unsupported`; cả hai đã đóng (`review/issues.md`).
 - Lab chỉ còn trên máy TV1. Mọi dữ liệu cần cho phân tích và báo cáo đã có trong repo; dựng lại lab theo `Implement/lab/README_chay_lab.md` nếu cần lượt mới.

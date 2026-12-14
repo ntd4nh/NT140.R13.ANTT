@@ -220,10 +220,12 @@ def _command_root(command: str) -> str:
 
 
 def _o3_command_rows(events: list[dict[str, str]]) -> list[dict[str, str]]:
+    # Chỉ đếm command.input: command.failed đi kèm đúng lệnh đó nên không phải
+    # lệnh mới (ISS-05). Tổng O3 vì vậy bằng tổng n_commands của O1.
     counts = Counter(
         _command_root(row["command"])
         for row in events
-        if row["event_type"] in {"cowrie.command.input", "cowrie.command.failed"}
+        if row["event_type"] == "cowrie.command.input"
     )
     return [
         {"command_root": root, "command_count": str(count)}

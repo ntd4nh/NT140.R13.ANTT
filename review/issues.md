@@ -16,8 +16,8 @@ cp -r evidence/smoke_test/{cowrie.json,cowrie.log,tty,SHA256SUMS} /tmp/tv3/RUN-S
 | ISS-02 | Thấp | TV2 | `analysis/process_run.py` | Báo cáo chất lượng tính phiên chỉ dò cổng là "thiếu trường bắt buộc" | Đóng (TV3 kiểm lại 2026-12-14) |
 | ISS-03 | Thấp | TV2 | `docs/04_hop_dong_du_lieu.md` | Trạng thái BG-05 trong hợp đồng lỗi thời | Đóng (TV3 kiểm lại 2026-12-14) |
 | ISS-04 | Thấp | TV1 | `docs/02_so_do_lab.md`, `docs/01_quyet_dinh_pham_vi_cong_cu.md` | Còn chỗ trống và ghi chú "[cần xem trên máy thật]" đã có câu trả lời | Đóng (TV3 kiểm lại 2026-12-01) |
-| ISS-05 | Trung bình | TV2 | `analysis/make_tables.py` | O3 đếm một lệnh không tồn tại thành hai lần | Mở |
-| ISS-06 | Trung bình | TV2 | `analysis/process_run.py` | Lệnh không tồn tại bị gán `command_supported=unknown` vì `input` của `command.failed` có dấu cách thừa | Mở |
+| ISS-05 | Trung bình | TV2 | `analysis/make_tables.py` | O3 đếm một lệnh không tồn tại thành hai lần | Đóng (kiểm tự động trên RUN-01, 2026-12-14) |
+| ISS-06 | Trung bình | TV2 | `analysis/process_run.py` | Lệnh không tồn tại bị gán `command_supported=unknown` vì `input` của `command.failed` có dấu cách thừa | Đóng (kiểm tự động trên RUN-01, 2026-12-14) |
 
 ---
 
@@ -90,6 +90,9 @@ cp -r evidence/smoke_test/{cowrie.json,cowrie.log,tty,SHA256SUMS} /tmp/tv3/RUN-S
 - **Ảnh hưởng tới RUN-01 (TV1, 2026-12-14):** `results/RUN-01/O3_commands.csv` cộng ra **28** lệnh, `O1_sessions` cộng ra **27**; `nt140_cmd_khong_ton_tai` có `command_count` = 2. Sau khi sửa, chạy lại `python -m analysis.make_tables --run-dir data/processed/RUN-01 --scenario KB-03 --out-results results/RUN-01` (không cần lab).
 - **Xác nhận trên log Cowrie thật (TV3, 2026-12-14):** phiên chuẩn bị trên lab Docker (`evidence/chuan_bi_docker_2026-12-14/`) cho tổng O3 lệnh = 27, tổng `n_commands` của O1 = 26; `nt140_cmd_khong_ton_tai` có `command_count` = 2.
 
+- **Sửa (TV3 sửa thay TV2, 2026-12-14):** `_o3_command_rows` chỉ đếm `cowrie.command.input`. Test mới `test_o3_counts_each_command_once_and_matches_o1` (báo lỗi trên mã cũ, đạt trên mã mới). Trên log phiên chuẩn bị Docker: tổng O3 = 26 = tổng `n_commands`. **Vì TV3 là người sửa, TV2 kiểm lại** rồi mới đóng.
+- **Đóng theo quy trình mới (2026-12-14):** nhóm bỏ bước review (`BAN_GIAO.md` đầu file), thay bằng kiểm tự động có minh chứng. Đã gộp sửa vào nhánh từ `main` (`29c0297`); pytest 32 passed. Chạy lại `process_run` (cùng tham số, `--logbook experiments/nhat_ky_thu_nghiem.csv`) và `make_tables --scenario KB-03` trên `data/raw/RUN-01`: tổng O3 = **27** = tổng `n_commands` của O1 = số `cowrie.command.input` đếm thẳng trong `cowrie.json`; `nt140_cmd_khong_ton_tai` có `command_count` = 1. `sessions.csv` không đổi. **Đóng.**
+
 ## ISS-06 – Lệnh không tồn tại bị gán `command_supported=unknown`
 
 - **Mức:** Trung bình. Cột `command_supported` sai cho mọi lệnh không được hỗ trợ, ảnh hưởng bảng điểm lộ O7 và mọi phép đếm lệnh `unsupported`.
@@ -103,3 +106,6 @@ cp -r evidence/smoke_test/{cowrie.json,cowrie.log,tty,SHA256SUMS} /tmp/tv3/RUN-S
 - **Thực tế:** `unknown`. Cowrie 3.1.6 ghi `input` của `command.failed` là `'nt140_cmd_khong_ton_tai '`, có dấu cách thừa ở cuối (`cowrie.json:41`), còn `command.input` là `'nt140_cmd_khong_ton_tai'` (`cowrie.json:40`). Hợp đồng mục 10 câu h ghi "cùng `input`" theo quan sát cũ của TV1; quan sát này chưa thấy được dấu cách.
 - **Gợi ý (người xây quyết định):** so sánh sau khi bỏ khoảng trắng hai đầu; cập nhật câu h của hợp đồng; thêm test có dấu cách thừa. `experiments/scripts/doi_chieu.py` đã sửa theo cách này.
 - **Ảnh hưởng tới RUN-01 (TV1, 2026-12-14):** `data/processed/RUN-01/events.csv` dòng `command.input` của `nt140_cmd_khong_ton_tai` (`cowrie.json:69`) có `command_supported = unknown`; `command.failed` (`cowrie.json:70`) có input `'nt140_cmd_khong_ton_tai '`. Sau khi sửa, chạy lại `process_run` rồi `make_tables` trên `data/raw/RUN-01` (không cần lab).
+
+- **Sửa (TV3 sửa thay TV2, 2026-12-14):** so khớp `(session_id, input)` sau khi `strip()` ở cả hai phía; giá trị `command` ghi ra giữ nguyên. Cập nhật hợp đồng mục 5 và câu h mục 10. Test mới `test_command_failed_with_trailing_space_marks_input_unsupported` (báo lỗi trên mã cũ, đạt trên mã mới). Trên log phiên chuẩn bị Docker: `nt140_cmd_khong_ton_tai` có `command_supported = unsupported`; `sessions.csv` không đổi. **TV2 kiểm lại** rồi mới đóng.
+- **Đóng theo quy trình mới (2026-12-14):** chạy lại trên `data/raw/RUN-01`: trong `data/processed/RUN-01/events.csv` chỉ đổi đúng một ô, `command_supported` của `cowrie.json:69` từ `unknown` sang `unsupported` (26 lệnh còn lại vẫn `unknown` vì không có `command.failed`). `sessions.csv` và nội dung `bao_cao_chat_luong.txt` không đổi. **Đóng.**
