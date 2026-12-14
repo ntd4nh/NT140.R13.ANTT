@@ -1,0 +1,74 @@
+### date -u: 2026-12-14T12:01:33Z
+### version
+/home/cowrie/var/log/cowrie/cowrie.log.2026-11-10:2026-11-10T14:01:16.043395Z [cowrie.plugin#info] Cowrie Version 3.1.6
+### 1.2 ip route
+192.168.239.0/24 dev ens32 proto kernel scope link src 192.168.239.20 
+### 1.4
+cowrie   /home/cowrie/cowrie-env/bin/python3 /home/cowrie/cowrie-env/bin/twistd --umask=0022 --pidfile var/run/cowrie.pid --logger cowrie.python.logfile.logger cowrie
+labadmin bash -c set +e echo "### date -u: $(date -u +%Y-%m-%dT%H:%M:%SZ)" echo "### version"; grep -m1 -i "Cowrie Version" ~cowrie/var/log/cowrie/cowrie.log*  | head -2 echo "### 1.2 ip route"; ip route echo "### 1.4"; ps -eo user,cmd | grep [c]owrie echo "### 1.5"; grep -nE "^(forwarding|enabled) *=" /home/cowrie/etc/cowrie.cfg; grep -nE "^\[(ssh|telnet|output_jsonlog)\]" /home/cowrie/etc/cowrie.cfg echo "### 2.1"; ping -c 2 -W 2 8.8.8.8 2>&1 | tail -2 echo "### 2.2"; curl -sS -m 5 https://example.com 2>&1 | head -2 echo "### 2.3"; curl -sS -m 5 http://1.1.1.1 2>&1 | head -2 echo "### 2.4"; timeout 5 bash -c "</dev/tcp/1.1.1.1/443" 2>&1; echo "ma=$?" echo "### 2.5"; timeout 5 bash -c "</dev/tcp/192.168.239.1/445" 2>&1; echo "ma=$?" echo "### 2.6"; timeout 5 bash -c "</dev/tcp/192.168.239.10/22" 2>&1; echo "ma=$?" echo "### downloads truoc"; ls -la /home/cowrie/var/lib/cowrie/downloads/
+### 1.5
+696:enabled = true
+813:forwarding = false
+873:enabled = true
+935:enabled=false
+944:enabled = true
+952:enabled = false
+994:enabled = false
+1001:enabled = false
+1014:enabled = false
+1026:enabled = false
+1038:enabled = false
+1054:enabled = false
+1067:enabled = false
+1081:enabled = false
+1089:enabled = false
+1101:enabled = false
+1114:enabled = false
+1122:enabled = false
+1134:enabled = false
+1147:enabled = false
+1159:enabled = false
+1164:enabled = false
+1176:enabled = false
+1198:enabled = false
+1211:enabled = false
+1220:enabled = false
+1228:enabled = false
+1252:enabled = false
+1264:enabled = false
+1271:enabled = false
+1287:enabled = false
+1292:enabled = false
+1305:enabled = false
+1318:enabled = false
+1325:enabled = false
+1339:enabled = false
+1350:enabled = false
+1366:enabled = false
+1377:enabled = false
+1392:enabled = false
+1404:enabled = false
+1412:enabled = false
+1418:enabled = false
+692:[ssh]
+870:[telnet]
+943:[output_jsonlog]
+### 2.1
+ping: connect: Network is unreachable
+### 2.2
+curl: (6) Could not resolve host: example.com
+### 2.3
+curl: (7) Failed to connect to 1.1.1.1 port 80 after 0 ms: Couldn't connect to server
+### 2.4
+bash: connect: Network is unreachable
+bash: line 1: /dev/tcp/1.1.1.1/443: Network is unreachable
+ma=1
+### 2.5
+ma=124
+### 2.6
+ma=124
+### downloads truoc
+total 12
+drwxr-x--- 2 cowrie cowrie 4096 Dec 14 11:59 .
+drwxr-x--- 4 cowrie cowrie 4096 Nov 10 13:46 ..
+-rw-r--r-- 1 cowrie cowrie   70 Dec 14 11:58 f03e36aab0cfe7b032621bd9488b434a049fd1c87cd6be6ed837cf012afed553

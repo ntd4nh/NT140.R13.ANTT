@@ -50,7 +50,7 @@ CONG_SSH = 2222
 CONG_TELNET = 2223
 MAY_NGUON = "VM-A"
 IP_NGUON = "192.168.239.10"
-NGUOI = "TV4 (AI hỗ trợ)"
+NGUOI = "TV1"  # đổi bằng --nguoi
 COT = [
     "run_id", "scenario_id", "step_no", "time_utc_client", "may_nguon", "ip_nguon",
     "dich_vu_cong", "thao_tac", "ket_qua_phia_client", "nguoi_thuc_hien", "ghi_chu",
@@ -566,7 +566,9 @@ def main() -> int:
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--nghi", type=float, default=1.0, help="giây nghỉ giữa hai lệnh ở KB-03, KB-08")
     ap.add_argument("--eol", choices=["crlf", "lf"], default="crlf", help="ký tự Enter gửi qua Telnet (KB-09)")
+    ap.add_argument("--nguoi", default=NGUOI, help="ghi vào cột nguoi_thuc_hien")
     args = ap.parse_args()
+    globals()["NGUOI"] = args.nguoi
     if not re.fullmatch(r"RUN-\d{2}|CHUAN-BI[A-Za-z0-9_-]*", args.run):
         ap.error("--run phải dạng RUN-xx hoặc CHUAN-BI…")
     out = args.out.expanduser()

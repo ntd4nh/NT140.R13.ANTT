@@ -1,0 +1,145 @@
+Warning: Permanently added '[192.168.239.20]:2222' (ED25519) to the list of known hosts.
+labuser@192.168.239.20's password: 
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+[4hlabuser@svr04:~$ whoami
+[4llabuser
+[4hlabuser@svr04:~$ id
+[4luid=5212(labuser) gid=5212(labuser) groups=5212(labuser)
+[4hlabuser@svr04:~$ uname -a
+[4lLinux svr04 6.1.0-21-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.90-1 (2024-05-03) x86_64 GNU/Linux
+[4hlabuser@svr04:~$ pwd
+[4l/home/labuser
+[4hlabuser@svr04:~$ ls -la
+[4ldrwxr-xr-x 1 5212 5212 4096 2026-12-14 11:58 .
+drwxr-xr-x 1 root root 4096 2024-01-28 21:20 ..
+[4hlabuser@svr04:~$ cat /etc/passwd
+[4lroot:x:0:0:root:/root:/bin/bash
+daemon:x:1:1:daemon:/usr/sbin:/bin/sh
+bin:x:2:2:bin:/bin:/bin/sh
+sys:x:3:3:sys:/dev:/bin/sh
+sync:x:4:65534:sync:/bin:/bin/sync
+games:x:5:60:games:/usr/games:/bin/sh
+man:x:6:12:man:/var/cache/man:/bin/sh
+lp:x:7:7:lp:/var/spool/lpd:/bin/sh
+mail:x:8:8:mail:/var/mail:/bin/sh
+news:x:9:9:news:/var/spool/news:/bin/sh
+uucp:x:10:10:uucp:/var/spool/uucp:/bin/sh
+proxy:x:13:13:proxy:/bin:/bin/sh
+www-data:x:33:33:www-data:/var/www:/bin/sh
+backup:x:34:34:backup:/var/backups:/bin/sh
+list:x:38:38:Mailing List Manager:/var/list:/bin/sh
+irc:x:39:39:ircd:/var/run/ircd:/bin/sh
+gnats:x:41:41:Gnats Bug-Reporting System (admin):/var/lib/gnats:/bin/sh
+nobody:x:65534:65534:nobody:/nonexistent:/bin/sh
+libuuid:x:100:101::/var/lib/libuuid:/bin/sh
+sshd:x:101:65534::/var/run/sshd:/usr/sbin/nologin
+phil:x:1000:1000:Phil California,,,:/home/phil:/bin/bash
+[4hlabuser@svr04:~$ ps aux
+[4l
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[4hlabuser@svr04:~$ ifconfig
+[4leth0      Link encap:Ethernet  HWaddr 90:3a:1c:80:e2:bf
+          inet addr:192.168.0.1  Bcast:192.168.0.255  Mask:255.255.255.0
+          inet6 addr: fe54::295:c9ff:fe53:9d01/64 Scope:Link
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:102525 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:27578 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000
+          RX bytes:90530409 (90.5 MB)  TX bytes:24351916 (24.4 MB)
+
+
+lo        Link encap:Local Loopback
+          inet addr:127.0.0.1  Mask:255.0.0.0
+          inet6 addr: ::1/128 Scope:Host
+          UP LOOPBACK RUNNING  MTU:65536  Metric:1
+          RX packets:83554 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:83554 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:0
+          RX bytes:73778589 (73.8 MB)  TX bytes:73778589 (73.8 MB)
+[4hlabuser@svr04:~$ ssh -V
+[4lOpenSSH_7.9p1, OpenSSL 1.1.1a  20 Nov 2018
+[4hlabuser@svr04:~$ nt140_cmd_khong_ton_tai
+-bash: nt140_cmd_khong_ton_tai: command not found
+labuser@svr04:~$ exit
+[4lConnection to 192.168.239.20 closed.

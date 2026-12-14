@@ -1,0 +1,5 @@
+run_id,scenario_id,step_no,time_utc_client,may_nguon,ip_nguon,dich_vu_cong,thao_tac,ket_qua_phia_client,nguoi_thuc_hien,ghi_chu
+CHUAN-BI,KB-01,0,2026-12-14T12:01:05.300Z,Host,192.168.239.1,ssh/2222,BAT_DAU,,TV1,
+CHUAN-BI,KB-01,1,2026-12-14T12:01:05.300Z,Host,192.168.239.1,ssh/2222,MO_KET_NOI: -v -p 2222 -o PubkeyAuthentication=no -o PreferredAuthentications=password -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null labuser@192.168.239.20,banner: OpenSSH_9.2p1 Debian-2+deb12u3; askpass được gọi (dấu nhắc mật khẩu): labuser@192.168.239.20's password:,TV1,
+CHUAN-BI,KB-01,2,2026-12-14T12:01:06.910Z,Host,192.168.239.1,ssh/2222,HUY_DAU_NHAC: dừng ssh khi đang chờ askpass,"ssh bị dừng, mã 1",TV1,
+CHUAN-BI,KB-01,3,2026-12-14T12:01:07.032Z,Host,192.168.239.1,ssh/2222,KET_THUC,,TV1,

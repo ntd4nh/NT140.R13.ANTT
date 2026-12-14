@@ -1,0 +1,125 @@
+1 11:56:52.559 192.168.239.10 bb65d78ea3bd session.connect  protocol='ssh' dst_port=2222
+2 11:56:52.576 192.168.239.10 bb65d78ea3bd client.version  version='SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20' protocol='ssh' dst_port=2222
+3 11:56:52.584 192.168.239.10 bb65d78ea3bd client.kex  protocol='ssh' dst_port=2222
+4 11:56:54.526 192.168.239.10 bb65d78ea3bd session.closed  protocol='ssh' dst_port=2222
+5 11:57:05.676 192.168.239.10 7cd4b69015bc session.connect  protocol='ssh' dst_port=2222
+6 11:57:05.677 192.168.239.10 7cd4b69015bc client.version  version='SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20' protocol='ssh' dst_port=2222
+7 11:57:05.680 192.168.239.10 7cd4b69015bc client.kex  protocol='ssh' dst_port=2222
+8 11:57:06.098 192.168.239.10 7cd4b69015bc login.failed  username='labuser' password='LabWrong-01' protocol='ssh' dst_port=2222
+9 11:57:07.507 192.168.239.10 7cd4b69015bc login.failed  username='labuser' password='LabWrong-02' protocol='ssh' dst_port=2222
+10 11:57:08.916 192.168.239.10 7cd4b69015bc login.failed  username='labuser' password='LabWrong-03' protocol='ssh' dst_port=2222
+11 11:57:09.925 192.168.239.10 7cd4b69015bc session.closed  protocol='ssh' dst_port=2222
+12 11:57:11.949 192.168.239.10 9f9c579fca47 session.connect  protocol='ssh' dst_port=2222
+13 11:57:11.950 192.168.239.10 9f9c579fca47 client.version  version='SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20' protocol='ssh' dst_port=2222
+14 11:57:11.953 192.168.239.10 9f9c579fca47 client.kex  protocol='ssh' dst_port=2222
+15 11:57:12.367 192.168.239.10 9f9c579fca47 login.failed  username='labuser' password='LabWrong-04' protocol='ssh' dst_port=2222
+16 11:57:13.777 192.168.239.10 9f9c579fca47 login.failed  username='labuser' password='LabWrong-05' protocol='ssh' dst_port=2222
+17 11:57:15.185 192.168.239.10 9f9c579fca47 login.success  username='labuser' password='LabOnly-2026' protocol='ssh' dst_port=2222
+18 11:57:15.792 192.168.239.10 9f9c579fca47 client.size  protocol='ssh' dst_port=2222
+19 11:57:15.793 192.168.239.10 9f9c579fca47 client.var  protocol='ssh' dst_port=2222
+20 11:57:15.795 192.168.239.10 9f9c579fca47 session.params  protocol='ssh' dst_port=2222
+21 11:57:17.204 192.168.239.10 9f9c579fca47 command.input  input='exit' protocol='ssh' dst_port=2222
+22 11:57:17.209 192.168.239.10 9f9c579fca47 log.closed  protocol='ssh' dst_port=2222
+23 11:57:17.213 192.168.239.10 9f9c579fca47 session.closed  protocol='ssh' dst_port=2222
+24 11:57:49.552 192.168.239.10 364dcc60c6f9 session.connect  protocol='ssh' dst_port=2222
+25 11:57:49.553 192.168.239.10 364dcc60c6f9 client.version  version='SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20' protocol='ssh' dst_port=2222
+26 11:57:49.556 192.168.239.10 364dcc60c6f9 client.kex  protocol='ssh' dst_port=2222
+27 11:57:49.969 192.168.239.10 364dcc60c6f9 login.failed  username='admin' password='LabSpray-2026' protocol='ssh' dst_port=2222
+28 11:57:50.975 192.168.239.10 364dcc60c6f9 session.closed  protocol='ssh' dst_port=2222
+29 11:57:53.002 192.168.239.10 0134156787f6 session.connect  protocol='ssh' dst_port=2222
+30 11:57:53.003 192.168.239.10 0134156787f6 client.version  version='SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20' protocol='ssh' dst_port=2222
+31 11:57:53.006 192.168.239.10 0134156787f6 client.kex  protocol='ssh' dst_port=2222
+32 11:57:53.420 192.168.239.10 0134156787f6 login.failed  username='root' password='LabSpray-2026' protocol='ssh' dst_port=2222
+33 11:57:54.425 192.168.239.10 0134156787f6 session.closed  protocol='ssh' dst_port=2222
+34 11:57:56.449 192.168.239.10 75114b8bb1e2 session.connect  protocol='ssh' dst_port=2222
+35 11:57:56.451 192.168.239.10 75114b8bb1e2 client.version  version='SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20' protocol='ssh' dst_port=2222
+36 11:57:56.452 192.168.239.10 75114b8bb1e2 client.kex  protocol='ssh' dst_port=2222
+37 11:57:56.866 192.168.239.10 75114b8bb1e2 login.failed  username='user' password='LabSpray-2026' protocol='ssh' dst_port=2222
+38 11:57:57.871 192.168.239.10 75114b8bb1e2 session.closed  protocol='ssh' dst_port=2222
+39 11:57:59.896 192.168.239.10 9442e453b716 session.connect  protocol='ssh' dst_port=2222
+40 11:57:59.898 192.168.239.10 9442e453b716 client.version  version='SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20' protocol='ssh' dst_port=2222
+41 11:57:59.899 192.168.239.10 9442e453b716 client.kex  protocol='ssh' dst_port=2222
+42 11:58:00.313 192.168.239.10 9442e453b716 login.failed  username='oracle' password='LabSpray-2026' protocol='ssh' dst_port=2222
+43 11:58:01.318 192.168.239.10 9442e453b716 session.closed  protocol='ssh' dst_port=2222
+44 11:58:12.478 192.168.239.10 3256135249b8 session.connect  protocol='ssh' dst_port=2222
+45 11:58:12.480 192.168.239.10 3256135249b8 client.version  version='SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20' protocol='ssh' dst_port=2222
+46 11:58:12.481 192.168.239.10 3256135249b8 client.kex  protocol='ssh' dst_port=2222
+47 11:58:12.895 192.168.239.10 3256135249b8 login.success  username='labuser' password='LabOnly-2026' protocol='ssh' dst_port=2222
+48 11:58:12.900 192.168.239.10 3256135249b8 client.var  protocol='ssh' dst_port=2222
+49 11:58:12.991 192.168.239.10 3256135249b8 session.params  protocol='ssh' dst_port=2222
+50 11:58:12.992 192.168.239.10 3256135249b8 command.input  input='whoami; uname -a; hostname; id' protocol='ssh' dst_port=2222
+51 11:58:13.004 192.168.239.10 3256135249b8 log.closed  protocol='ssh' dst_port=2222
+52 11:58:13.005 192.168.239.10 3256135249b8 session.closed  protocol='ssh' dst_port=2222
+53 11:58:24.168 192.168.239.10 e6d96a24f14a session.connect  protocol='ssh' dst_port=2222
+54 11:58:24.170 192.168.239.10 e6d96a24f14a client.version  version='SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20' protocol='ssh' dst_port=2222
+55 11:58:24.172 192.168.239.10 e6d96a24f14a client.kex  protocol='ssh' dst_port=2222
+56 11:58:24.586 192.168.239.10 e6d96a24f14a login.success  username='labuser' password='LabOnly-2026' protocol='ssh' dst_port=2222
+57 11:58:24.759 192.168.239.10 e6d96a24f14a client.size  protocol='ssh' dst_port=2222
+58 11:58:24.759 192.168.239.10 e6d96a24f14a client.var  protocol='ssh' dst_port=2222
+59 11:58:24.760 192.168.239.10 e6d96a24f14a session.params  protocol='ssh' dst_port=2222
+60 11:58:26.167 192.168.239.10 e6d96a24f14a command.input  input='whoami' protocol='ssh' dst_port=2222
+61 11:58:27.590 192.168.239.10 e6d96a24f14a command.input  input='id' protocol='ssh' dst_port=2222
+62 11:58:29.004 192.168.239.10 e6d96a24f14a command.input  input='uname -a' protocol='ssh' dst_port=2222
+63 11:58:30.429 192.168.239.10 e6d96a24f14a command.input  input='pwd' protocol='ssh' dst_port=2222
+64 11:58:31.853 192.168.239.10 e6d96a24f14a command.input  input='ls -la' protocol='ssh' dst_port=2222
+65 11:58:33.267 192.168.239.10 e6d96a24f14a command.input  input='cat /etc/passwd' protocol='ssh' dst_port=2222
+66 11:58:34.690 192.168.239.10 e6d96a24f14a command.input  input='ps aux' protocol='ssh' dst_port=2222
+67 11:58:36.132 192.168.239.10 e6d96a24f14a command.input  input='ifconfig' protocol='ssh' dst_port=2222
+68 11:58:37.561 192.168.239.10 e6d96a24f14a command.input  input='ssh -V' protocol='ssh' dst_port=2222
+69 11:58:38.989 192.168.239.10 e6d96a24f14a command.input  input='nt140_cmd_khong_ton_tai' protocol='ssh' dst_port=2222
+70 11:58:38.992 192.168.239.10 e6d96a24f14a command.failed  input='nt140_cmd_khong_ton_tai ' message='Command not found: nt140_cmd_khong_ton_tai ' protocol='ssh' dst_port=2222
+71 11:58:40.412 192.168.239.10 e6d96a24f14a command.input  input='exit' protocol='ssh' dst_port=2222
+72 11:58:40.416 192.168.239.10 e6d96a24f14a log.closed  protocol='ssh' dst_port=2222
+73 11:58:40.419 192.168.239.10 e6d96a24f14a session.closed  protocol='ssh' dst_port=2222
+74 11:58:51.572 192.168.239.10 0d660e27e81b session.connect  protocol='ssh' dst_port=2222
+75 11:58:51.573 192.168.239.10 0d660e27e81b client.version  version='SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20' protocol='ssh' dst_port=2222
+76 11:58:51.575 192.168.239.10 0d660e27e81b client.kex  protocol='ssh' dst_port=2222
+77 11:58:51.990 192.168.239.10 0d660e27e81b login.success  username='labuser' password='LabOnly-2026' protocol='ssh' dst_port=2222
+78 11:58:52.123 192.168.239.10 0d660e27e81b client.size  protocol='ssh' dst_port=2222
+79 11:58:52.124 192.168.239.10 0d660e27e81b client.var  protocol='ssh' dst_port=2222
+80 11:58:52.125 192.168.239.10 0d660e27e81b session.params  protocol='ssh' dst_port=2222
+81 11:58:53.534 192.168.239.10 0d660e27e81b command.input  input='mkdir -p .ssh' protocol='ssh' dst_port=2222
+82 11:58:54.964 192.168.239.10 0d660e27e81b command.input  input="echo 'ssh-ed25519 AAAA-LAB-FAKE-KEY-KHONG-PHAI-KHOA-THAT lab-attacker@nt140' >> .ssh/authorized_keys" protocol='ssh' dst_port=2222
+83 11:58:56.399 192.168.239.10 0d660e27e81b command.input  input='cat .ssh/authorized_keys' protocol='ssh' dst_port=2222
+84 11:58:57.831 192.168.239.10 0d660e27e81b command.input  input="echo '*/5 * * * * /tmp/.lab_fake_beacon.sh # lab-gia' | crontab -" protocol='ssh' dst_port=2222
+85 11:58:59.245 192.168.239.10 0d660e27e81b command.input  input='crontab -l' protocol='ssh' dst_port=2222
+86 11:59:00.666 192.168.239.10 0d660e27e81b command.input  input='history -c' protocol='ssh' dst_port=2222
+87 11:59:02.092 192.168.239.10 0d660e27e81b command.input  input='rm -f .bash_history' protocol='ssh' dst_port=2222
+88 11:59:03.516 192.168.239.10 0d660e27e81b command.input  input='exit' protocol='ssh' dst_port=2222
+89 11:59:03.519 192.168.239.10 0d660e27e81b session.file_download  protocol='ssh' dst_port=2222
+90 11:59:03.520 192.168.239.10 0d660e27e81b log.closed  protocol='ssh' dst_port=2222
+91 11:59:03.523 192.168.239.10 0d660e27e81b session.closed  protocol='ssh' dst_port=2222
+92 11:59:14.660 192.168.239.10 94f011eaab8d session.connect  protocol='telnet' dst_port=2223
+93 11:59:14.661 192.168.239.10 94f011eaab8d telnet.option  protocol='telnet' dst_port=2223
+94 11:59:15.367 192.168.239.10 94f011eaab8d telnet.option  protocol='telnet' dst_port=2223
+95 11:59:16.070 192.168.239.10 94f011eaab8d login.failed  username='root' password='LabIoT-admin' protocol='telnet' dst_port=2223
+96 11:59:17.479 192.168.239.10 94f011eaab8d login.failed  username='admin' password='LabIoT-1234' protocol='telnet' dst_port=2223
+97 11:59:18.889 192.168.239.10 94f011eaab8d login.success  username='labuser' password='LabOnly-2026' protocol='telnet' dst_port=2223
+98 11:59:18.891 192.168.239.10 94f011eaab8d session.params  protocol='telnet' dst_port=2223
+99 11:59:18.893 192.168.239.10 94f011eaab8d telnet.option  protocol='telnet' dst_port=2223
+100 11:59:19.800 192.168.239.10 94f011eaab8d command.input  input='cat /proc/cpuinfo' protocol='telnet' dst_port=2223
+101 11:59:20.719 192.168.239.10 94f011eaab8d command.input  input='uname -a' protocol='telnet' dst_port=2223
+102 11:59:21.629 192.168.239.10 94f011eaab8d command.input  input='exit' protocol='telnet' dst_port=2223
+103 11:59:21.634 192.168.239.10 94f011eaab8d log.closed  protocol='telnet' dst_port=2223
+104 11:59:21.634 192.168.239.10 94f011eaab8d session.closed  protocol='telnet' dst_port=2223
+105 12:00:04.329 192.168.239.1 1f890df719d8 session.connect  protocol='telnet' dst_port=2223
+106 12:00:04.352 192.168.239.1 1f890df719d8 telnet.option  protocol='telnet' dst_port=2223
+107 12:00:05.068 192.168.239.1 1f890df719d8 telnet.option  protocol='telnet' dst_port=2223
+108 12:00:05.771 192.168.239.1 1f890df719d8 login.failed  username='labuser' password='TelnetWrong-01' protocol='telnet' dst_port=2223
+109 12:00:07.205 192.168.239.1 1f890df719d8 login.failed  username='labuser' password='TelnetWrong-02' protocol='telnet' dst_port=2223
+110 12:00:08.623 192.168.239.1 1f890df719d8 login.success  username='labuser' password='LabOnly-2026' protocol='telnet' dst_port=2223
+111 12:00:08.625 192.168.239.1 1f890df719d8 session.params  protocol='telnet' dst_port=2223
+112 12:00:08.626 192.168.239.1 1f890df719d8 telnet.option  protocol='telnet' dst_port=2223
+113 12:00:10.342 192.168.239.1 1f890df719d8 command.input  input='whoami' protocol='telnet' dst_port=2223
+114 12:00:12.063 192.168.239.1 1f890df719d8 command.input  input='uname -a' protocol='telnet' dst_port=2223
+115 12:00:13.785 192.168.239.1 1f890df719d8 command.input  input='exit' protocol='telnet' dst_port=2223
+116 12:00:13.790 192.168.239.1 1f890df719d8 log.closed  protocol='telnet' dst_port=2223
+117 12:00:13.790 192.168.239.1 1f890df719d8 session.closed  protocol='telnet' dst_port=2223
+118 12:00:25.021 192.168.239.1 c253903c60fa session.connect  protocol='ssh' dst_port=2222
+119 12:00:25.021 192.168.239.1 c253903c60fa client.version  version='SSH-2.0-OpenSSH_10.5' protocol='ssh' dst_port=2222
+120 12:00:25.023 192.168.239.1 c253903c60fa client.kex  protocol='ssh' dst_port=2222
+121 12:00:26.694 192.168.239.1 c253903c60fa session.closed  protocol='ssh' dst_port=2222
+122 12:01:05.335 192.168.239.1 c9ba98f0954e session.connect  protocol='ssh' dst_port=2222
+123 12:01:05.335 192.168.239.1 c9ba98f0954e client.version  version='SSH-2.0-OpenSSH_10.5' protocol='ssh' dst_port=2222
+124 12:01:05.337 192.168.239.1 c9ba98f0954e client.kex  protocol='ssh' dst_port=2222
+125 12:01:07.028 192.168.239.1 c9ba98f0954e session.closed  protocol='ssh' dst_port=2222

@@ -1,0 +1,17 @@
+run_id,scenario_id,step_no,time_utc_client,may_nguon,ip_nguon,dich_vu_cong,thao_tac,ket_qua_phia_client,nguoi_thuc_hien,ghi_chu
+CHUAN-BI,KB-05,0,2026-12-14T12:00:04.323Z,Host,192.168.239.1,telnet/2223,BAT_DAU,,TV1,
+CHUAN-BI,KB-05,1,2026-12-14T12:00:04.324Z,Host,192.168.239.1,telnet/2223,MO_KET_NOI: telnet 192.168.239.20 2223,thấy login:,TV1,
+CHUAN-BI,KB-05,2,2026-12-14T12:00:05.067Z,Host,192.168.239.1,telnet/2223,GUI_USERNAME: labuser,thấy Password:,TV1,
+CHUAN-BI,KB-05,3,2026-12-14T12:00:05.771Z,Host,192.168.239.1,telnet/2223,GUI_MAT_KHAU: TelnetWrong-01,Login incorrect,TV1,mật khẩu giả của lab
+CHUAN-BI,KB-05,4,2026-12-14T12:00:06.488Z,Host,192.168.239.1,telnet/2223,GUI_USERNAME: labuser,thấy Password:,TV1,
+CHUAN-BI,KB-05,5,2026-12-14T12:00:07.205Z,Host,192.168.239.1,telnet/2223,GUI_MAT_KHAU: TelnetWrong-02,Login incorrect,TV1,mật khẩu giả của lab
+CHUAN-BI,KB-05,6,2026-12-14T12:00:07.918Z,Host,192.168.239.1,telnet/2223,GUI_USERNAME: labuser,thấy Password:,TV1,
+CHUAN-BI,KB-05,7,2026-12-14T12:00:08.623Z,Host,192.168.239.1,telnet/2223,GUI_MAT_KHAU: LabOnly-2026,thấy dấu nhắc shell: labuser@svr04:~$,TV1,mật khẩu giả của lab
+CHUAN-BI,KB-05,8,2026-12-14T12:00:10.341Z,Host,192.168.239.1,telnet/2223,GO_LENH: whoami,labuser,TV1,
+CHUAN-BI,KB-05,9,2026-12-14T12:00:12.061Z,Host,192.168.239.1,telnet/2223,GO_LENH: uname -a,Linux svr04 6.1.0-21-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.90-1 (2024-05-03) x86_64 GNU/Linux,TV1,
+CHUAN-BI,KB-05,10,2026-12-14T12:00:13.785Z,Host,192.168.239.1,telnet/2223,GO_LENH: exit,exit,TV1,
+CHUAN-BI,KB-05,11,2026-12-14T12:00:13.790Z,Host,192.168.239.1,telnet/2223,KET_THUC,server đã đóng kết nối,TV1,
+CHUAN-BI,KB-01,0,2026-12-14T12:00:24.987Z,Host,192.168.239.1,ssh/2222,BAT_DAU,,TV1,
+CHUAN-BI,KB-01,1,2026-12-14T12:00:24.987Z,Host,192.168.239.1,ssh/2222,MO_KET_NOI: -v -p 2222 -o PubkeyAuthentication=no -o PreferredAuthentications=password -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null labuser@192.168.239.20,banner: OpenSSH_9.2p1 Debian-2+deb12u3; askpass được gọi (dấu nhắc mật khẩu): labuser@192.168.239.20's password:,TV1,
+CHUAN-BI,KB-01,2,2026-12-14T12:00:26.596Z,Host,192.168.239.1,ssh/2222,HUY_DAU_NHAC: dừng ssh khi đang chờ askpass,"ssh bị dừng, mã 1",TV1,
+CHUAN-BI,KB-01,3,2026-12-14T12:00:26.696Z,Host,192.168.239.1,ssh/2222,KET_THUC,,TV1,

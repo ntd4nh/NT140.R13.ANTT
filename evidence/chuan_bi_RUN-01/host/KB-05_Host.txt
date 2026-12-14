@@ -1,0 +1,18 @@
+login: Password: 
+Login incorrect
+login: Password: 
+Login incorrect
+login: Password: 
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+[4hlabuser@svr04:~$ whoami
+[4llabuser
+[4hlabuser@svr04:~$ uname -a
+[4lLinux svr04 6.1.0-21-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.90-1 (2024-05-03) x86_64 GNU/Linux
+[4hlabuser@svr04:~$ exit
+[4l

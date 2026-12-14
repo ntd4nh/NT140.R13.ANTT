@@ -1,0 +1,14 @@
+### VM-H/VM-H.vmx
+ethernet0.connectionType = "custom"
+ethernet0.present = "TRUE"
+ethernet0.vnet = "VMnet1"
+isolation.tools.copy.disable = "TRUE"
+isolation.tools.dnd.disable = "TRUE"
+isolation.tools.paste.disable = "TRUE"
+### VM-A/VM-A.vmx
+ethernet0.connectionType = "custom"
+ethernet0.present = "TRUE"
+ethernet0.vnet = "VMnet1"
+isolation.tools.copy.disable = "TRUE"
+isolation.tools.dnd.disable = "TRUE"
+isolation.tools.paste.disable = "TRUE"

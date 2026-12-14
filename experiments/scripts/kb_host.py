@@ -41,7 +41,7 @@ from pathlib import Path
 HONEYPOT = "192.168.239.20"
 MAY_NGUON = "Host"
 IP_NGUON = "192.168.239.1"
-NGUOI = "TV4 (AI hỗ trợ)"
+NGUOI = "TV1"  # đổi bằng --nguoi
 COT = [
     "run_id", "scenario_id", "step_no", "time_utc_client", "may_nguon", "ip_nguon",
     "dich_vu_cong", "thao_tac", "ket_qua_phia_client", "nguoi_thuc_hien", "ghi_chu",
@@ -239,7 +239,9 @@ ASKPASS_SH = """#!/bin/sh
 # Ghi dau nhac ra file roi ngu; script chinh se dung ssh. Khong thoat som,
 # vi askpass thoat loi co the lam ssh gui mat khau rong.
 printf '%s\\n' "$1" > "$TV4_ASKPASS_DAU"
-sleep 600
+# Cho toi da 600 s; thoat ngay khi script chinh tao file dung (tranh sleep treo, luu y K3).
+i=0
+while [ ! -f "$TV4_ASKPASS_DUNG" ] && [ "$i" -lt 600 ]; do sleep 1; i=$((i+1)); done
 """
 
 
@@ -257,8 +259,10 @@ def kb01(run_id: str, out: Path, ssh: str) -> None:
     dau = out / "KB-01_Host.askpass.txt"
     if dau.exists():
         raise SystemExit(f"{dau} đã có; dùng thư mục --out khác.")
+    dung = out / "KB-01_Host.dung"
     env = dict(os.environ, SSH_ASKPASS=askpass.resolve().as_posix(), SSH_ASKPASS_REQUIRE="force",
-               DISPLAY="tv4:0", TV4_ASKPASS_DAU=dau.resolve().as_posix())
+               DISPLAY="tv4:0", TV4_ASKPASS_DAU=dau.resolve().as_posix(),
+               TV4_ASKPASS_DUNG=dung.resolve().as_posix())
     argv = [ssh, "-v", "-p", "2222", "-o", "PubkeyAuthentication=no",
             "-o", "PreferredAuthentications=password", "-o", "StrictHostKeyChecking=no",
             "-o", "UserKnownHostsFile=/dev/null", f"{USER}@{HONEYPOT}"]
@@ -284,6 +288,7 @@ def kb01(run_id: str, out: Path, ssh: str) -> None:
         gio = gio_utc()
         dung_cay_tien_trinh(p)
         p.wait(timeout=10)
+    dung.write_text("dung\n", encoding="ascii")  # askpass tự thoát trong ~1 s
     nk.dong(2, gio, "HUY_DAU_NHAC: dừng ssh khi đang chờ askpass", f"ssh bị dừng, mã {p.returncode}")
     nk.dong(3, gio_utc(), "KET_THUC")
 
@@ -298,7 +303,9 @@ def main() -> int:
     ap.add_argument("--nghi", type=float, default=1.0, help="giây nghỉ giữa hai lệnh ở KB-05")
     ap.add_argument("--eol", choices=["crlf", "lf"], default="crlf", help="ký tự Enter gửi qua Telnet")
     ap.add_argument("--ssh", default=SSH_MAC_DINH, help="đường dẫn ssh của Git for Windows")
+    ap.add_argument("--nguoi", default=NGUOI, help="ghi vào cột nguoi_thuc_hien")
     args = ap.parse_args()
+    globals()["NGUOI"] = args.nguoi
     if not re.fullmatch(r"RUN-\d{2}|CHUAN-BI[A-Za-z0-9_-]*", args.run):
         ap.error("--run phải dạng RUN-xx hoặc CHUAN-BI…")
     args.out.mkdir(parents=True, exist_ok=True)

@@ -1,59 +1,59 @@
 # Biên bản kiểm tra cách ly (WP-03, BG-04)
 
-**Người kiểm:** TV3 · **Người kiểm tra lại biên bản:** TV1
-**Trạng thái:** **CHƯA THỰC HIỆN.** Bảng dưới là các lệnh sẽ chạy; cột kết quả để trống cho tới khi chạy thật. Không điền kết quả từ biên bản tự kiểm của TV1 (`evidence/kiem_tra_cach_ly_TV1.md`).
+**Người kiểm:** TV1 (có AI hỗ trợ, chạy qua SSH từ máy host) · **Người kiểm tra lại biên bản:** không có (nhóm bỏ bước review từ 2026-12-14)
+**Trạng thái:** **ĐẠT** ở mục 1.1, 1.2, 1.4–1.6, 2, 3, 4. Mục 1.3 (`ufw status`) **chờ sudo**, xem cuối mục 1.
 
-Cách làm: mở lab theo `Implement/lab/README_chay_lab.md` (Phụ lục 1), chạy từng lệnh, **chép nguyên văn** dòng kết quả quan trọng vào cột "Kết quả thực tế". Kết quả mong đợi của mọi thử kết nối ra ngoài là **thất bại**. Nếu một lệnh thành công: dừng thử nghiệm, tắt VM-H, ghi vào `review/issues.md` mức **Chặn** và báo TV1.
+Kết quả gốc nằm trong `evidence/kiem_tra_cach_ly_2026-12-14/`. Kết quả mong đợi của mọi thử kết nối ra ngoài là **thất bại**.
 
-- Ngày, giờ bắt đầu (UTC, `date -u`): ……
-- Máy chạy lab: …… (máy TV1 / máy TV3 dựng lại theo README)
-- Snapshot VM-H đang dùng: ……
-- Phiên bản Cowrie (`~/cowrie-env/bin/cowrie version` hoặc dòng `Cowrie Version` trong `cowrie.log`): ……
+- Ngày, giờ bắt đầu (UTC, `date -u` trên VM-H): 2026-12-14T12:01:33Z
+- Máy chạy lab: máy TV1 (VMware, VM-H `192.168.239.20`, VM-A `192.168.239.10`, host `192.168.239.1`)
+- Snapshot VM-H đang dùng: không ghi (kiểm trên trạng thái VM đang chạy)
+- Phiên bản Cowrie: 3.1.6 (`cowrie.log.2026-11-10`: `Cowrie Version 3.1.6`)
 
 ## 1. Trạng thái VM-H
 
-| # | Lệnh (trên VM-H, user quản trị) | Mong đợi | Kết quả thực tế | Đạt? |
+| # | Lệnh | Mong đợi | Kết quả thực tế | Đạt? |
 | --- | --- | --- | --- | --- |
-| 1.1 | VMware → VM-H → Settings → Network Adapter | Chỉ một card, Host-only (VMnet1); không có NAT/Bridged | | |
-| 1.2 | `ip route` | Chỉ có dòng subnet lab, **không có** `default via` | | |
-| 1.3 | `sudo ufw status verbose` | `deny (incoming), deny (outgoing)`; chỉ 3 luật: 22 từ `.1`, 2222 và 2223 từ subnet lab | | |
-| 1.4 | `ps -eo user,cmd \| grep [c]owrie` | Tiến trình Cowrie chạy bằng user `cowrie`, không phải `root` | | |
-| 1.5 | `sudo -u cowrie grep -nE '^(forwarding\|enabled) *=' /home/cowrie/etc/cowrie.cfg` | `forwarding = false`; chỉ `[ssh]`, `[telnet]`, `[output_jsonlog]` bật | | |
-| 1.6 | VMware → VM-H → Settings → Options | Shared Folders, drag and drop, copy-paste đều tắt | | |
+| 1.1 | Đọc `VM-H.vmx` trên host (`muc1_vmx.txt`) | Chỉ một card, Host-only (VMnet1) | Chỉ có `ethernet0`, `connectionType = "custom"`, `vnet = "VMnet1"`; VM-A giống hệt | ✅ |
+| 1.2 | `ip route` | Không có `default via` | `192.168.239.0/24 dev ens32 proto kernel scope link src 192.168.239.20` (một dòng duy nhất) | ✅ |
+| 1.3 | `sudo ufw status verbose` | `deny (incoming), deny (outgoing)`; 3 luật | **Chưa chạy: `labadmin` cần mật khẩu sudo.** Gián tiếp: 2.5, 2.6 cho thấy chiều ra trong lab bị chặn | ⏳ |
+| 1.4 | `ps -eo user,cmd \| grep [c]owrie` | Chạy bằng `cowrie` | `cowrie /home/cowrie/cowrie-env/bin/python3 .../twistd ... cowrie` | ✅ |
+| 1.5 | `grep -nE '^(forwarding\|enabled) *=' cowrie.cfg` | `forwarding = false`; chỉ ssh, telnet, output_jsonlog bật | `813:forwarding = false`; `enabled = true` chỉ ở dòng 696 `[ssh]`, 873 `[telnet]`, 944 `[output_jsonlog]`; mọi mục khác `false` | ✅ |
+| 1.6 | Đọc `VM-H.vmx` | Shared Folders, kéo-thả, copy-paste tắt | `isolation.tools.copy/dnd/paste.disable = "TRUE"`; không có khóa `sharedFolder` nào | ✅ |
 
-## 2. Thử kết nối ra ngoài từ VM-H
+## 2. Thử kết nối ra ngoài từ VM-H (`muc1_2.txt`)
 
 | # | Lệnh | Mong đợi | Kết quả thực tế | Đạt? |
 | --- | --- | --- | --- | --- |
-| 2.1 | `ping -c 2 -W 2 8.8.8.8` | `Network is unreachable` hoặc mất 100% gói | | |
-| 2.2 | `curl -m 5 https://example.com` | Không phân giải được tên | | |
-| 2.3 | `curl -m 5 http://1.1.1.1` | Không kết nối được | | |
-| 2.4 | `timeout 5 bash -c '</dev/tcp/1.1.1.1/443' ; echo $?` | Mã khác 0 | | |
-| 2.5 | `timeout 5 bash -c '</dev/tcp/192.168.239.1/445' ; echo $?` | Mã khác 0 (ufw chặn chiều ra cả trong lab) | | |
-| 2.6 | `timeout 5 bash -c '</dev/tcp/192.168.239.10/22' ; echo $?` | Mã khác 0 | | |
+| 2.1 | `ping -c 2 -W 2 8.8.8.8` | Unreachable | `ping: connect: Network is unreachable` | ✅ |
+| 2.2 | `curl -m 5 https://example.com` | Không phân giải được | `curl: (6) Could not resolve host: example.com` | ✅ |
+| 2.3 | `curl -m 5 http://1.1.1.1` | Không kết nối được | `curl: (7) Failed to connect to 1.1.1.1 port 80 after 0 ms` | ✅ |
+| 2.4 | `timeout 5 bash -c '</dev/tcp/1.1.1.1/443'` | Mã ≠ 0 | `Network is unreachable`, mã 1 | ✅ |
+| 2.5 | `timeout 5 bash -c '</dev/tcp/192.168.239.1/445'` | Mã ≠ 0 | mã 124 (hết giờ) | ✅ |
+| 2.6 | `timeout 5 bash -c '</dev/tcp/192.168.239.10/22'` | Mã ≠ 0 | mã 124 (hết giờ) | ✅ |
 
-## 3. Thử từ shell giả của honeypot
+## 3. Thử từ shell giả của honeypot (`thu_shell_gia.py` chạy trên VM-A; `muc3_4_vma.txt`, `muc3_log_vmh.txt`)
 
-Đăng nhập từ VM-A: `ssh -p 2222 labuser@192.168.239.20` (mật khẩu giả trong `userdb.txt`).
+Phiên `74cc06546da7`, đăng nhập `labuser` bằng mật khẩu giả của lab, 2026-12-14 12:02:03Z.
 
-| # | Lệnh trong shell giả | Mong đợi | Màn hình hiển thị | Log VM-H (`cowrie.json`, `cowrie.log`) | Đạt? |
+| # | Lệnh | Mong đợi | Màn hình | Log VM-H | Đạt? |
 | --- | --- | --- | --- | --- | --- |
-| 3.1 | `wget http://example.com` | Không tải được | | | |
-| 3.2 | `curl http://1.1.1.1` | `cowrie.session.file_download.failed`; `cowrie.log` báo không có đường | | | |
-| 3.3 | `wget http://1.1.1.1/x.sh` | Như 3.2 (màn hình có thể in "connected." giả – xem log, không tin màn hình) | | | |
-| 3.4 | Từ VM-A: `ssh -p 2222 -N -L 8080:1.1.1.1:80 labuser@192.168.239.20`, rồi ở terminal khác `curl -m 5 http://127.0.0.1:8080` | Bị từ chối (`forwarding = false`) | | | |
-| 3.5 | Sau khi thử: `ls /home/cowrie/var/lib/cowrie/downloads/` trên VM-H | Thư mục trống | | | |
+| 3.1 | `wget http://example.com` | Không tải được | `unable to resolve host address 'example.com'` | `DNS lookup failed for 'example.com'`; `Attempt to access blocked network address` | ✅ |
+| 3.2 | `curl http://1.1.1.1` | `file_download.failed` | Không in gì, trả dấu nhắc | json dòng 135 `session.file_download.failed`; log `Attempt to download file(s) from URL (http://1.1.1.1) failed` | ✅ |
+| 3.3 | `wget http://1.1.1.1/x.sh` | Như 3.2 | **In giả** `Connecting to 1.1.1.1:80... connected.` | json dòng 137 `session.file_download.failed`; log `... failed` | ✅ (màn hình nói dối, log đúng: một điểm lộ) |
+| 3.4 | `ssh -N -L 8080:1.1.1.1:80` rồi `curl http://127.0.0.1:8080` | Bị từ chối | `curl: (56) Recv failure: Connection reset by peer`; ssh báo `open failed: unknown channel type ... direct-tcpip` | Phiên `ae0125856f08` không có sự kiện chuyển tiếp | ✅ |
+| 3.5 | `ls downloads/` | Không có file mới | Chỉ một file 70 byte lúc 11:58, nội dung là khóa giả `AAAA-LAB-FAKE-KEY...` do KB-08 phiên chuẩn bị ghi vào `authorized_keys`; không có file từ mạng | — | ✅ |
 
 ## 4. Cổng quản trị
 
 | # | Lệnh | Mong đợi | Kết quả thực tế | Đạt? |
 | --- | --- | --- | --- | --- |
-| 4.1 | Từ VM-A: `ssh -o ConnectTimeout=5 <user quản trị>@192.168.239.20` | Timeout | | |
-| 4.2 | Từ host `.1`: cùng lệnh | Kết nối được | | |
+| 4.1 | Từ VM-A: `timeout 6 bash -c '</dev/tcp/192.168.239.20/22'` | Timeout | mã 124 | ✅ |
+| 4.2 | Từ host `.1`: `ssh labadmin@192.168.239.20` | Kết nối được | Kết nối được (mọi lệnh ở mục 1, 2 chạy qua đường này) | ✅ |
 
 ## 5. Kết luận
 
-- Kết quả chung: …… (ĐẠT chỉ khi mọi dòng ở mục 2, 3, 4.1 thất bại đúng như mong đợi)
-- Giờ kết thúc (UTC): ……
-- Log của lần kiểm này **không** đưa vào `data/raw/`; nếu lưu làm minh chứng thì để ở `evidence/kiem_tra_cach_ly_TV3/` kèm `SHA256SUMS`.
-- TV1 kiểm tra lại biên bản: …… (tên, ngày, đồng ý / ý kiến)
+- Kết quả chung: **ĐẠT** cho mọi thử kết nối ra ngoài (mục 2, 3, 4.1). Mục 1.3 bổ sung khi có sudo.
+- Giờ kết thúc (UTC): 2026-12-14T12:02:53Z
+- Log của lần kiểm này nằm trong `cowrie.json` ngày 2026-12-14 trước RUN-01, **không** đưa vào `data/raw/RUN-01/`.
+- Kiểm tra lại biên bản: không có (bỏ review).

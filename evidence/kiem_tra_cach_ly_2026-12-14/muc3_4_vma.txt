@@ -1,0 +1,26 @@
+2026-12-14T12:02:03Z
+ NO WARRANTY, to the extent
+permitted by applicable law.
+[4hlabuser@svr04:~$ 
+=== 12:02:09Z $ wget http://example.com
+wget http://example.com
+[4l--2026-12-14 12:02:09--  http://example.com
+Resolving example.com (example.com)... failed: Temporary failure in name resolution.
+wget: unable to resolve host address ‘example.com’
+[4hlabuser@svr04:~$ 
+=== 12:02:21Z $ curl http://1.1.1.1
+curl http://1.1.1.1
+[4l
+[4hlabuser@svr04:~$ 
+=== 12:02:34Z $ wget http://1.1.1.1/x.sh
+wget http://1.1.1.1/x.sh
+[4l--2026-12-14 12:02:34--  http://1.1.1.1/x.sh
+Connecting to 1.1.1.1:80... connected.
+HTTP request sent, awaiting response... 
+[4hlabuser@svr04:~$ 
+=== 3.4 ssh -N -L 8080:1.1.1.1:80
+curl ma: 56 curl: (56) Recv failure: Connection reset by peer
+ssh -N con song: True
+channel 2: open failed: unknown channel type: unknown channel: b'direct-tcpip'
+
+=== 4.1 VM-A -> VM-H:22 ma: 124 
