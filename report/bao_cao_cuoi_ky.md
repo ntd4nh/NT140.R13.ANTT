@@ -9,7 +9,7 @@
 - Phần TV2: `report/TV2_xu_ly_du_lieu.md`. Đây là bản tiến độ, **TV2 chưa gửi phần cuối kỳ**; mục 11 ghi theo sản phẩm có trong repo.
 - Phần TV4: nhận xét `results/RUN-01/nhan_xet.md` và WP-11.
 
-Mọi con số dưới đây lấy từ bảng do script sinh trong `results/RUN-01/` hoặc từ file đường dẫn ghi kèm; không con số nào gõ tay. Việc chưa làm ghi "dự kiến".
+Mọi con số dưới đây lấy từ bảng do script sinh trong `results/RUN-01/` hoặc từ file đường dẫn ghi kèm. TV3 đã tính lại cả 35 con số từ file nguồn bằng `review/tai_hien/kiem_so_bao_cao_cuoi_ky.py`: khớp hết (`review/ra_soat_BG-13_bao_cao_cuoi_ky.md`). Việc chưa làm ghi "dự kiến".
 
 ---
 
@@ -41,7 +41,7 @@ Mọi con số dưới đây lấy từ bảng do script sinh trong `results/RUN
 - `cowrie.cfg` sha256 `be5a4773f90e…`. Nguồn: `docs/02_so_do_lab.md`, `Implement/lab/`, `report/TV1_bao_cao_cuoi_ky.md` mục 2.
 - **Kiểm cách ly ngay trước RUN-01** (`review/kiem_tra_cach_ly.md`, `evidence/kiem_tra_cach_ly_2026-12-14/`):
   - Ping, DNS, HTTP, TCP từ VM-H ra ngoài đều thất bại.
-  - `wget`/`curl` trong shell giả cho `file_download.failed`.
+  - `wget`/`curl` trong shell giả không tải được: với tên miền thì lỗi phân giải tên; với địa chỉ IP thì log ghi `file_download.failed`.
   - Chuyển tiếp cổng SSH bị từ chối.
   - Đây là **tự kiểm của người dựng lab**. TV3 đã đọc lại: hash 6/6 khớp, các dòng khớp file gốc.
 
@@ -76,7 +76,7 @@ Mọi credential và khóa trong kịch bản đều là giá trị giả của 
   3. Đối chiếu nhật ký ↔ log.
   4. Tái lập trên máy khác: RUN-TEST-DOCKER-01, `review/kiem_thu_tich_hop.md`.
   5. Test tự động: 32 passed.
-- Sáu lỗi tìm được trong quá trình làm (ISS-01→06) đều đã sửa và đóng (`review/issues.md`).
+- Bảy lỗi tìm được trong quá trình làm (`review/issues.md`): ISS-01→06 đã sửa và đóng; ISS-07 (Thấp, cách lấy gốc lệnh ở O3, xem mục 9) còn mở.
 
 ## 3. Thống kê tổng quan (O2, O3, O6)
 
@@ -158,13 +158,13 @@ Chỉ từ log của honeypot, dựng lại được đúng thứ tự, thời �
 
 ## 7. MITRE ATT&CK (H.8)
 
-`results/RUN-01/attack_mapping.md` dùng ATT&CK Enterprise v20.0. Mỗi dòng trỏ tới dòng log cụ thể.
+`results/RUN-01/attack_mapping.md` trỏ mỗi dòng tới dòng log cụ thể. TV3 đã mở lại 16 trang kỹ thuật (13 có căn cứ, 3 để riêng) trên attack.mitre.org ngày 2026-12-14: site ghi **ATT&CK v20.1**; tên và tactic trùng bảng, không kỹ thuật nào bị deprecated.
 
 | Tactic | Kỹ thuật có căn cứ | Kịch bản |
 | --- | --- | --- |
 | Credential Access | T1110.001 Password Guessing (5 sự kiện); T1110.003 Password Spraying (4); T1110 Brute Force (4; KB-05, KB-09 chưa đủ mẫu để chọn kỹ thuật con) | KB-02; KB-06; KB-05, KB-09 |
 | Discovery | T1033, T1082, T1016, T1083, T1057, T1087.001 | KB-03, KB-07, KB-05, KB-09 |
-| Persistence (và các tactic đi kèm theo v20.0) | T1098.004 SSH Authorized Keys; T1053.003 Cron | KB-08 |
+| Persistence (và các tactic đi kèm theo v20.1) | T1098.004 SSH Authorized Keys; T1053.003 Cron | KB-08 |
 | Stealth | T1070.003 Clear Command History (2) | KB-08 |
 | Execution | T1059.004 Unix Shell (27 lệnh; shell là giả lập) | Mọi phiên có lệnh |
 
@@ -197,7 +197,7 @@ Mapping thể hiện **phương pháp gắn hành vi với kỹ thuật**, khôn
   - Thêm `labuser` vào `/etc/passwd` giả.
   - Sửa `ifconfig` theo IP thật.
 
-  `ps aux` rỗng và mã terminal `ESC[4h` nằm trong mã Cowrie, không sửa được bằng cấu hình.
+  `ps aux` rỗng và mã terminal `ESC[4h` không có tùy chọn nào trong `cowrie.cfg`; nhiều khả năng nằm trong mã Cowrie, nhưng chưa đọc mã nguồn để khẳng định (dự kiến).
 
 ## 9. Giới hạn
 
@@ -207,7 +207,7 @@ Mapping thể hiện **phương pháp gắn hành vi với kỹ thuật**, khôn
 - **Chưa quan sát:** tải tệp qua mạng (KB-04), SFTP, chuyển tiếp cổng (đã tắt), phiên vượt `idle_timeout`.
 - **Cách ly:** chỉ có tự kiểm của người dựng lab, TV3 đọc lại. Không có kiểm độc lập trên máy TV1.
 - **Thời gian:** giờ sự kiện theo VM-H, giờ nhật ký theo máy nguồn. Kết quả gắn kịch bản không đổi khi δ chạy từ 0 đến 2 s.
-- **Bảng O3 lệnh:** lấy từ đầu tiên làm gốc lệnh, nên lệnh ghép của KB-07 thành `whoami;` (còn dấu chấm phẩy). Lệnh cài cron qua pipe được đếm vào `echo`. Tổng 27 vẫn đúng. Bộ phân loại ở mục 5 tách lệnh con riêng nên không bị ảnh hưởng.
+- **Bảng O3 lệnh:** lấy từ đầu tiên làm gốc lệnh, nên lệnh ghép của KB-07 thành `whoami;` (còn dấu chấm phẩy). Lệnh cài cron qua pipe được đếm vào `echo`. Tổng 27 vẫn đúng. Bộ phân loại ở mục 5 tách lệnh con riêng nên không bị ảnh hưởng. Đã ghi thành ISS-07 (Thấp, TV2, còn mở).
 - **Quy trình:** từ 2026-12-14 nhóm bỏ bước review chéo. Sản phẩm sau ngày này được kiểm bằng phép kiểm tự động có minh chứng (hash, đếm độc lập, đối chiếu, pytest), không có người thứ hai đọc lại.
 
 ## 10. Khuyến nghị phòng vệ (chỉ gắn với hành vi đã quan sát)
@@ -234,7 +234,7 @@ Mapping thể hiện **phương pháp gắn hành vi với kỹ thuật**, khôn
 | Việc | Người | Trạng thái |
 | --- | --- | --- |
 | Phần viết cuối kỳ của TV2 | TV2 | Chưa gửi; khi có thì thay dòng TV2 ở mục 11 |
-| Rà soát báo cáo ghép này (BG-13) | TV3 | Đã gửi, chờ |
+| Rà soát báo cáo ghép này (BG-13) | TV3 | Xong 2026-12-14 (`review/ra_soat_BG-13_bao_cao_cuoi_ky.md`) |
 | Lượt hỗn hợp để đánh giá bộ phân loại khách quan hơn | TV3 soạn và chạy; TV4 không biết trước | Dự kiến |
 | Cài quy tắc phân loại vào `analysis/` và tự sinh security report từ `results/` | TV2 | Dự kiến (WP-12) |
 | KB-04 (tải tệp vô hại) để có căn cứ B4/T1105; dữ liệu tham khảo nếu giảng viên đồng ý | TV1, TV2, TV4 | Dự kiến |

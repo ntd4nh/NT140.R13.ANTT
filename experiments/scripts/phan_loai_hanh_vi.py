@@ -254,10 +254,10 @@ def main() -> int:
     # --- attack_mapping.md (H.8)
     md = [f"<!-- ĐƠN VỊ: kỹ thuật | NGUỒN DỮ LIỆU: run_id={run_id}; data_origin={origin} | SCRIPT: experiments/scripts/phan_loai_hanh_vi.py -->", "",
           f"# Mapping MITRE ATT&CK có căn cứ – {run_id}", "",
-          "Tên kỹ thuật và tactic theo bảng H.8 của kế hoạch (đã đối chiếu ATT&CK Enterprise v20.0). Mỗi dòng có `raw_ref` trỏ tới dòng trong "
+          "Tên kỹ thuật và tactic theo bảng H.8 của kế hoạch; TV3 đã mở lại cả 16 trang kỹ thuật trên attack.mitre.org ngày 2026-12-14 (site ghi ATT&CK v20.1): tên và tactic trùng bảng dưới, không kỹ thuật nào bị deprecated (`review/ra_soat_BG-13_bao_cao_cuoi_ky.md`). Mỗi dòng có `raw_ref` trỏ tới dòng trong "
           "`cowrie.json` của lượt chạy. Dữ liệu do nhóm tạo theo kịch bản: bảng thể hiện **phương pháp gắn hành vi với kỹ thuật**, "
           "không phải TTP của attacker thật.", "", "## 1. Kỹ thuật có căn cứ", "",
-          "| Kỹ thuật | Tên | Tactic (v20.0) | Số sự kiện | Phiên | Căn cứ (`raw_ref` → lệnh/hành vi) |", "| --- | --- | --- | --- | --- | --- |"]
+          "| Kỹ thuật | Tên | Tactic (v20.1) | Số sự kiện | Phiên | Căn cứ (`raw_ref` → lệnh/hành vi) |", "| --- | --- | --- | --- | --- | --- |"]
     for t in sorted(ky_thuat_ref, key=lambda x: (x.split(".")[0], x)):
         if t == "T1105" and not ky_thuat_ref[t]:
             continue

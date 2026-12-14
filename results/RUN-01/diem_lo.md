@@ -73,7 +73,7 @@ Theo thứ tự lợi ích trên công sức:
 4. Thêm `labuser` vào `/etc/passwd` của `honeyfs`.
 5. Sửa đầu ra `ifconfig` theo IP thật của VM-H.
 
-D1 (`ps aux` rỗng) và D6 (`ESC[4h`) nằm trong mã Cowrie, không sửa được bằng cấu hình. Muốn sửa phải vá mã hoặc đổi phiên bản, việc này nằm ngoài phạm vi đồ án.
+D1 (`ps aux` rỗng) và D6 (`ESC[4h`) **có thể** nằm trong mã Cowrie: trong `cowrie.cfg` không có tùy chọn nào cho hai hành vi này, nhưng nhóm **chưa đọc mã nguồn** Cowrie để khẳng định (dự kiến). Nếu đúng là do mã thì muốn sửa phải vá mã hoặc đổi phiên bản, việc này nằm ngoài phạm vi đồ án.
 
 Mỗi thay đổi phải:
 

@@ -9,7 +9,7 @@ Mọi số liệu dưới đây lấy từ file trong repo, đường dẫn ghi 
 | Việc | Sản phẩm | Minh chứng |
 | --- | --- | --- |
 | Review sản phẩm của TV1, TV2, TV4 (tới 2026-12-14, trước khi nhóm bỏ bước review) | 4 bản review | `review/review_TV1_WP-01_WP-02_WP-03.md`, `review/review_TV2_WP-05_WP-07.md`, `review/review_TV2_WP-08_va_kiem_lai_ISS-01-03.md`, `review/review_TV4_WP-04_kich_ban.md` |
-| Danh sách lỗi | 6 lỗi (3 trung bình, 3 thấp, 0 chặn), mỗi lỗi có bước tái hiện; **cả 6 đã đóng** | `review/issues.md` |
+| Danh sách lỗi | 7 lỗi (3 trung bình, 4 thấp, 0 chặn), mỗi lỗi có bước tái hiện; ISS-01→06 đã đóng, ISS-07 (Thấp, gốc lệnh ở O3) còn mở | `review/issues.md` |
 | Sửa thay TV2 hai lỗi phát hiện trên log Cowrie thật | ISS-05 (O3 đếm đôi lệnh), ISS-06 (`command_supported` lệch vì dấu cách thừa); 2 test mới; chạy lại bảng RUN-01 | `analysis/make_tables.py`, `analysis/process_run.py`, `analysis/tests/`; `docs/bao_cao_cong_viec/2026-12-14_TV3_KHAC_gop-sua-ISS-05-06-chay-lai-RUN-01.md` |
 | Phép đếm độc lập (không dùng mã của TV2) | Script đếm thẳng từ `cowrie.json` và so từng phiên, từng dòng với đầu ra của bộ xử lý | `review/tai_hien/dem_doc_lap.py`, `review/tai_hien/so_voi_RUN-01.py` |
 | Lab Docker tái lập lab trên máy khác | Cowrie 3.1.6 ghim digest, cùng `cowrie.cfg`, mạng `internal`; script kiểm cách ly 15 mục | `Implement/lab_docker/` |
@@ -32,7 +32,7 @@ Mọi con số trong bảng kết quả được kiểm bằng ít nhất một 
 4. **Tái lập trên máy khác (WP-09):** TV3 chạy lại cùng script kịch bản trên lab Docker. RUN-TEST-DOCKER-01 cho đúng 11 phiên, 104 sự kiện, 11/5 lần đăng nhập thất bại/thành công và 24 lệnh. Cả 7 kịch bản nguồn VM-A trùng từng ô với RUN-01, kể cả danh sách lệnh theo thứ tự.
 5. **Test tự động:** `python -m pytest -q analysis/tests` cho 32 passed. Mỗi lỗi đã sửa có test báo lỗi trên mã cũ.
 
-**Lỗi tìm được và tác động:** cả 6 lỗi đều được tìm trước khi bảng kết quả được dùng. Hai lỗi đáng kể là ISS-05 và ISS-06; chúng chỉ lộ ra trên log Cowrie thật, không lộ trên smoke test:
+**Lỗi tìm được và tác động:** ISS-01→06 đều được tìm trước khi bảng kết quả được dùng; ISS-07 (Thấp) tìm sau, khi viết nhận xét, và không làm sai tổng nào. Hai lỗi đáng kể là ISS-05 và ISS-06; chúng chỉ lộ ra trên log Cowrie thật, không lộ trên smoke test:
 
 - O3 từng cộng ra 28 lệnh, trong khi đúng là 27.
 - Lệnh không tồn tại từng bị gán `unknown`, trong khi đúng là `unsupported`.
@@ -83,7 +83,7 @@ Năm điểm lộ dễ nhận ra nhất, đều có căn cứ trong RUN-01:
 - Thêm `labuser` vào `/etc/passwd` giả.
 - Sửa `ifconfig` theo IP thật.
 
-D1 (`ps aux` rỗng) và D6 (mã terminal `ESC[4h`) nằm trong mã Cowrie, không sửa được bằng cấu hình.
+D1 (`ps aux` rỗng) và D6 (mã terminal `ESC[4h`) có thể nằm trong mã Cowrie: `cowrie.cfg` không có tùy chọn cho hai hành vi này, nhưng chưa đọc mã nguồn để khẳng định (dự kiến).
 
 ## 4. Giới hạn cần ghi trong báo cáo
 

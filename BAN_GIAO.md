@@ -71,7 +71,7 @@ Trạng thái hợp lệ: `Chưa` · `Đã gửi` · `Đã nhận` · `Trả l�
 | **BG-10** | TV2 → TV3 | WP-07 xong | Script xử lý và README cách chạy | `analysis/` | Chạy được bằng một lệnh cho mỗi lượt; không ghi vào `data/raw/`; có báo cáo chất lượng dữ liệu | TV3 kiểm thử tích hợp (WP-09) | Đã nhận |
 | **BG-11** | TV3 → TV1, TV2 | WP-09 phát hiện lỗi | Danh sách lỗi kèm mức độ | `review/issues.md` | Mỗi lỗi có bước tái hiện, kết quả mong đợi, kết quả thực tế | Người xây sửa; xong thì gửi lại để TV3 kiểm tra lại | Đã gửi |
 | **BG-12** | TV1, TV2, TV3 → TV4 | Trước buổi báo cáo | Phần viết của từng người: cách làm, kết quả, minh chứng, vướng mắc | `report/` | Mọi khẳng định "đã làm" có minh chứng; việc chưa xong ghi "dự kiến" | TV4 ghép báo cáo (WP-10) | Đã gửi |
-| **BG-13** | TV4 → TV3 | WP-10 ghép xong | Báo cáo/slide đã ghép | `report/` | Đủ 7 phần theo dàn ý; phần "đã làm được tới đâu" đứng trước phần "dự định tiếp theo" | TV3 rà soát lần cuối | Đã gửi |
+| **BG-13** | TV4 → TV3 | WP-10 ghép xong | Báo cáo/slide đã ghép | `report/` | Đủ 7 phần theo dàn ý; phần "đã làm được tới đâu" đứng trước phần "dự định tiếp theo" | TV3 rà soát lần cuối | Đã nhận |
 
 ---
 
@@ -158,3 +158,5 @@ Chỉ thêm dòng mới ở cuối bảng, không sửa dòng cũ.
 | 2026-12-14 | BG-09 | TV2 (TV1 chạy) → TV4 | Đã nhận | `results/RUN-01/` | TV4 dùng O1–O6 (bản O3 đã sửa ISS-05) để viết `results/RUN-01/nhan_xet.md` (N1–N5). Lưu ý cho TV2: O3 lệnh lấy từ đầu tiên nên lệnh ghép KB-07 thành `whoami;` và lệnh cron qua pipe đếm vào `echo` (tổng 27 vẫn đúng); ghi ở giới hạn báo cáo cuối kỳ |
 | 2026-12-14 | BG-12 | TV1, TV3 → TV4 | Đã nhận | `report/TV1_bao_cao_cuoi_ky.md`, `report/TV3_bao_cao_cuoi_ky.md` | TV4 đã ghép vào `report/bao_cao_cuoi_ky.md`. **TV2 chưa gửi phần cuối kỳ**: dùng tạm `report/TV2_xu_ly_du_lieu.md` (bản tiến độ) và sản phẩm trong `analysis/`, ghi rõ ở mục 11–12 |
 | 2026-12-14 | BG-13 | TV4 → TV3 | Đã gửi | `report/bao_cao_cuoi_ky.md` | Báo cáo cuối kỳ ghép theo mẫu H.9 (10 phần) + đóng góp + việc còn lại; phần đã làm đứng trước phần hướng tiếp theo; mọi số lấy từ bảng do script sinh, có đường dẫn. Kèm WP-11: `results/RUN-01/behavior.csv`, `danh_gia_phan_loai.md` (13/13), `observable.csv` (41), `attack_mapping.md` (13 kỹ thuật có căn cứ). TV3 rà soát lần cuối |
+| 2026-12-14 | BG-13 | TV4 → TV3 | Đã nhận | `review/ra_soat_BG-13_bao_cao_cuoi_ky.md` | TV3 rà soát xong: 35/35 con số tính lại từ file nguồn khớp; 16 mã ATT&CK trùng tên và tactic trên attack.mitre.org (v20.1), không mã nào deprecated. Sửa 4 chỗ diễn đạt (1 khẳng định chưa căn cứ về mã Cowrie, phiên bản v20.1, câu `file_download.failed`, trạng thái). Lưu ý: rà soát cùng phiên AI đã soạn bản ghép, nên không hoàn toàn độc lập. Còn chờ phần cuối kỳ của TV2 |
+| 2026-12-14 | BG-11 | TV3 → TV2 | Đã gửi | `review/issues.md` | Mở **ISS-07** (Thấp, TV2): O3 lấy gốc lệnh của lệnh ghép còn dính `;` (`whoami;`), lệnh sau pipe tính vào lệnh đầu; tổng O3 vẫn đúng |
