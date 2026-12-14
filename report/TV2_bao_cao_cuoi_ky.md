@@ -11,7 +11,8 @@ Mọi số liệu dưới đây lấy từ file trong repo, đường dẫn ghi 
 | Hợp đồng dữ liệu A→B (WP-05) | Chốt schema 20 cột `events.csv`, 14 cột `sessions.csv`, quy tắc SHA-256, UTC, xử lý trường thiếu đối chiếu trên smoke test thật | `docs/04_hop_dong_du_lieu.md`, `evidence/xac_minh_hop_dong_du_lieu.md` |
 | Bộ xử lý dữ liệu (WP-07) | CLI `analysis.process_run`: kiểm SHA-256, đọc JSONL (hỗ trợ xoay vòng), chuẩn hóa UTC, nhóm phiên, gắn kịch bản từ nhật ký H.2, sinh `bao_cao_chat_luong.txt`, chặn ghi vào `data/raw/` | `analysis/process_run.py`, `analysis/README.md` |
 | Bộ sinh bảng phân tích (WP-08) | CLI `analysis.make_tables`: sinh bảng O1, O2, O3 (logins/commands), O4 (timeline), O6 (nguồn × dịch vụ) ở cả CSV và Markdown, kèm metadata đơn vị đếm và nguồn | `analysis/make_tables.py` |
-| Bộ test tự động | 33 test kiểm chứng pipeline, fixture độc lập LF/CRLF, tái lập từng byte, ẩn mật khẩu `tham_khao`, xử lý `command.failed` và lệnh ghép/pipe | `analysis/tests/test_fixtures.py`, `analysis/tests/test_make_tables.py` |
+| Bộ test tự động | 40 test kiểm chứng pipeline, phân loại H.6–H.8, tự sinh report H.9, fixture độc lập LF/CRLF, tái lập từng byte, ẩn mật khẩu `tham_khao`, xử lý `command.failed` và lệnh ghép/pipe | `analysis/tests/test_fixtures.py`, `analysis/tests/test_make_tables.py`, `analysis/tests/test_classify.py`, `analysis/tests/test_generate_report.py` |
+| Mở rộng WP-12 (phân loại & tự sinh report) | Tích hợp quy tắc H.6–H.8 vào `analysis/classify.py` (khớp 100% RUN-01); viết `analysis/generate_report.py` tự sinh `report/security_report.md` đủ 10 phần mẫu H.9 từ `results/RUN-01/` | `analysis/classify.py`, `analysis/generate_report.py`, `report/security_report.md` |
 | Sửa lỗi kỹ thuật (BG-11) | Sửa ISS-01 (thêm `--op-tolerance-seconds` và cảnh báo cửa sổ chồng lấn), ISS-02 (tách phiên chỉ dò cổng khỏi mất dữ liệu thật), ISS-03 (đồng bộ BG-05), và ISS-07 (cắt gốc lệnh ghép/pipe, thêm `compound_count` ở O3) | `review/issues.md`, `docs/bao_cao_cong_viec/2026-12-03_TV2_KHAC_dong-iss-01-03.md`, `docs/bao_cao_cong_viec/2026-12-14_TV2_KHAC_sua-ISS-07.md` |
 | Kiểm nhận BG-06 và tái lập RUN-01 | Kiểm SHA-256 10/10 file, kiểm nhật ký 91 dòng UTC + bảng đối chiếu, chạy lại `process_run` trên máy TV2 cho đầu ra trùng khớp 100% với `data/processed/RUN-01/` và chạy lại O3 sau sửa ISS-07 | `BAN_GIAO.md` (BG-06 `Đã nhận`), `docs/bao_cao_cong_viec/2026-12-14_TV2_WP-07_nhan-BG-06-RUN-01.md`, `results/RUN-01/O3_commands.*` |
 
@@ -49,7 +50,7 @@ Kiểm chứng trên `data/raw/RUN-01/` (ngày 2026-12-14):
 
 ## 4. Kiểm chứng và tình trạng lỗi (ISS-01 → ISS-07)
 
-- **Test tự động:** `python -m pytest analysis/tests -q` → **33 passed** (1 cảnh báo deprecation từ plugin `anyio`).
+- **Test tự động:** `python -m pytest analysis/tests -q` → **40 passed** (gồm test cho `process_run`, `make_tables`, `classify` và `generate_report`).
 - **Tái lập trên máy TV2:** chạy lại `analysis.process_run` trên `data/raw/RUN-01` ra thư mục tạm cho `events.csv`, `sessions.csv`, `bao_cao_chat_luong.txt` trùng khớp 100% với bản trong `data/processed/RUN-01/`.
 - **Đối chiếu toàn bộ báo cáo:** `python -I review/tai_hien/kiem_so_bao_cao_cuoi_ky.py` → **35/35 khẳng định khớp (0 lệch)**.
 - **Trạng thái lỗi liên quan tới TV2 (`review/issues.md`):**
@@ -63,6 +64,4 @@ Kiểm chứng trên `data/raw/RUN-01/` (ngày 2026-12-14):
   - `O3_commands` giữ đơn vị 1 dòng `command.input` = 1 lệnh để khớp tổng O1; cột `compound_count` giúp cảnh báo có lệnh ghép/pipe nhưng chưa tách riêng từng lệnh con thành dòng độc lập trong O3 (việc tách lệnh con để phân loại hành vi hiện thực hiện ở `experiments/scripts/phan_loai_hanh_vi.py`).
   - Các trường tải tệp qua mạng (`KB-04`), xoay vòng log qua nửa đêm và phiên vượt `idle_timeout` mới kiểm trên fixture/tài liệu, chưa có log thực nghiệm tương ứng trong `RUN-01`.
 - **Hướng tiếp theo (dự kiến, WP-12):**
-  - Tích hợp quy tắc phân loại hành vi từ `experiments/scripts/phan_loai_hanh_vi.py` vào gói `analysis/`.
-  - Viết script tự sinh `report/security_report.md` (theo mẫu H.9) trực tiếp từ các bảng trong `results/RUN-xx/`.
-  - Chạy lại pipeline nếu nhóm mở rộng thêm `KB-04` hoặc dataset tham khảo trong `data/reference/`.
+  - Chạy lại toàn bộ pipeline (`process_run` → `make_tables` → `classify` → `generate_report`) nếu nhóm mở rộng thêm `KB-04` hoặc dataset tham khảo trong `data/reference/`.

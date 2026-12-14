@@ -124,7 +124,33 @@ CLI chỉ in đường dẫn đầu ra, không in password.
 
 Mỗi CSV/Markdown ghi đơn vị đếm, `run_id`, `data_origin` và tên script; không
 ghi thời điểm sinh nên cùng đầu vào tạo byte giống nhau. Bộ sinh không làm O5
-(đối chiếu nhật ký–log), O7 (điểm lộ) hoặc phân loại behavior.
+(đối chiếu nhật ký–log) hay O7 (điểm lộ).
+
+## Phân loại hành vi, observable và ATT&CK (WP-12)
+
+`analysis.classify` tích hợp bộ quy tắc H.6–H.8 của TV4 vào gói `analysis/`,
+đọc `events.csv` và `sessions.csv` rồi sinh `behavior.csv`,
+`danh_gia_phan_loai.md`, `observable.csv` và `attack_mapping.md`:
+
+```bash
+python -m analysis.classify --run-dir data/processed/RUN-01 --out-results results/RUN-01
+```
+
+Quy tắc gán nhãn B1–B5 không đọc `scenario_id` (chỉ dùng `scenario_id` để đánh
+giá và ghi ngữ cảnh observable). Dữ liệu `minh_hoa`/`tham_khao` yêu cầu cờ
+`--allow-minh-hoa`, ghi ngoài workspace với tiền tố `MINH_HOA_` và ẩn mật khẩu
+với `tham_khao`.
+
+## Tự sinh Security Report mẫu H.9 (WP-12)
+
+`analysis.generate_report` đọc trực tiếp các bảng trong `results/<RUN-ID>/`
+(O1, O2, O3, O4, O6, `behavior.csv`, `observable.csv`, `attack_mapping.md`,
+`diem_lo.md`) và sinh báo cáo đủ 10 phần theo mẫu H.9, không gõ tay số liệu
+và tái lập giống hệt từng byte:
+
+```bash
+python -m analysis.generate_report --results-dir results/RUN-01 --out-report report/security_report.md
+```
 
 ## Kiểm thử
 
