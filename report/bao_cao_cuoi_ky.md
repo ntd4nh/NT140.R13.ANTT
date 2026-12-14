@@ -6,7 +6,7 @@
 
 - Phần TV1: `report/TV1_bao_cao_cuoi_ky.md`.
 - Phần TV3: `report/TV3_bao_cao_cuoi_ky.md`.
-- Phần TV2: `report/TV2_xu_ly_du_lieu.md`. Đây là bản tiến độ, **TV2 chưa gửi phần cuối kỳ**; mục 11 ghi theo sản phẩm có trong repo.
+- Phần TV2: `report/TV2_bao_cao_cuoi_ky.md` (bản tiến độ cũ vẫn giữ ở `report/TV2_xu_ly_du_lieu.md`).
 - Phần TV4: nhận xét `results/RUN-01/nhan_xet.md` và WP-11.
 
 Mọi con số dưới đây lấy từ bảng do script sinh trong `results/RUN-01/` hoặc từ file đường dẫn ghi kèm. TV3 đã tính lại cả 35 con số từ file nguồn bằng `review/tai_hien/kiem_so_bao_cao_cuoi_ky.py`: khớp hết (`review/ra_soat_BG-13_bao_cao_cuoi_ky.md`). Việc chưa làm ghi "dự kiến".
@@ -75,8 +75,8 @@ Mọi credential và khóa trong kịch bản đều là giá trị giả của 
   2. Phép đếm độc lập không dùng mã của TV2.
   3. Đối chiếu nhật ký ↔ log.
   4. Tái lập trên máy khác: RUN-TEST-DOCKER-01, `review/kiem_thu_tich_hop.md`.
-  5. Test tự động: 32 passed.
-- Bảy lỗi tìm được trong quá trình làm (`review/issues.md`): ISS-01→06 đã sửa và đóng; ISS-07 (Thấp, cách lấy gốc lệnh ở O3, xem mục 9) còn mở.
+  5. Test tự động: 33 passed.
+- Bảy lỗi tìm được trong quá trình làm (`review/issues.md`): ISS-01→07 đều đã sửa và đóng (ISS-07 đóng ngày 2026-12-14 bằng kiểm tự động).
 
 ## 3. Thống kê tổng quan (O2, O3, O6)
 
@@ -207,7 +207,7 @@ Mapping thể hiện **phương pháp gắn hành vi với kỹ thuật**, khôn
 - **Chưa quan sát:** tải tệp qua mạng (KB-04), SFTP, chuyển tiếp cổng (đã tắt), phiên vượt `idle_timeout`.
 - **Cách ly:** chỉ có tự kiểm của người dựng lab, TV3 đọc lại. Không có kiểm độc lập trên máy TV1.
 - **Thời gian:** giờ sự kiện theo VM-H, giờ nhật ký theo máy nguồn. Kết quả gắn kịch bản không đổi khi δ chạy từ 0 đến 2 s.
-- **Bảng O3 lệnh:** lấy từ đầu tiên làm gốc lệnh, nên lệnh ghép của KB-07 thành `whoami;` (còn dấu chấm phẩy). Lệnh cài cron qua pipe được đếm vào `echo`. Tổng 27 vẫn đúng. Bộ phân loại ở mục 5 tách lệnh con riêng nên không bị ảnh hưởng. Đã ghi thành ISS-07 (Thấp, TV2, còn mở).
+- **Bảng O3 lệnh:** giữ đơn vị 1 dòng `command.input` = 1 lệnh (tổng 27 = O1). Sau khi TV2 sửa và đóng ISS-07 (`analysis/make_tables.py`), gốc lệnh đã cắt dấu phân cách ghép/pipe (không còn `whoami;`) và bổ sung cột `compound_count` để đánh dấu lệnh ghép/pipe (`whoami`: 1, `echo`: 1); các lệnh con sau dấu ghép/pipe không tách thành dòng riêng trong O3, còn bộ phân loại ở mục 5 tách lệnh con riêng nên không bị ảnh hưởng.
 - **Quy trình:** từ 2026-12-14 nhóm bỏ bước review chéo. Sản phẩm sau ngày này được kiểm bằng phép kiểm tự động có minh chứng (hash, đếm độc lập, đối chiếu, pytest), không có người thứ hai đọc lại.
 
 ## 10. Khuyến nghị phòng vệ (chỉ gắn với hành vi đã quan sát)
@@ -225,7 +225,7 @@ Mapping thể hiện **phương pháp gắn hành vi với kỹ thuật**, khôn
 | Thành viên | Việc chính | Sản phẩm, minh chứng |
 | --- | --- | --- |
 | TV1 – Lab và thu thập | Chọn công cụ, thiết kế và dựng lab, cấu hình Cowrie; smoke test; kiểm cách ly; phiên chuẩn bị; chạy RUN-01 (làm thay TV4 phần chạy lượt); chạy bộ xử lý và sinh bảng | `report/TV1_bao_cao_cuoi_ky.md` mục 1; `Implement/lab/`; `data/raw/RUN-01/`; `experiments/` |
-| TV2 – Xử lý dữ liệu | Hợp đồng dữ liệu; bộ xử lý `process_run` (kiểm hash, chuẩn hóa, gắn kịch bản, báo cáo chất lượng); bộ sinh bảng O1–O6; test; sửa ISS-01→03 | `docs/04_hop_dong_du_lieu.md`; `analysis/`; `report/TV2_xu_ly_du_lieu.md`. **Phần viết cuối kỳ: chưa gửi** |
+| TV2 – Xử lý dữ liệu | Hợp đồng dữ liệu; bộ xử lý `process_run` (kiểm hash, chuẩn hóa, gắn kịch bản, báo cáo chất lượng); bộ sinh bảng O1–O6; test tự động; kiểm nhận BG-06 (RUN-01); sửa ISS-01→03 và ISS-07 | `report/TV2_bao_cao_cuoi_ky.md` mục 1; `docs/04_hop_dong_du_lieu.md`; `analysis/`; `results/RUN-01/O3_commands.*` |
 | TV3 – Kiểm chứng và deception | Review; danh sách lỗi ISS-01→06 (sửa thay TV2 hai lỗi ISS-05/06); phép đếm độc lập; lab Docker và kiểm thử tích hợp WP-09; ghi chú deception; bảng điểm lộ O7 | `report/TV3_bao_cao_cuoi_ky.md` mục 1; `review/`; `results/RUN-01/diem_lo.md` |
 | TV4 – Kịch bản, phân tích, tổng hợp | Câu hỏi và kịch bản KB-01→KB-09; quy ước nhật ký; nhận xét RUN-01 (WP-08); quy tắc phân loại, observable, mapping ATT&CK (WP-11); ghép báo cáo | `docs/03_kich_ban_thu_nghiem.md`; `experiments/quy_uoc_nhat_ky.md`; `results/RUN-01/nhan_xet.md`; `experiments/scripts/phan_loai_hanh_vi.py`; file này |
 
@@ -233,7 +233,7 @@ Mapping thể hiện **phương pháp gắn hành vi với kỹ thuật**, khôn
 
 | Việc | Người | Trạng thái |
 | --- | --- | --- |
-| Phần viết cuối kỳ của TV2 | TV2 | Chưa gửi; khi có thì thay dòng TV2 ở mục 11 |
+| Phần viết cuối kỳ của TV2 | TV2 | Xong 2026-12-14 (`report/TV2_bao_cao_cuoi_ky.md`) |
 | Rà soát báo cáo ghép này (BG-13) | TV3 | Xong 2026-12-14 (`review/ra_soat_BG-13_bao_cao_cuoi_ky.md`) |
 | Lượt hỗn hợp để đánh giá bộ phân loại khách quan hơn | TV3 soạn và chạy; TV4 không biết trước | Dự kiến |
 | Cài quy tắc phân loại vào `analysis/` và tự sinh security report từ `results/` | TV2 | Dự kiến (WP-12) |
