@@ -1,0 +1,17 @@
+# ĐƠN VỊ ĐẾM: phiên
+# NGUỒN DỮ LIỆU: run_id=RUN-01; data_origin=lab
+# SCRIPT: experiments/scripts/phan_loai_hanh_vi.py (quy tắc H.6 của TV4; không dùng scenario_id để gán nhãn)
+session_id,src_ip,protocol,start_utc,duration_ms,nhan,thuoc_tinh,can_cu,scenario_id
+d5b6941583f6,192.168.239.10,ssh,2026-12-14T12:28:36.204208Z,1931,B1,,"không có login.*: cowrie.json:1,cowrie.json:4",KB-01
+f6f1b75f4921,192.168.239.10,ssh,2026-12-14T12:28:49.314199Z,4241,B2,lap_lai_trong_phien=3;kieu=doan_mat_khau,"login.failed: cowrie.json:8,cowrie.json:9,cowrie.json:10",KB-02
+65720ef3f652,192.168.239.10,ssh,2026-12-14T12:28:55.594930Z,4862,B2,kieu=doan_mat_khau,"login.failed: cowrie.json:15,cowrie.json:16",KB-02
+c8bbd14b9393,192.168.239.10,ssh,2026-12-14T12:29:11.628433Z,1423,B2,kieu=rai_mat_khau,login.failed: cowrie.json:27,KB-06
+43ab74c1990e,192.168.239.10,ssh,2026-12-14T12:29:15.081006Z,1426,B2,kieu=rai_mat_khau,login.failed: cowrie.json:32,KB-06
+f62aaddaf62e,192.168.239.10,ssh,2026-12-14T12:29:18.532873Z,1426,B2,kieu=rai_mat_khau,login.failed: cowrie.json:37,KB-06
+b1bbdd2a53b2,192.168.239.10,ssh,2026-12-14T12:29:21.986006Z,1425,B2,kieu=rai_mat_khau,login.failed: cowrie.json:42,KB-06
+c67d5a3559b9,192.168.239.10,ssh,2026-12-14T12:29:34.574475Z,692,B3,tu_dong=exec_khong_pty,lệnh khám phá: cowrie.json:50,KB-07
+721079319abc,192.168.239.10,ssh,2026-12-14T12:29:46.436030Z,16213,B3,,"lệnh khám phá: cowrie.json:60,cowrie.json:61,cowrie.json:62,cowrie.json:63,cowrie.json:64,cowrie.json:65,cowrie.json:66,cowrie.json:67,cowrie.json:68,cowrie.json:69,cowrie.json:71",KB-03
+4c021631d776,192.168.239.10,ssh,2026-12-14T12:30:13.849462Z,11928,B5,,lệnh B5 (xem attack_mapping.md),KB-08
+4a3d311f2a6f,192.168.239.10,telnet,2026-12-14T12:30:36.920178Z,6977,B2+B3,,"login.failed: cowrie.json:95,cowrie.json:96 | lệnh khám phá: cowrie.json:100,cowrie.json:101,cowrie.json:102",KB-09
+e6939c612454,192.168.239.1,telnet,2026-12-14T12:31:02.050789Z,9444,B2+B3,,"login.failed: cowrie.json:108,cowrie.json:109 | lệnh khám phá: cowrie.json:113,cowrie.json:114,cowrie.json:115",KB-05
+217327995358,192.168.239.1,ssh,2026-12-14T12:31:22.778757Z,1896,B1,,"không có login.*: cowrie.json:118,cowrie.json:121",KB-01

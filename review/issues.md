@@ -18,6 +18,7 @@ cp -r evidence/smoke_test/{cowrie.json,cowrie.log,tty,SHA256SUMS} /tmp/tv3/RUN-S
 | ISS-04 | Thấp | TV1 | `docs/02_so_do_lab.md`, `docs/01_quyet_dinh_pham_vi_cong_cu.md` | Còn chỗ trống và ghi chú "[cần xem trên máy thật]" đã có câu trả lời | Đóng (TV3 kiểm lại 2026-12-01) |
 | ISS-05 | Trung bình | TV2 | `analysis/make_tables.py` | O3 đếm một lệnh không tồn tại thành hai lần | Đóng (kiểm tự động trên RUN-01, 2026-12-14) |
 | ISS-06 | Trung bình | TV2 | `analysis/process_run.py` | Lệnh không tồn tại bị gán `command_supported=unknown` vì `input` của `command.failed` có dấu cách thừa | Đóng (kiểm tự động trên RUN-01, 2026-12-14) |
+| ISS-07 | Thấp | TV2 | `analysis/make_tables.py` | O3 lấy gốc lệnh của lệnh ghép còn dính dấu `;` (`whoami;`) và đếm lệnh sau pipe vào lệnh đầu | Mở |
 
 ---
 
@@ -109,3 +110,14 @@ cp -r evidence/smoke_test/{cowrie.json,cowrie.log,tty,SHA256SUMS} /tmp/tv3/RUN-S
 
 - **Sửa (TV3 sửa thay TV2, 2026-12-14):** so khớp `(session_id, input)` sau khi `strip()` ở cả hai phía; giá trị `command` ghi ra giữ nguyên. Cập nhật hợp đồng mục 5 và câu h mục 10. Test mới `test_command_failed_with_trailing_space_marks_input_unsupported` (báo lỗi trên mã cũ, đạt trên mã mới). Trên log phiên chuẩn bị Docker: `nt140_cmd_khong_ton_tai` có `command_supported = unsupported`; `sessions.csv` không đổi. **TV2 kiểm lại** rồi mới đóng.
 - **Đóng theo quy trình mới (2026-12-14):** chạy lại trên `data/raw/RUN-01`: trong `data/processed/RUN-01/events.csv` chỉ đổi đúng một ô, `command_supported` của `cowrie.json:69` từ `unknown` sang `unsupported` (26 lệnh còn lại vẫn `unknown` vì không có `command.failed`). `sessions.csv` và nội dung `bao_cao_chat_luong.txt` không đổi. **Đóng.**
+
+## ISS-07 – O3 lấy gốc lệnh sai với lệnh ghép
+
+- **Mức:** Thấp. Tổng O3 vẫn đúng (27 = O1), chỉ phân bố theo gốc lệnh bị lệch, dễ hiểu sai khi đọc bảng.
+- **Vị trí:** `analysis/make_tables.py`, `_command_root` (gọi từ `_o3_command_rows`): lấy từ đầu tiên của cả chuỗi `input`.
+- **Bước tái hiện:** `python -m analysis.make_tables --run-dir data/processed/RUN-01 --scenario KB-03 --out-results <tmp>`, rồi xem `O3_commands.csv`.
+- **Mong đợi:** lệnh `whoami; uname -a; hostname; id` (KB-07, `cowrie.json:50`) có gốc `whoami`, không còn dấu `;`. Nhóm quyết định đếm một dòng `command.input` là một lệnh (giữ tổng = O1) hay tách lệnh con; nếu giữ một, gốc lệnh vẫn phải bỏ dấu phân cách. Lệnh `echo '…' | crontab -` (`cowrie.json:84`) đang tính vào `echo`; nên có ghi chú hoặc cột riêng cho lệnh có pipe.
+- **Thực tế:** `O3_commands.csv` có dòng `whoami;,1`; `echo,2` gồm cả lệnh cài cron.
+- **Gợi ý (người xây quyết định):** cắt gốc lệnh tại `;`, `&&`, `||`, `|` trước khi lấy từ đầu tiên; thêm test. Bộ phân loại `experiments/scripts/phan_loai_hanh_vi.py` (TV4) đã tách lệnh con theo cách này.
+- **Phát hiện:** TV4 khi viết nhận xét RUN-01; TV3 ghi vào danh sách khi rà soát BG-13 (2026-12-14). Đã nêu ở mục 9 báo cáo cuối kỳ.
+

@@ -1,5 +1,7 @@
 # Khung nhận xét – WP-08, phần diễn giải của TV4 (DỰ KIẾN)
 
+> **Cập nhật 2026-12-14 (TV4):** bản thật đã có ở `results/RUN-01/nhan_xet.md` (N1–N5 trên RUN-01). File này giữ nguyên làm khung ban đầu; không trích số liệu từ đây.
+
 **Người viết:** TV4 (có AI hỗ trợ) · **Ngày:** 2026-11-11 · **Trạng thái:** **khung, chưa có kết quả.** Chưa có lượt chạy RUN nào (`data/raw/` chỉ có `.gitkeep`), nên mọi nhận xét dưới đây là **dự kiến**: chỉ ghi sẽ quan sát gì, bằng dữ liệu nào, để trả lời câu hỏi nào.
 
 Không dùng log smoke test hay dữ liệu minh họa (`analysis/tests/fixtures/`) thay cho RUN. Khi có RUN, bản thật đặt ở `results/<RUN>/nhan_xet.md` và file này giữ nguyên làm khung.
