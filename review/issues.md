@@ -18,7 +18,7 @@ cp -r evidence/smoke_test/{cowrie.json,cowrie.log,tty,SHA256SUMS} /tmp/tv3/RUN-S
 | ISS-04 | Thấp | TV1 | `docs/02_so_do_lab.md`, `docs/01_quyet_dinh_pham_vi_cong_cu.md` | Còn chỗ trống và ghi chú "[cần xem trên máy thật]" đã có câu trả lời | Đóng (TV3 kiểm lại 2026-12-01) |
 | ISS-05 | Trung bình | TV2 | `analysis/make_tables.py` | O3 đếm một lệnh không tồn tại thành hai lần | Đóng (kiểm tự động trên RUN-01, 2026-12-14) |
 | ISS-06 | Trung bình | TV2 | `analysis/process_run.py` | Lệnh không tồn tại bị gán `command_supported=unknown` vì `input` của `command.failed` có dấu cách thừa | Đóng (kiểm tự động trên RUN-01, 2026-12-14) |
-| ISS-07 | Thấp | TV2 | `analysis/make_tables.py` | O3 lấy gốc lệnh của lệnh ghép còn dính dấu `;` (`whoami;`) và đếm lệnh sau pipe vào lệnh đầu | Mở |
+| ISS-07 | Thấp | TV2 | `analysis/make_tables.py` | O3 lấy gốc lệnh của lệnh ghép còn dính dấu `;` (`whoami;`) và đếm lệnh sau pipe vào lệnh đầu | Đóng (kiểm tự động trên RUN-01, 2026-12-14) |
 
 ---
 
@@ -120,4 +120,5 @@ cp -r evidence/smoke_test/{cowrie.json,cowrie.log,tty,SHA256SUMS} /tmp/tv3/RUN-S
 - **Thực tế:** `O3_commands.csv` có dòng `whoami;,1`; `echo,2` gồm cả lệnh cài cron.
 - **Gợi ý (người xây quyết định):** cắt gốc lệnh tại `;`, `&&`, `||`, `|` trước khi lấy từ đầu tiên; thêm test. Bộ phân loại `experiments/scripts/phan_loai_hanh_vi.py` (TV4) đã tách lệnh con theo cách này.
 - **Phát hiện:** TV4 khi viết nhận xét RUN-01; TV3 ghi vào danh sách khi rà soát BG-13 (2026-12-14). Đã nêu ở mục 9 báo cáo cuối kỳ.
+- **Sửa và đóng theo quy trình mới (TV2, 2026-12-14):** `_command_root` cắt tại `;`, `&&`, `||`, `|` trước khi lấy từ đầu tiên; `_o3_command_rows` giữ đơn vị 1 dòng `command.input` = 1 lệnh và thêm cột `compound_count` đếm các dòng có dấu ghép/pipe. Thêm test `test_o3_command_root_strips_compound_separators_and_counts_compound` (`pytest`: 33 passed). Chạy lại `python -m analysis.make_tables --run-dir data/processed/RUN-01 --scenario KB-03 --out-results results/RUN-01`: chỉ đổi `O3_commands.csv`/`.md`; `whoami;` không còn, gộp thành `whoami` (`command_count=3`, `compound_count=1`), `echo` ghi `command_count=2`, `compound_count=1`; tổng O3 = **27** = tổng `n_commands` của O1; `review/tai_hien/kiem_so_bao_cao_cuoi_ky.py` đạt 35/35 khớp (0 lệch). **Đóng.**
 
