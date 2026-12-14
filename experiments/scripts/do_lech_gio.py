@@ -29,12 +29,19 @@ from pathlib import Path
 MAY = {"VM-A": "192.168.239.10", "VM-H": "192.168.239.20"}
 
 
+KHOA: str | None = None
+
+
+def ssh_lenh(ssh: str) -> list[str]:
+    return [ssh, "-i", KHOA] if KHOA else [ssh]
+
+
 def do_mot_may(ssh: str, ip: str, lan: int) -> list[tuple[float, float, float]]:
     mau = []
     for _ in range(lan):
         t0 = time.time()
         r = subprocess.run(
-            [ssh, "-o", "BatchMode=yes", "-o", "ConnectTimeout=5", f"labadmin@{ip}", "date -u +%s.%N"],
+            [*ssh_lenh(ssh), "-o", "BatchMode=yes", "-o", "ConnectTimeout=5", f"labadmin@{ip}", "date -u +%s.%N"],
             capture_output=True, text=True, timeout=30,
         )
         t1 = time.time()
@@ -57,8 +64,11 @@ def main() -> int:
     ap.add_argument("--nhan", required=True, choices=["truoc", "sau", "chuan-bi"])
     ap.add_argument("--lan", type=int, default=5)
     ap.add_argument("--ssh", default="ssh")
+    ap.add_argument("--khoa", default=None, help="khóa SSH quản trị (ssh -i)")
     ap.add_argument("--out", type=Path, default=None, help="mặc định experiments/<RUN>/do_lech_gio.md")
     args = ap.parse_args()
+    global KHOA
+    KHOA = args.khoa
     out = args.out or Path("experiments") / args.run / "do_lech_gio.md"
     if "raw" in out.resolve().parts:
         ap.error("không ghi file đo giờ vào data/raw/")

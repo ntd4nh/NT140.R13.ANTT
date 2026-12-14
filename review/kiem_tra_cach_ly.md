@@ -1,7 +1,7 @@
 # Biên bản kiểm tra cách ly (WP-03, BG-04)
 
 **Người kiểm:** TV1 (có AI hỗ trợ, chạy qua SSH từ máy host) · **Người kiểm tra lại biên bản:** không có (nhóm bỏ bước review từ 2026-12-14)
-**Trạng thái:** **ĐẠT** ở mục 1.1, 1.2, 1.4–1.6, 2, 3, 4. Mục 1.3 (`ufw status`) **chờ sudo**, xem cuối mục 1.
+**Trạng thái:** **ĐẠT** toàn bộ (mục 1.3 chạy lúc 12:27 UTC, sau khi có sudo tạm).
 
 Kết quả gốc nằm trong `evidence/kiem_tra_cach_ly_2026-12-14/`. Kết quả mong đợi của mọi thử kết nối ra ngoài là **thất bại**.
 
@@ -16,7 +16,7 @@ Kết quả gốc nằm trong `evidence/kiem_tra_cach_ly_2026-12-14/`. Kết qu�
 | --- | --- | --- | --- | --- |
 | 1.1 | Đọc `VM-H.vmx` trên host (`muc1_vmx.txt`) | Chỉ một card, Host-only (VMnet1) | Chỉ có `ethernet0`, `connectionType = "custom"`, `vnet = "VMnet1"`; VM-A giống hệt | ✅ |
 | 1.2 | `ip route` | Không có `default via` | `192.168.239.0/24 dev ens32 proto kernel scope link src 192.168.239.20` (một dòng duy nhất) | ✅ |
-| 1.3 | `sudo ufw status verbose` | `deny (incoming), deny (outgoing)`; 3 luật | **Chưa chạy: `labadmin` cần mật khẩu sudo.** Gián tiếp: 2.5, 2.6 cho thấy chiều ra trong lab bị chặn | ⏳ |
+| 1.3 | `sudo ufw status verbose` (`muc1_3.txt`) | `deny (incoming), deny (outgoing)`; 3 luật | `Status: active`; `Default: deny (incoming), deny (outgoing), disabled (routed)`; đúng 3 luật: `22/tcp ALLOW IN 192.168.239.1`, `2222/tcp` và `2223/tcp ALLOW IN 192.168.239.0/24` | ✅ |
 | 1.4 | `ps -eo user,cmd \| grep [c]owrie` | Chạy bằng `cowrie` | `cowrie /home/cowrie/cowrie-env/bin/python3 .../twistd ... cowrie` | ✅ |
 | 1.5 | `grep -nE '^(forwarding\|enabled) *=' cowrie.cfg` | `forwarding = false`; chỉ ssh, telnet, output_jsonlog bật | `813:forwarding = false`; `enabled = true` chỉ ở dòng 696 `[ssh]`, 873 `[telnet]`, 944 `[output_jsonlog]`; mọi mục khác `false` | ✅ |
 | 1.6 | Đọc `VM-H.vmx` | Shared Folders, kéo-thả, copy-paste tắt | `isolation.tools.copy/dnd/paste.disable = "TRUE"`; không có khóa `sharedFolder` nào | ✅ |
@@ -53,7 +53,7 @@ Phiên `74cc06546da7`, đăng nhập `labuser` bằng mật khẩu giả của l
 
 ## 5. Kết luận
 
-- Kết quả chung: **ĐẠT** cho mọi thử kết nối ra ngoài (mục 2, 3, 4.1). Mục 1.3 bổ sung khi có sudo.
+- Kết quả chung: **ĐẠT** (mọi dòng mục 1–4).
 - Giờ kết thúc (UTC): 2026-12-14T12:02:53Z
 - Log của lần kiểm này nằm trong `cowrie.json` ngày 2026-12-14 trước RUN-01, **không** đưa vào `data/raw/RUN-01/`.
 - Kiểm tra lại biên bản: không có (bỏ review).

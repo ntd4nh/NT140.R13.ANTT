@@ -1,0 +1,265 @@
+bash-5.2$ whoami
+labadmin
+bash-5.2$ id
+uid=1000(labadmin) gid=1000(labadmin) groups=1000(labadmin),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),101(lxd)
+bash-5.2$ uname -a
+Linux vm-a 6.8.0-149-generic #149-Ubuntu SMP PREEMPT_DYNAMIC Fri Oct 23 13:21:10 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+bash-5.2$ pwd
+/home/labadmin/tv1
+bash-5.2$ ls -la
+total 48
+drwxrwxr-x 4 labadmin labadmin  4096 Dec 14 12:28 .
+drwxr-x--- 5 labadmin labadmin  4096 Dec 14 11:56 ..
+drwxrwxr-x 2 labadmin labadmin  4096 Dec 14 11:59 CHUAN-BI
+-rwxr-xr-x 1 labadmin labadmin 25326 Dec 14 12:28 kb_vma.py
+drwxrwxr-x 2 labadmin labadmin  4096 Dec 14 12:31 RUN-01
+-rw-r--r-- 1 labadmin labadmin  1704 Dec 14 12:02 thu_shell_gia.py
+bash-5.2$ cat /etc/passwd
+root:x:0:0:root:/root:/bin/bash
+daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin
+bin:x:2:2:bin:/bin:/usr/sbin/nologin
+sys:x:3:3:sys:/dev:/usr/sbin/nologin
+sync:x:4:65534:sync:/bin:/bin/sync
+games:x:5:60:games:/usr/games:/usr/sbin/nologin
+man:x:6:12:man:/var/cache/man:/usr/sbin/nologin
+lp:x:7:7:lp:/var/spool/lpd:/usr/sbin/nologin
+mail:x:8:8:mail:/var/mail:/usr/sbin/nologin
+news:x:9:9:news:/var/spool/news:/usr/sbin/nologin
+uucp:x:10:10:uucp:/var/spool/uucp:/usr/sbin/nologin
+proxy:x:13:13:proxy:/bin:/usr/sbin/nologin
+www-data:x:33:33:www-data:/var/www:/usr/sbin/nologin
+backup:x:34:34:backup:/var/backups:/usr/sbin/nologin
+list:x:38:38:Mailing List Manager:/var/list:/usr/sbin/nologin
+irc:x:39:39:ircd:/run/ircd:/usr/sbin/nologin
+_apt:x:42:65534::/nonexistent:/usr/sbin/nologin
+nobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin
+systemd-network:x:998:998:systemd Network Management:/:/usr/sbin/nologin
+systemd-timesync:x:997:997:systemd Time Synchronization:/:/usr/sbin/nologin
+dhcpcd:x:100:65534:DHCP Client Daemon,,,:/usr/lib/dhcpcd:/bin/false
+messagebus:x:101:102::/nonexistent:/usr/sbin/nologin
+systemd-resolve:x:992:992:systemd Resolver:/:/usr/sbin/nologin
+pollinate:x:102:1::/var/cache/pollinate:/bin/false
+polkitd:x:991:991:User for polkitd:/:/usr/sbin/nologin
+syslog:x:103:104::/nonexistent:/usr/sbin/nologin
+uuidd:x:104:105::/run/uuidd:/usr/sbin/nologin
+tcpdump:x:105:107::/nonexistent:/usr/sbin/nologin
+tss:x:106:108:TPM software stack,,,:/var/lib/tpm:/bin/false
+landscape:x:107:109::/var/lib/landscape:/usr/sbin/nologin
+fwupd-refresh:x:989:989:Firmware update daemon:/var/lib/fwupd:/usr/sbin/nologin
+usbmux:x:108:46:usbmux daemon,,,:/var/lib/usbmux:/usr/sbin/nologin
+labadmin:x:1000:1000:Lab Admin:/home/labadmin:/bin/bash
+sshd:x:109:65534::/run/sshd:/usr/sbin/nologin
+bash-5.2$ ps aux
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root           1  0.1  0.6  22180 13360 ?        Ss   10:13   0:10 /sbin/init
+root           2  0.0  0.0      0     0 ?        S    10:13   0:00 [kthreadd]
+root           3  0.0  0.0      0     0 ?        S    10:13   0:00 [pool_workque
+root           4  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-rc
+root           5  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-rc
+root           6  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-sl
+root           7  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-ne
+root          10  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/0:0H
+root          12  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-mm
+root          13  0.0  0.0      0     0 ?        I    10:13   0:00 [rcu_tasks_kt
+root          14  0.0  0.0      0     0 ?        I    10:13   0:00 [rcu_tasks_ru
+root          15  0.0  0.0      0     0 ?        I    10:13   0:00 [rcu_tasks_tr
+root          16  0.0  0.0      0     0 ?        S    10:13   0:00 [ksoftirqd/0]
+root          17  0.0  0.0      0     0 ?        I    10:13   0:01 [rcu_preempt]
+root          18  0.0  0.0      0     0 ?        S    10:13   0:00 [migration/0]
+root          19  0.0  0.0      0     0 ?        S    10:13   0:00 [idle_inject/
+root          20  0.0  0.0      0     0 ?        S    10:13   0:00 [cpuhp/0]
+root          21  0.0  0.0      0     0 ?        S    10:13   0:00 [kdevtmpfs]
+root          22  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-in
+root          23  0.0  0.0      0     0 ?        S    10:13   0:00 [kauditd]
+root          25  0.0  0.0      0     0 ?        S    10:13   0:00 [khungtaskd]
+root          26  0.0  0.0      0     0 ?        S    10:13   0:00 [oom_reaper]
+root          29  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-wr
+root          30  0.0  0.0      0     0 ?        S    10:13   0:01 [kcompactd0]
+root          31  0.0  0.0      0     0 ?        SN   10:13   0:00 [ksmd]
+root          32  0.0  0.0      0     0 ?        SN   10:13   0:00 [khugepaged]
+root          33  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-ki
+root          34  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-kb
+root          35  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-bl
+root          36  0.0  0.0      0     0 ?        S    10:13   0:00 [irq/9-acpi]
+root          37  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-tp
+root          38  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-at
+root          39  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-md
+root          40  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-md
+root          41  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-ed
+root          42  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-de
+root          43  0.0  0.0      0     0 ?        S    10:13   0:00 [watchdogd]
+root          44  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-qu
+root          46  0.0  0.0      0     0 ?        S    10:13   0:00 [kswapd0]
+root          47  0.0  0.0      0     0 ?        S    10:13   0:00 [ecryptfs-kth
+root          48  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-kt
+root          49  0.0  0.0      0     0 ?        S    10:13   0:00 [irq/24-pcieh
+root          50  0.0  0.0      0     0 ?        S    10:13   0:00 [irq/25-pcieh
+root          51  0.0  0.0      0     0 ?        S    10:13   0:00 [irq/26-pcieh
+root          52  0.0  0.0      0     0 ?        S    10:13   0:00 [irq/27-pcieh
+root          53  0.0  0.0      0     0 ?        S    10:13   0:00 [irq/28-pcieh
+root          54  0.0  0.0      0     0 ?        S    10:13   0:00 [irq/29-pcieh
+root          55  0.0  0.0      0     0 ?        S    10:13   0:00 [irq/30-pcieh
+root          56  0.0  0.0      0     0 ?        S    10:13   0:00 [irq/31-pcieh
+root          57  0.0  0.0      0     0 ?        S    10:13   0:00 [irq/32-pcieh
+root          58  0.0  0.0      0     0 ?        S    10:13   0:00 [irq/33-pcieh
+root          59  0.0  0.0      0     0 ?        S    10:13   0:00 [irq/34-pcieh
+root          60  0.0  0.0      0     0 ?        S    10:13   0:00 [irq/35-pcieh
+root          61  0.0  0.0      0     0 ?        S    10:13   0:00 [irq/36-pcieh
+root          62  0.0  0.0      0     0 ?        S    10:13   0:00 [irq/37-pcieh
+root          63  0.0  0.0      0     0 ?        S    10:13   0:00 [irq/38-pcieh
+root          64  0.0  0.0      0     0 ?        S    10:13   0:00 [irq/39-pcieh
+root          65  0.0  0.0      0     0 ?        S    10:13   0:00 [irq/40-pcieh
+root          66  0.0  0.0      0     0 ?        S    10:13   0:00 [irq/41-pcieh
+root          67  0.0  0.0      0     0 ?        S    10:13   0:00 [irq/42-pcieh
+root          68  0.0  0.0      0     0 ?        S    10:13   0:00 [irq/43-pcieh
+root          69  0.0  0.0      0     0 ?        S    10:13   0:00 [irq/44-pcieh
+root          70  0.0  0.0      0     0 ?        S    10:13   0:00 [irq/45-pcieh
+root          71  0.0  0.0      0     0 ?        S    10:13   0:00 [irq/46-pcieh
+root          72  0.0  0.0      0     0 ?        S    10:13   0:00 [irq/47-pcieh
+root          73  0.0  0.0      0     0 ?        S    10:13   0:00 [irq/48-pcieh
+root          74  0.0  0.0      0     0 ?        S    10:13   0:00 [irq/49-pcieh
+root          75  0.0  0.0      0     0 ?        S    10:13   0:00 [irq/50-pcieh
+root          76  0.0  0.0      0     0 ?        S    10:13   0:00 [irq/51-pcieh
+root          77  0.0  0.0      0     0 ?        S    10:13   0:00 [irq/52-pcieh
+root          78  0.0  0.0      0     0 ?        S    10:13   0:00 [irq/53-pcieh
+root          79  0.0  0.0      0     0 ?        S    10:13   0:00 [irq/54-pcieh
+root          80  0.0  0.0      0     0 ?        S    10:13   0:00 [irq/55-pcieh
+root          81  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-ac
+root          82  0.0  0.0      0     0 ?        S    10:13   0:00 [scsi_eh_0]
+root          83  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-sc
+root          84  0.0  0.0      0     0 ?        S    10:13   0:00 [scsi_eh_1]
+root          85  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-sc
+root          88  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-ml
+root          89  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-ip
+root          96  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-ks
+root          98  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/u257
+root         103  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-cr
+root         113  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-ch
+root         168  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-mp
+root         171  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-mp
+root         174  0.0  0.0      0     0 ?        S    10:13   0:00 [scsi_eh_2]
+root         175  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-sc
+root         176  0.0  0.0      0     0 ?        S    10:13   0:00 [scsi_eh_3]
+root         177  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-sc
+root         178  0.0  0.0      0     0 ?        S    10:13   0:00 [scsi_eh_4]
+root         179  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-sc
+root         180  0.0  0.0      0     0 ?        S    10:13   0:00 [scsi_eh_5]
+root         181  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-sc
+root         182  0.0  0.0      0     0 ?        S    10:13   0:00 [scsi_eh_6]
+root         183  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-sc
+root         184  0.0  0.0      0     0 ?        S    10:13   0:00 [scsi_eh_7]
+root         185  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-sc
+root         186  0.0  0.0      0     0 ?        S    10:13   0:00 [scsi_eh_8]
+root         187  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-sc
+root         188  0.0  0.0      0     0 ?        S    10:13   0:00 [scsi_eh_9]
+root         189  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-sc
+root         190  0.0  0.0      0     0 ?        S    10:13   0:00 [scsi_eh_10]
+root         191  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-sc
+root         192  0.0  0.0      0     0 ?        S    10:13   0:00 [scsi_eh_11]
+root         193  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-sc
+root         194  0.0  0.0      0     0 ?        S    10:13   0:00 [scsi_eh_12]
+root         195  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-sc
+root         196  0.0  0.0      0     0 ?        S    10:13   0:00 [scsi_eh_13]
+root         197  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-sc
+root         198  0.0  0.0      0     0 ?        S    10:13   0:00 [scsi_eh_14]
+root         199  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-sc
+root         200  0.0  0.0      0     0 ?        S    10:13   0:00 [scsi_eh_15]
+root         201  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-sc
+root         202  0.0  0.0      0     0 ?        S    10:13   0:00 [scsi_eh_16]
+root         203  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-sc
+root         204  0.0  0.0      0     0 ?        S    10:13   0:00 [scsi_eh_17]
+root         205  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-sc
+root         206  0.0  0.0      0     0 ?        S    10:13   0:00 [scsi_eh_18]
+root         207  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-sc
+root         208  0.0  0.0      0     0 ?        S    10:13   0:00 [scsi_eh_19]
+root         209  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-sc
+root         210  0.0  0.0      0     0 ?        S    10:13   0:00 [scsi_eh_20]
+root         211  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-sc
+root         212  0.0  0.0      0     0 ?        S    10:13   0:00 [scsi_eh_21]
+root         213  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-sc
+root         214  0.0  0.0      0     0 ?        S    10:13   0:00 [scsi_eh_22]
+root         215  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-sc
+root         216  0.0  0.0      0     0 ?        S    10:13   0:00 [scsi_eh_23]
+root         217  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-sc
+root         218  0.0  0.0      0     0 ?        S    10:13   0:00 [scsi_eh_24]
+root         219  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-sc
+root         220  0.0  0.0      0     0 ?        S    10:13   0:00 [scsi_eh_25]
+root         221  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-sc
+root         222  0.0  0.0      0     0 ?        S    10:13   0:00 [scsi_eh_26]
+root         223  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-sc
+root         224  0.0  0.0      0     0 ?        S    10:13   0:00 [scsi_eh_27]
+root         225  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-sc
+root         226  0.0  0.0      0     0 ?        S    10:13   0:00 [scsi_eh_28]
+root         227  0.0  0.0      0     0 ?        S    10:13   0:00 [scsi_eh_29]
+root         228  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-sc
+root         229  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-sc
+root         230  0.0  0.0      0     0 ?        S    10:13   0:00 [scsi_eh_30]
+root         231  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-sc
+root         232  0.0  0.0      0     0 ?        S    10:13   0:00 [scsi_eh_31]
+root         233  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-sc
+root         234  0.0  0.0      0     0 ?        S    10:13   0:00 [scsi_eh_32]
+root         235  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-sc
+root         286  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/0:2H
+root         297  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-kd
+root         326  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-ra
+root         365  0.0  0.0      0     0 ?        S    10:13   0:00 [jbd2/dm-0-8]
+root         366  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-ex
+root         438  0.0  0.9  66892 17784 ?        S<s  10:13   0:01 /usr/lib/syst
+root         460  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-km
+root         461  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-km
+root         489  0.0  1.4 354636 27568 ?        SLsl 10:13   0:03 /sbin/multipa
+root         509  0.0  0.4  29820  8700 ?        Ss   10:13   0:00 /usr/lib/syst
+root         515  0.0  0.0      0     0 ?        S    10:13   0:00 [psimon]
+root         568  0.0  0.0      0     0 ?        S    10:13   0:00 [irq/57-vmw_v
+root         569  0.0  0.0      0     0 ?        S    10:13   0:00 [irq/58-vmw_v
+root         570  0.0  0.0      0     0 ?        S    10:13   0:00 [irq/59-vmw_v
+root         579  0.0  0.0      0     0 ?        S    10:13   0:00 [irq/16-vmwgf
+root         580  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-tt
+root         593  0.0  0.0      0     0 ?        S    10:13   0:00 [jbd2/sda2-8]
+root         594  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-ex
+systemd+     642  0.0  0.6  21344 13036 ?        Ss   10:13   0:05 /usr/lib/syst
+systemd+     647  0.0  0.4  91036  7992 ?        Ssl  10:13   0:05 /usr/lib/syst
+root         692  0.0  0.0      0     0 ?        I<   10:13   0:00 [kworker/R-cf
+root         738  0.0  0.6  53472 12468 ?        Ss   10:13   0:00 /usr/bin/VGAu
+root         739  0.5  0.4 315864  9764 ?        Ssl  10:13   0:43 /usr/bin/vmto
+message+     776  0.0  0.2   9908  5724 ?        Ss   10:13   0:00 @dbus-daemon 
+polkitd      804  0.0  0.4 308180  8208 ?        Ssl  10:13   0:00 /usr/lib/polk
+root         828  0.0  0.4  18132  9020 ?        Ss   10:13   0:00 /usr/lib/syst
+root         836  0.0  0.7 468964 13780 ?        Ssl  10:13   0:00 /usr/libexec/
+root         919  0.0  1.1 109660 23088 ?        Ssl  10:13   0:00 /usr/bin/pyth
+root         979  0.0  0.6 392104 12916 ?        Ssl  10:13   0:00 /usr/sbin/Mod
+root         995  0.0  0.1   6828  3028 ?        Ss   10:13   0:00 /usr/sbin/cro
+root        1115  0.0  0.2   6952  4976 tty1     Ss   10:13   0:00 /bin/login -p
+syslog      1134  0.0  0.3 222516  6236 ?        Ssl  10:13   0:00 /usr/sbin/rsy
+root        1378  0.0  0.0      0     0 ?        S    10:13   0:00 [psimon]
+labadmin    1381  0.0  0.5  20092 11288 ?        Ss   10:13   0:00 /usr/lib/syst
+labadmin    1382  0.0  0.1  21168  3652 ?        S    10:13   0:00 (sd-pam)
+labadmin    1391  0.0  0.2   8656  5636 tty1     S+   10:13   0:00 -bash
+systemd+    1646  0.0  0.4  19028  9684 ?        Ss   10:13   0:00 /usr/lib/syst
+root        1912  0.0  1.5 384680 30144 ?        Ssl  10:17   0:01 /usr/libexec/
+root        1918  0.0  0.4 313836  9084 ?        Ssl  10:17   0:00 /usr/libexec/
+root        1956  0.4  0.0      0     0 ?        I    10:37   0:28 [kworker/0:1-
+root        2116  0.0  0.0      0     0 ?        I    11:12   0:01 [kworker/u256
+root        2145  0.0  0.0      0     0 ?        I    11:33   0:00 [kworker/u256
+root        2569  0.0  0.0      0     0 ?        I    11:54   0:00 [kworker/u256
+root        2576  0.0  0.4  12028  8308 ?        Ss   11:55   0:00 sshd: /usr/sb
+root        3194  0.1  0.0      0     0 ?        I    12:20   0:00 [kworker/0:2-
+root        3201  0.2  0.0      0     0 ?        I    12:27   0:00 [kworker/0:0-
+root        3322  0.0  0.0      0     0 ?        I    12:28   0:00 [kworker/u256
+root        3637  0.4  0.5  14748 10500 ?        Ss   12:31   0:00 sshd: labadmi
+labadmin    3697  0.0  0.3  14972  7132 ?        S    12:31   0:00 sshd: labadmi
+labadmin    3698  0.0  0.1   7344  3764 ?        Ss   12:31   0:00 bash -c cd ~/
+labadmin    3699  0.0  0.1   5696  2228 ?        S    12:31   0:00 timeout 120 p
+labadmin    3700  0.0  0.1   5720  2200 ?        S    12:31   0:00 tail -4
+labadmin    3701  0.8  0.7  22888 15512 ?        S    12:31   0:00 python3 kb_vm
+labadmin    3702  0.1  0.1   5708  2396 pts/0    Ss+  12:31   0:00 script -q -f 
+labadmin    3703  0.3  0.2   7608  4476 pts/1    Ss   12:31   0:00 bash --noprof
+labadmin    3709  350  0.2  10892  4656 pts/1    R+   12:31   0:00 ps aux
+bash-5.2$ ifconfig
+bash: ifconfig: command not found
+bash-5.2$ ssh -V
+OpenSSH_9.6p1 Ubuntu-3ubuntu13.20, OpenSSL 3.0.13 30 Jan 2024
+bash-5.2$ nt140_cmd_khong_ton_tai
+bash: nt140_cmd_khong_ton_tai: command not found
+bash-5.2$ exit
+exit

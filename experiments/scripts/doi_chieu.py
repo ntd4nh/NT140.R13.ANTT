@@ -195,8 +195,18 @@ def main() -> int:
                 them(r, k, sid, e, "khop" if e.get("input") == ct else "khong_khop",
                      "input khớp lệnh đã gõ" if e.get("input") == ct else f"input trong log là {e.get('input')!r}")
                 f = ke_tiep(cur, {"cowrie.command.failed"})
-                if f and f.get("input") == ct:
+                # Cowrie ghi input của command.failed kèm dấu cách cuối (RUN-01, cowrie.json:70).
+                if f and (f.get("input") or "").strip() == ct:
                     them(r, k, sid, f, "khop", "shell giả báo lệnh không được hỗ trợ")
+                if ">" in ct:
+                    # Cowrie lưu nội dung lệnh chuyển hướng thành session.file_download
+                    # (không có url, có destfile) lúc đóng phiên (RUN-01, cowrie.json:89).
+                    dich = ct.rsplit(">", 1)[1].strip()
+                    for e3 in cur["ev"] if cur else []:
+                        if (e3["eventid"] == "cowrie.session.file_download" and e3["_ref"] not in dung
+                                and not e3.get("url") and dich and (e3.get("destfile") or "").endswith(dich)):
+                            them(r, k, sid, e3, "khop", f"Cowrie lưu nội dung chuyển hướng vào {e3.get('destfile')} khi đóng phiên")
+                            break
                 if ct == "exit":
                     for loai in ("cowrie.log.closed", "cowrie.session.closed"):
                         e2 = ke_tiep(cur, {loai})
@@ -211,6 +221,9 @@ def main() -> int:
                 else:
                     them(r, k, sid, e, "khong_khop", f"phiên có {so_login} sự kiện đăng nhập")
             elif nhan == "CLIENT_TU_NGAT":
+                e_tty = ke_tiep(cur, {"cowrie.log.closed"})
+                if e_tty:
+                    them(r, k, sid, e_tty, "khop", "đóng bản ghi TTY khi client thoát (phiên exec)")
                 e = ke_tiep(cur, {"cowrie.session.closed"})
                 them(r, k, sid, e, "khop" if e else "khong_khop",
                      "phiên đóng sau khi client thoát" if e else "không thấy session.closed")

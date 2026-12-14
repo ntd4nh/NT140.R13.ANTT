@@ -1,0 +1,76 @@
+run_id,scenario_id,step_no,time_utc_client,may_nguon,ip_nguon,dich_vu_cong,thao_tac,ket_qua_phia_client,nguoi_thuc_hien,ghi_chu
+RUN-01,KB-01,0,2026-12-14T12:28:36.171Z,VM-A,192.168.239.10,ssh/2222,BAT_DAU,,TV1,
+RUN-01,KB-01,1,2026-12-14T12:28:36.171Z,VM-A,192.168.239.10,ssh/2222,MO_KET_NOI: ssh -v -p 2222 -o PubkeyAuthentication=no -o PreferredAuthentications=password -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null labuser@192.168.239.20,banner: OpenSSH_9.2p1 Debian-2+deb12u3; thấy dấu nhắc mật khẩu,TV1,
+RUN-01,KB-01,2,2026-12-14T12:28:38.133Z,VM-A,192.168.239.10,ssh/2222,HUY_DAU_NHAC: Ctrl+C,"ssh thoát, mã -2",TV1,
+RUN-01,KB-01,3,2026-12-14T12:28:38.135Z,VM-A,192.168.239.10,ssh/2222,KET_THUC,,TV1,
+RUN-01,KB-02,0,2026-12-14T12:28:49.284Z,VM-A,192.168.239.10,ssh/2222,BAT_DAU,,TV1,
+RUN-01,KB-02,1,2026-12-14T12:28:49.284Z,VM-A,192.168.239.10,ssh/2222,MO_KET_NOI: ssh -p 2222 -o PubkeyAuthentication=no -o PreferredAuthentications=password -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o NumberOfPasswordPrompts=3 labuser@192.168.239.20,thấy dấu nhắc mật khẩu,TV1,
+RUN-01,KB-02,2,2026-12-14T12:28:49.730Z,VM-A,192.168.239.10,ssh/2222,GUI_MAT_KHAU: LabWrong-01,"Permission denied, please try again.",TV1,mật khẩu giả của lab
+RUN-01,KB-02,3,2026-12-14T12:28:51.139Z,VM-A,192.168.239.10,ssh/2222,GUI_MAT_KHAU: LabWrong-02,"Permission denied, please try again.",TV1,mật khẩu giả của lab
+RUN-01,KB-02,4,2026-12-14T12:28:52.546Z,VM-A,192.168.239.10,ssh/2222,GUI_MAT_KHAU: LabWrong-03,"labuser@192.168.239.20: Permission denied (publickey,password).",TV1,mật khẩu giả của lab
+RUN-01,KB-02,5,2026-12-14T12:28:53.555Z,VM-A,192.168.239.10,ssh/2222,CLIENT_TU_NGAT: sau 3 lần sai,"ssh thoát, mã 255",TV1,
+RUN-01,KB-02,6,2026-12-14T12:28:55.556Z,VM-A,192.168.239.10,ssh/2222,MO_KET_NOI: ssh -p 2222 -o PubkeyAuthentication=no -o PreferredAuthentications=password -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o NumberOfPasswordPrompts=3 labuser@192.168.239.20,thấy dấu nhắc mật khẩu,TV1,
+RUN-01,KB-02,7,2026-12-14T12:28:56.015Z,VM-A,192.168.239.10,ssh/2222,GUI_MAT_KHAU: LabWrong-04,"Permission denied, please try again.",TV1,mật khẩu giả của lab
+RUN-01,KB-02,8,2026-12-14T12:28:57.423Z,VM-A,192.168.239.10,ssh/2222,GUI_MAT_KHAU: LabWrong-05,"Permission denied, please try again.",TV1,mật khẩu giả của lab
+RUN-01,KB-02,9,2026-12-14T12:28:58.830Z,VM-A,192.168.239.10,ssh/2222,GUI_MAT_KHAU: LabOnly-2026,thấy dấu nhắc shell: labuser@svr04:~$,TV1,mật khẩu giả của lab
+RUN-01,KB-02,10,2026-12-14T12:29:00.439Z,VM-A,192.168.239.10,ssh/2222,GO_LENH: exit,Connection to 192.168.239.20 closed.,TV1,
+RUN-01,KB-02,11,2026-12-14T12:29:00.459Z,VM-A,192.168.239.10,ssh/2222,KET_THUC,"ssh thoát, mã 0",TV1,
+RUN-01,KB-06,0,2026-12-14T12:29:11.599Z,VM-A,192.168.239.10,ssh/2222,BAT_DAU,,TV1,
+RUN-01,KB-06,1,2026-12-14T12:29:11.599Z,VM-A,192.168.239.10,ssh/2222,MO_KET_NOI: ssh -p 2222 -o PubkeyAuthentication=no -o PreferredAuthentications=password -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o NumberOfPasswordPrompts=1 admin@192.168.239.20,thấy dấu nhắc mật khẩu,TV1,
+RUN-01,KB-06,2,2026-12-14T12:29:12.043Z,VM-A,192.168.239.10,ssh/2222,GUI_MAT_KHAU: LabSpray-2026,"username=admin; bị từ chối, ssh thoát mã 255",TV1,mật khẩu giả của lab; username giả admin
+RUN-01,KB-06,3,2026-12-14T12:29:13.053Z,VM-A,192.168.239.10,ssh/2222,CLIENT_TU_NGAT: sau 1 lần sai (user admin),"ssh thoát, mã 255",TV1,
+RUN-01,KB-06,4,2026-12-14T12:29:15.054Z,VM-A,192.168.239.10,ssh/2222,MO_KET_NOI: ssh -p 2222 -o PubkeyAuthentication=no -o PreferredAuthentications=password -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o NumberOfPasswordPrompts=1 root@192.168.239.20,thấy dấu nhắc mật khẩu,TV1,
+RUN-01,KB-06,5,2026-12-14T12:29:15.499Z,VM-A,192.168.239.10,ssh/2222,GUI_MAT_KHAU: LabSpray-2026,"username=root; bị từ chối, ssh thoát mã 255",TV1,mật khẩu giả của lab; username giả root
+RUN-01,KB-06,6,2026-12-14T12:29:16.506Z,VM-A,192.168.239.10,ssh/2222,CLIENT_TU_NGAT: sau 1 lần sai (user root),"ssh thoát, mã 255",TV1,
+RUN-01,KB-06,7,2026-12-14T12:29:18.508Z,VM-A,192.168.239.10,ssh/2222,MO_KET_NOI: ssh -p 2222 -o PubkeyAuthentication=no -o PreferredAuthentications=password -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o NumberOfPasswordPrompts=1 user@192.168.239.20,thấy dấu nhắc mật khẩu,TV1,
+RUN-01,KB-06,8,2026-12-14T12:29:18.951Z,VM-A,192.168.239.10,ssh/2222,GUI_MAT_KHAU: LabSpray-2026,"username=user; bị từ chối, ssh thoát mã 255",TV1,mật khẩu giả của lab; username giả user
+RUN-01,KB-06,9,2026-12-14T12:29:19.959Z,VM-A,192.168.239.10,ssh/2222,CLIENT_TU_NGAT: sau 1 lần sai (user user),"ssh thoát, mã 255",TV1,
+RUN-01,KB-06,10,2026-12-14T12:29:21.960Z,VM-A,192.168.239.10,ssh/2222,MO_KET_NOI: ssh -p 2222 -o PubkeyAuthentication=no -o PreferredAuthentications=password -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o NumberOfPasswordPrompts=1 oracle@192.168.239.20,thấy dấu nhắc mật khẩu,TV1,
+RUN-01,KB-06,11,2026-12-14T12:29:22.400Z,VM-A,192.168.239.10,ssh/2222,GUI_MAT_KHAU: LabSpray-2026,"username=oracle; bị từ chối, ssh thoát mã 255",TV1,mật khẩu giả của lab; username giả oracle
+RUN-01,KB-06,12,2026-12-14T12:29:23.412Z,VM-A,192.168.239.10,ssh/2222,CLIENT_TU_NGAT: sau 1 lần sai (user oracle),"ssh thoát, mã 255",TV1,
+RUN-01,KB-06,13,2026-12-14T12:29:23.412Z,VM-A,192.168.239.10,ssh/2222,KET_THUC,,TV1,
+RUN-01,KB-07,0,2026-12-14T12:29:34.546Z,VM-A,192.168.239.10,ssh/2222,BAT_DAU,,TV1,
+RUN-01,KB-07,1,2026-12-14T12:29:34.546Z,VM-A,192.168.239.10,ssh/2222,MO_KET_NOI: ssh -p 2222 -o PubkeyAuthentication=no -o PreferredAuthentications=password -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null labuser@192.168.239.20 whoami; uname -a; hostname; id,thấy dấu nhắc mật khẩu,TV1,
+RUN-01,KB-07,2,2026-12-14T12:29:34.989Z,VM-A,192.168.239.10,ssh/2222,GUI_MAT_KHAU: LabOnly-2026,"exec xong, ssh thoát mã 0",TV1,mật khẩu giả của lab
+RUN-01,KB-07,3,2026-12-14T12:29:34.989Z,VM-A,192.168.239.10,ssh/2222,GO_LENH: whoami; uname -a; hostname; id,"gửi kèm exec khi kết nối, không mở shell",TV1,mong đợi một command.input chứa cả chuỗi [XM]
+RUN-01,KB-07,4,2026-12-14T12:29:35.269Z,VM-A,192.168.239.10,ssh/2222,CLIENT_TU_NGAT: bot thoát sau exec,"ssh thoát, mã 0",TV1,
+RUN-01,KB-07,5,2026-12-14T12:29:35.269Z,VM-A,192.168.239.10,ssh/2222,KET_THUC,,TV1,
+RUN-01,KB-03,0,2026-12-14T12:29:46.410Z,VM-A,192.168.239.10,ssh/2222,BAT_DAU,,TV1,
+RUN-01,KB-03,1,2026-12-14T12:29:46.410Z,VM-A,192.168.239.10,ssh/2222,MO_KET_NOI: ssh -p 2222 -o PubkeyAuthentication=no -o PreferredAuthentications=password -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null labuser@192.168.239.20,thấy dấu nhắc mật khẩu,TV1,
+RUN-01,KB-03,2,2026-12-14T12:29:46.850Z,VM-A,192.168.239.10,ssh/2222,GUI_MAT_KHAU: LabOnly-2026,thấy dấu nhắc shell: labuser@svr04:~$,TV1,mật khẩu giả của lab
+RUN-01,KB-03,3,2026-12-14T12:29:48.432Z,VM-A,192.168.239.10,ssh/2222,GO_LENH: whoami,labuser,TV1,
+RUN-01,KB-03,4,2026-12-14T12:29:49.842Z,VM-A,192.168.239.10,ssh/2222,GO_LENH: id,uid=5212(labuser) gid=5212(labuser) groups=5212(labuser),TV1,
+RUN-01,KB-03,5,2026-12-14T12:29:51.258Z,VM-A,192.168.239.10,ssh/2222,GO_LENH: uname -a,Linux svr04 6.1.0-21-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.90-1 (2024-05-03) x86_64 GNU/Linux,TV1,
+RUN-01,KB-03,6,2026-12-14T12:29:52.686Z,VM-A,192.168.239.10,ssh/2222,GO_LENH: pwd,/home/labuser,TV1,
+RUN-01,KB-03,7,2026-12-14T12:29:54.096Z,VM-A,192.168.239.10,ssh/2222,GO_LENH: ls -la,drwxr-xr-x 1 root root 4096 2024-01-28 21:20 ..,TV1,
+RUN-01,KB-03,8,2026-12-14T12:29:55.509Z,VM-A,192.168.239.10,ssh/2222,GO_LENH: cat /etc/passwd,"phil:x:1000:1000:Phil California,,,:/home/phil:/bin/bash",TV1,
+RUN-01,KB-03,9,2026-12-14T12:29:56.935Z,VM-A,192.168.239.10,ssh/2222,GO_LENH: ps aux,ps aux,TV1,
+RUN-01,KB-03,10,2026-12-14T12:29:58.374Z,VM-A,192.168.239.10,ssh/2222,GO_LENH: ifconfig,RX bytes:67067801 (67.1 MB)  TX bytes:67067801 (67.1 MB),TV1,
+RUN-01,KB-03,11,2026-12-14T12:29:59.795Z,VM-A,192.168.239.10,ssh/2222,GO_LENH: ssh -V,"OpenSSH_7.9p1, OpenSSL 1.1.1a  20 Nov 2018",TV1,
+RUN-01,KB-03,12,2026-12-14T12:30:01.209Z,VM-A,192.168.239.10,ssh/2222,GO_LENH: nt140_cmd_khong_ton_tai,-bash: nt140_cmd_khong_ton_tai: command not found,TV1,
+RUN-01,KB-03,13,2026-12-14T12:30:02.630Z,VM-A,192.168.239.10,ssh/2222,GO_LENH: exit,Connection to 192.168.239.20 closed.,TV1,
+RUN-01,KB-03,14,2026-12-14T12:30:02.650Z,VM-A,192.168.239.10,ssh/2222,KET_THUC,"ssh thoát, mã 127",TV1,
+RUN-01,KB-08,0,2026-12-14T12:30:13.817Z,VM-A,192.168.239.10,ssh/2222,BAT_DAU,,TV1,
+RUN-01,KB-08,1,2026-12-14T12:30:13.818Z,VM-A,192.168.239.10,ssh/2222,MO_KET_NOI: ssh -p 2222 -o PubkeyAuthentication=no -o PreferredAuthentications=password -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null labuser@192.168.239.20,thấy dấu nhắc mật khẩu,TV1,
+RUN-01,KB-08,2,2026-12-14T12:30:14.266Z,VM-A,192.168.239.10,ssh/2222,GUI_MAT_KHAU: LabOnly-2026,thấy dấu nhắc shell: labuser@svr04:~$,TV1,mật khẩu giả của lab
+RUN-01,KB-08,3,2026-12-14T12:30:15.782Z,VM-A,192.168.239.10,ssh/2222,GO_LENH: mkdir -p .ssh,mkdir -p .ssh,TV1,
+RUN-01,KB-08,4,2026-12-14T12:30:17.194Z,VM-A,192.168.239.10,ssh/2222,GO_LENH: echo 'ssh-ed25519 AAAA-LAB-FAKE-KEY-KHONG-PHAI-KHOA-THAT lab-attacker@nt140' >> .ssh/authorized_keys,echo 'ssh-ed25519 AAAA-LAB-FAKE-KEY-KHONG-PHAI-KHOA-THAT lab-attacker@nt140' >> .ssh/authorized_keys,TV1,
+RUN-01,KB-08,5,2026-12-14T12:30:18.632Z,VM-A,192.168.239.10,ssh/2222,GO_LENH: cat .ssh/authorized_keys,ssh-ed25519 AAAA-LAB-FAKE-KEY-KHONG-PHAI-KHOA-THAT lab-attacker@nt140,TV1,
+RUN-01,KB-08,6,2026-12-14T12:30:20.065Z,VM-A,192.168.239.10,ssh/2222,GO_LENH: echo '*/5 * * * * /tmp/.lab_fake_beacon.sh # lab-gia' | crontab -,echo '*/5 * * * * /tmp/.lab_fake_beacon.sh # lab-gia' | crontab -,TV1,
+RUN-01,KB-08,7,2026-12-14T12:30:21.511Z,VM-A,192.168.239.10,ssh/2222,GO_LENH: crontab -l,no crontab for labuser,TV1,
+RUN-01,KB-08,8,2026-12-14T12:30:22.923Z,VM-A,192.168.239.10,ssh/2222,GO_LENH: history -c,history -c,TV1,
+RUN-01,KB-08,9,2026-12-14T12:30:24.344Z,VM-A,192.168.239.10,ssh/2222,GO_LENH: rm -f .bash_history,rm -f .bash_history,TV1,
+RUN-01,KB-08,10,2026-12-14T12:30:25.759Z,VM-A,192.168.239.10,ssh/2222,GO_LENH: exit,Connection to 192.168.239.20 closed.,TV1,
+RUN-01,KB-08,11,2026-12-14T12:30:25.780Z,VM-A,192.168.239.10,ssh/2222,KET_THUC,"ssh thoát, mã 0",TV1,
+RUN-01,KB-09,0,2026-12-14T12:30:36.913Z,VM-A,192.168.239.10,telnet/2223,BAT_DAU,,TV1,
+RUN-01,KB-09,1,2026-12-14T12:30:36.913Z,VM-A,192.168.239.10,telnet/2223,MO_KET_NOI: telnet 192.168.239.20 2223,thấy login:,TV1,
+RUN-01,KB-09,2,2026-12-14T12:30:37.624Z,VM-A,192.168.239.10,telnet/2223,GUI_USERNAME: root,thấy Password:,TV1,
+RUN-01,KB-09,3,2026-12-14T12:30:38.329Z,VM-A,192.168.239.10,telnet/2223,GUI_MAT_KHAU: LabIoT-admin,Login incorrect,TV1,mật khẩu giả của lab; cặp mặc định giả (user root)
+RUN-01,KB-09,4,2026-12-14T12:30:39.033Z,VM-A,192.168.239.10,telnet/2223,GUI_USERNAME: admin,thấy Password:,TV1,
+RUN-01,KB-09,5,2026-12-14T12:30:39.736Z,VM-A,192.168.239.10,telnet/2223,GUI_MAT_KHAU: LabIoT-1234,Login incorrect,TV1,mật khẩu giả của lab; cặp mặc định giả (user admin)
+RUN-01,KB-09,6,2026-12-14T12:30:40.444Z,VM-A,192.168.239.10,telnet/2223,GUI_USERNAME: labuser,thấy Password:,TV1,
+RUN-01,KB-09,7,2026-12-14T12:30:41.149Z,VM-A,192.168.239.10,telnet/2223,GUI_MAT_KHAU: LabOnly-2026,thấy dấu nhắc shell: labuser@svr04:~$,TV1,mật khẩu giả của lab; cặp hợp lệ đóng vai mặc định đoán trúng
+RUN-01,KB-09,8,2026-12-14T12:30:42.057Z,VM-A,192.168.239.10,telnet/2223,GO_LENH: cat /proc/cpuinfo,power management:,TV1,
+RUN-01,KB-09,9,2026-12-14T12:30:42.979Z,VM-A,192.168.239.10,telnet/2223,GO_LENH: uname -a,Linux svr04 6.1.0-21-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.90-1 (2024-05-03) x86_64 GNU/Linux,TV1,
+RUN-01,KB-09,10,2026-12-14T12:30:43.891Z,VM-A,192.168.239.10,telnet/2223,GO_LENH: exit,exit,TV1,
+RUN-01,KB-09,11,2026-12-14T12:30:43.897Z,VM-A,192.168.239.10,telnet/2223,KET_THUC,server đã đóng kết nối,TV1,

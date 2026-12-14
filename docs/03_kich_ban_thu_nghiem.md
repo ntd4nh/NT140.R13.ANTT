@@ -1,5 +1,7 @@
 # Kịch bản thử nghiệm (WP-04)
 
+> **Kết quả các điểm [XM] trên lab thật (2026-12-14):** xem `evidence/chuan_bi_RUN-01/README.md`. Tóm tắt: KB-06 bốn username giả bị từ chối; KB-07 ghi **một** `command.input` chứa cả chuỗi exec; KB-08 `crontab -` không lỗi nhưng không lưu (`crontab -l` → `no crontab`), lệnh `echo ... >> .ssh/authorized_keys` sinh thêm `session.file_download` khi đóng phiên; KB-09 Telnet cho thử **3** lần/kết nối, Enter CRLF. Số liệu RUN-01 khớp đúng tổng mong đợi ở mục 0.4.
+
 **Người viết:** TV4 (có AI hỗ trợ) · **Ngày:** 2026-11-11, mở rộng 2026-11-22 · **Trạng thái:** bản đề xuất, chờ TV3 review; TV1 chưa xác nhận tính khả thi với cấu hình (kế hoạch E.4, WP-04)
 
 > **Mở rộng 2026-11-22 (theo yêu cầu `docs/yeu_cau/2026-11-22_TV1-TV4_mo-rong-kich-ban.md`).** Thêm KB-06 (rải mật khẩu SSH), KB-07 (bot tự động SSH), KB-08 (duy trì truy cập/xóa dấu vết SSH) và KB-09 (botnet IoT qua Telnet từ VM-A). Mỗi KB mới chứng minh thêm một điều về honeypot, không chỉ thêm số liệu. Các bước còn phụ thuộc hành vi thật của Cowrie được đánh dấu **[XM]** và phải xác nhận ở phiên chuẩn bị trước RUN.

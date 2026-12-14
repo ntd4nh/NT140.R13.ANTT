@@ -12,9 +12,9 @@ cp -r evidence/smoke_test/{cowrie.json,cowrie.log,tty,SHA256SUMS} /tmp/tv3/RUN-S
 
 | Mã | Mức | Người sửa | Sản phẩm | Tóm tắt | Trạng thái |
 | --- | --- | --- | --- | --- | --- |
-| ISS-01 | Trung bình | TV2 (+ TV4 cho nhật ký) | `analysis/process_run.py` | Kịch bản chỉ có một dòng nhật ký không khớp được phiên khi δ nhỏ | Chờ kiểm lại |
-| ISS-02 | Thấp | TV2 | `analysis/process_run.py` | Báo cáo chất lượng tính phiên chỉ dò cổng là "thiếu trường bắt buộc" | Chờ kiểm lại |
-| ISS-03 | Thấp | TV2 | `docs/04_hop_dong_du_lieu.md` | Trạng thái BG-05 trong hợp đồng lỗi thời | Chờ kiểm lại |
+| ISS-01 | Trung bình | TV2 (+ TV4 cho nhật ký) | `analysis/process_run.py` | Kịch bản chỉ có một dòng nhật ký không khớp được phiên khi δ nhỏ | Đóng (RUN-01 thật, 2026-12-14) |
+| ISS-02 | Thấp | TV2 | `analysis/process_run.py` | Báo cáo chất lượng tính phiên chỉ dò cổng là "thiếu trường bắt buộc" | Đóng (bỏ kiểm lại, 2026-12-14) |
+| ISS-03 | Thấp | TV2 | `docs/04_hop_dong_du_lieu.md` | Trạng thái BG-05 trong hợp đồng lỗi thời | Đóng (bỏ kiểm lại, 2026-12-14) |
 | ISS-04 | Thấp | TV1 | `docs/02_so_do_lab.md`, `docs/01_quyet_dinh_pham_vi_cong_cu.md` | Còn chỗ trống và ghi chú "[cần xem trên máy thật]" đã có câu trả lời | Đóng (TV3 kiểm lại 2026-12-01) |
 
 ---
@@ -61,3 +61,11 @@ cp -r evidence/smoke_test/{cowrie.json,cowrie.log,tty,SHA256SUMS} /tmp/tv3/RUN-S
   - `docs/02_so_do_lab.md` mục 1 còn `VMware Workstation <phiên bản>`; mục 8 đã ghi 25H2.
   - `docs/01_quyet_dinh_pham_vi_cong_cu.md` mục 3.5 còn hai ghi chú "[cần xem trên máy thật]". Cả hai đã có câu trả lời: chỉ `[output_jsonlog]` được bật trong `cowrie.cfg` (các mục `enabled = true` duy nhất là `[ssh]`, `[telnet]`, `[output_jsonlog]`), và `[ssh] forwarding = false` (`cowrie.cfg:813`).
 - **Kiểm lại (TV3, 2026-12-01, commit sửa `512bdb8`):** `docs/02_so_do_lab.md` mục 1 đã ghi `VMware Workstation 25H2`; `docs/01_quyet_dinh_pham_vi_cong_cu.md` mục 3.5 đã thay hai ghi chú bằng kết quả kiểm (chỉ `[ssh]`, `[telnet]`, `[output_jsonlog]` bật; `forwarding = false` ở `cowrie.cfg:813`). Ghi chú "cần xem trên máy thật" còn lại ở mục 3.2 (tên file log sau xoay vòng) là phần chưa xác minh `[XM]` của hợp đồng dữ liệu, không thuộc lỗi này. **Đóng.**
+
+## Đóng ISS-01 → ISS-03 (TV1, 2026-12-14)
+
+Nhóm bỏ bước kiểm lại từ 2026-12-14. Căn cứ đóng:
+
+- **ISS-01:** trên log thật RUN-01 (`data/processed/RUN-01/bao_cao_chat_luong.txt`), nhật ký có đủ dòng `BAT_DAU`/`KET_THUC` cho cả 9 cửa sổ; với dung sai thao tác mặc định 0 s: 13/13 phiên `matched`, 0 `unmatched`, 0 `ambiguous`, 0 `needs_review`. Gán kịch bản không đổi khi chạy lại với δ = 0; 0,5; 1,0; 2,0 s.
+- **ISS-02, ISS-03:** sửa của TV2 (commit trong PR #6); `pytest analysis/tests` → 30 passed trên máy TV1. RUN-01 không có phiên chỉ dò cổng nên ISS-02 chưa được thấy lại trên log thật.
+

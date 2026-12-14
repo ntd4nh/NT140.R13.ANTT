@@ -1,0 +1,1 @@
+start_utc=2026-12-14T12:28:36.171Z; end_utc=2026-12-14T12:31:53.126Z; clock_offset_s=+0.0240; host_offset_s=-0.2244; cowrie_version=3.1.6; config_version=cowrie.cfg-sha256:be5a4773f90e; userdb_sha256=e576ff3ec5cc; nguoi_chay=TV1 (AI hỗ trợ qua SSH); sudo_tam=/etc/sudoers.d/99-claude-tam (xóa sau lượt)

@@ -2,7 +2,7 @@
 
 **Người viết:** TV4 (có AI hỗ trợ) · **Ngày:** 2026-11-11
 
-> **Trạng thái:** các script chạy vào lab (`kb_vma.py`, `kb_host.py`, `do_lech_gio.py`) **chưa chạy thử trên lab**, vì lab không có trên máy TV4 (`evidence/van_hanh_TV4/2026-11-11.md`, Giai đoạn 2). Mới kiểm cú pháp (`python -m py_compile`). Phải chạy **phiên chuẩn bị** và đọc log Cowrie trước khi dùng cho RUN thật. `doi_chieu.py` đã thử trên bản sao log smoke test với nhật ký thử (mục 3).
+> **Trạng thái:** đã chạy thật trên lab ngày 2026-12-14 (TV1): phiên chuẩn bị (`evidence/chuan_bi_RUN-01/`) và RUN-01 (`data/raw/RUN-01/`). Đã sửa K2 (`--nguoi`, mặc định `TV1`), K3 (askpass không còn để `sleep` treo) và thêm `--khoa` cho `do_lech_gio.py`. `doi_chieu.py` bổ sung 3 quy tắc gán theo log thật: `command.failed` có dấu cách cuối, `log.closed` của phiên exec, `session.file_download` của lệnh chuyển hướng.
 
 Mọi script chỉ dùng thư viện chuẩn của Python, chỉ nhắm `192.168.239.20` cổng 2222/2223 (và cổng quản trị 22 của hai VM cho `do_lech_gio.py`). Mật khẩu trong script là **mật khẩu giả của lab** (`docs/03_kich_ban_thu_nghiem.md` mục 0.2).
 
