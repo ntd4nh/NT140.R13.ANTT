@@ -1,0 +1,32 @@
+2026-12-14T12:57:43Z
+be5a4773f90e41c8105ed78737bb70dfa3fea12f45486443220faab1ce4014a6  etc/cowrie.cfg
+cfg:29: hostname = svr04
+cfg:63: # contents_path = /opt/cowrie/honeyfs
+cfg:124: backend = shell
+cfg:525: # filesystem = /path/to/custom-fs.pickle
+cfg:611: kernel_version = 6.1.0-21-amd64
+cfg:617: ssh_version = OpenSSH_7.9p1, OpenSSL 1.1.1a  20 Nov 2018
+cfg:738: version = SSH-2.0-OpenSSH_9.2p1 Debian-2+deb12u3
+cfg:808: sftp_enabled = true
+cfg:813: forwarding = false
+cfg:873: enabled = true
+### etc/
+total 116
+drwxr-x--- 2 cowrie cowrie  4096 Nov 10 14:53 .
+drwxr-x--- 7 cowrie cowrie  4096 Nov 10 13:46 ..
+-rw-r----- 1 cowrie cowrie 50690 Nov 10 14:53 cowrie.cfg
+-rw-r----- 1 cowrie cowrie 50690 Nov 10 13:45 cowrie.cfg.orig
+-rw------- 1 cowrie cowrie    23 Nov 10 13:45 userdb.txt
+### dist: cowrie-env/lib/python3.12/site-packages/cowrie/data/etc/cowrie.cfg.dist
+813c813
+< forwarding = true
+---
+> forwarding = false
+873c873
+< enabled = false
+---
+> enabled = true
+diff ma=1
+### honeyfs/txtcmds rieng?
+ls: cannot access 'honeyfs': No such file or directory
+ls: cannot access 'share': No such file or directory

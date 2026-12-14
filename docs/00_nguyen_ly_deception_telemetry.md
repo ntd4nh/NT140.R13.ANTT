@@ -1,6 +1,6 @@
 # Nguyên lý deception và cách honeypot sinh telemetry (WP-13)
 
-**Người viết:** TV3 · **Ngày:** 2026-11-11, sửa 2026-12-01 theo review của TV4 (`review/review_TV4_WP-13_deception.md`, V1–V9) · **Trạng thái:** bản ghi chú + quan sát điểm lộ ban đầu; TV4 đã review (đạt có lưu ý), chờ TV1 kiểm tra phần cấu hình (mục 4)
+**Người viết:** TV3 · **Ngày:** 2026-11-11, sửa 2026-12-01 theo review của TV4 (`review/review_TV4_WP-13_deception.md`, V1–V9) · **Trạng thái:** bản ghi chú + quan sát điểm lộ ban đầu; TV4 đã review (đạt có lưu ý), TV1 đã kiểm phần cấu hình (mục 4) trên VM-H ngày 2026-12-14: đạt
 
 Mọi ví dụ về sự kiện trỏ tới log thật `evidence/smoke_test/cowrie.json` (viết tắt `json:<dòng>`) và cấu hình thật `Implement/lab/cowrie/cowrie.cfg` (viết tắt `cfg:<dòng>`). Phần chưa có trong log của repo ghi **dự kiến**.
 
@@ -50,6 +50,8 @@ Ngoài `cowrie.json`, `cowrie.log` là log chẩn đoán dạng chữ: không d�
 
 Nguồn: danh sách TV1 gửi (BG-08, `Implement/lab/cowrie/README.md`). TV3 đã kiểm lại: so `cowrie.cfg` với file mặc định `cowrie.cfg.dist` trong gói Cowrie 3.1.6 chính thức (tải bằng `pip download cowrie==3.1.6`) thì **chỉ khác 2 dòng**: `forwarding = false` (`cfg:813`) và Telnet `enabled = true` (`cfg:873`). Như vậy **mọi yếu tố mồi đều giữ giá trị mặc định**, trừ `userdb.txt`.
 
+**TV1 kiểm trên VM-H đang chạy (2026-12-14 12:57 UTC, `evidence/kiem_cau_hinh_moi_2026-12-14/muc4_cfg.txt`):** `cowrie.cfg` có sha256 `be5a4773f90e…`, trùng `config_version` trong `data/raw/RUN-01/run_note.txt`. `diff` với `cowrie.cfg.dist` của gói Cowrie đã cài (`cowrie-env/.../cowrie/data/etc/cowrie.cfg.dist`) ra đúng 2 dòng: 813 `forwarding = false`, 873 `enabled = true`. Mọi giá trị ở bảng dưới khớp từng dòng; không có thư mục `honeyfs` riêng. RUN-01 xác nhận thêm trên phiên thật: dấu nhắc `labuser@svr04:~$`, `uname -a` trả `6.1.0-21-amd64`, `ssh -V` trả `OpenSSH_7.9p1` (transcript KB-03), banner `OpenSSH_9.2p1 Debian-2+deb12u3` (transcript KB-01, `ssh -v`).
+
 | Yếu tố mồi | Giá trị | Mặc định / Đã đổi | Căn cứ TV3 kiểm |
 | --- | --- | --- | --- |
 | Shell giả lập | `backend = shell` | Mặc định | `cfg:124` |
@@ -60,7 +62,7 @@ Nguồn: danh sách TV1 gửi (BG-08, `Implement/lab/cowrie/README.md`). TV3 đ�
 | Kiến trúc | `linux-x64-lsb` | Mặc định | `json:17` (`arch`) |
 | Lời chào sau đăng nhập | Lời chào Debian GNU/Linux | Mặc định | TTY |
 | Hệ thống file giả, nội dung file | `fs.pickle`, `honeyfs` đi kèm gói | Mặc định | Không ghi đè: `cfg:63` (`contents_path`) và `cfg:525` (`filesystem`) đều là dòng chú thích |
-| Tài khoản chấp nhận | Chỉ `labuser` với mật khẩu giả; cặp khác bị từ chối | **Đã đổi** (bản tạm, chờ BG-01) | `json:9` bị từ chối, `json:14` được nhận |
+| Tài khoản chấp nhận | Chỉ `labuser` với mật khẩu giả; cặp khác bị từ chối | **Đã đổi** (BG-01 đã nhận, 2026-12-14) | `json:9` bị từ chối, `json:14` được nhận |
 | Cổng dịch vụ | SSH 2222, Telnet 2223 | Mặc định | `cfg` mục `[ssh]`, `[telnet]`; `json:1–2` |
 | SFTP | Bật | Mặc định | `cfg:808`; chưa thử |
 
