@@ -166,7 +166,7 @@ Dòng "Minh chứng" để nhóm tra khi bị hỏi, không cần đưa lên sli
 | Shell giả: `wget`, `curl` tải file | Thất bại, thư mục tải về trống |
 | VM-A vào cổng quản trị 22 | Connection timed out |
 
-**Nói:** đây là bản tự kiểm của người dựng lab. Biên bản kiểm tra độc lập do TV3 soạn lệnh, **dự kiến** chạy trước lượt thử nghiệm đầu tiên. Nhóm quy định chỉ chạy thử nghiệm sau khi biên bản này đạt.
+**Nói:** đây là bản tự kiểm của người dựng lab. Nhóm không có kiểm tra độc lập; thay vào đó TV1 sẽ chạy lại toàn bộ lệnh trong biên bản TV3 soạn (`review/kiem_tra_cach_ly.md`) ngay trước lượt thử nghiệm đầu tiên, chép nguyên văn kết quả (**dự kiến**). Nhóm quy định chỉ chạy thử nghiệm sau khi biên bản này đạt. *(Cập nhật 14/12 theo thay đổi quy trình BG-04.)*
 
 **Minh chứng:** `evidence/kiem_tra_cach_ly_TV1.md`; `review/kiem_tra_cach_ly.md` (chưa có kết quả)
 

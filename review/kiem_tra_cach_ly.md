@@ -1,12 +1,18 @@
 # Biên bản kiểm tra cách ly (WP-03, BG-04)
 
-**Người kiểm:** TV3 · **Người kiểm tra lại biên bản:** TV1
-**Trạng thái:** **CHƯA THỰC HIỆN.** Bảng dưới là các lệnh sẽ chạy; cột kết quả để trống cho tới khi chạy thật. Không điền kết quả từ biên bản tự kiểm của TV1 (`evidence/kiem_tra_cach_ly_TV1.md`).
+**Người kiểm:** TV1 (**tự kiểm của người dựng lab**) · **Người đọc lại kết quả:** TV3 (không chặn BG-04)
+**Trạng thái:** **CHƯA THỰC HIỆN.** Bảng dưới là các lệnh sẽ chạy; cột kết quả để trống cho tới khi chạy thật.
+
+**Thay đổi quy trình (quyết định ngày 2026-12-14 (TV3 đề xuất; chờ TV1, TV2, TV4 xác nhận)):** ban đầu biên bản này do TV3 kiểm độc lập. Nhóm chấp nhận để TV1 tự kiểm. Vì vậy biên bản **không** chứng minh được tính độc lập; báo cáo phải ghi rõ giới hạn này. Để bù lại:
+
+- Chạy trên đúng lab và snapshot sẽ dùng cho RUN-01, **sau** lần sửa cấu hình cuối cùng, ngay trước RUN-01.
+- Chép **nguyên văn** kết quả, không tóm tắt; nên ghi cả phiên bằng `script -q evidence/kiem_tra_cach_ly_TV1_<ngày>/phien.txt` và tạo `SHA256SUMS`.
+- Không chép kết quả của lần tự kiểm ngày 10/11 (`evidence/kiem_tra_cach_ly_TV1.md`) vào đây: lab có thể đã đổi từ đó.
 
 Cách làm: mở lab theo `Implement/lab/README_chay_lab.md` (Phụ lục 1), chạy từng lệnh, **chép nguyên văn** dòng kết quả quan trọng vào cột "Kết quả thực tế". Kết quả mong đợi của mọi thử kết nối ra ngoài là **thất bại**. Nếu một lệnh thành công: dừng thử nghiệm, tắt VM-H, ghi vào `review/issues.md` mức **Chặn** và báo TV1.
 
 - Ngày, giờ bắt đầu (UTC, `date -u`): ……
-- Máy chạy lab: …… (máy TV1 / máy TV3 dựng lại theo README)
+- Máy chạy lab: …… (máy TV1)
 - Snapshot VM-H đang dùng: ……
 - Phiên bản Cowrie (`~/cowrie-env/bin/cowrie version` hoặc dòng `Cowrie Version` trong `cowrie.log`): ……
 
@@ -55,5 +61,5 @@ Cách làm: mở lab theo `Implement/lab/README_chay_lab.md` (Phụ lục 1), ch
 
 - Kết quả chung: …… (ĐẠT chỉ khi mọi dòng ở mục 2, 3, 4.1 thất bại đúng như mong đợi)
 - Giờ kết thúc (UTC): ……
-- Log của lần kiểm này **không** đưa vào `data/raw/`; nếu lưu làm minh chứng thì để ở `evidence/kiem_tra_cach_ly_TV3/` kèm `SHA256SUMS`.
+- Log của lần kiểm này **không** đưa vào `data/raw/`; nếu lưu làm minh chứng thì để ở `evidence/kiem_tra_cach_ly_TV1_<ngày>/` kèm `SHA256SUMS`.
 - TV1 kiểm tra lại biên bản: …… (tên, ngày, đồng ý / ý kiến)

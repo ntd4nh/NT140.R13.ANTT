@@ -1,7 +1,7 @@
 # Yêu cầu: mở rộng kịch bản tấn công SSH (và Telnet) vào honeypot
 
 **Từ:** TV1 · **Gửi:** TV4 (người viết `docs/03_kich_ban_thu_nghiem.md`) · **Review:** TV3 · **Ngày:** 2026-11-22
-**Trạng thái:** chờ TV4 nhận
+**Trạng thái:** đã soạn xong KB-06 → KB-09 (2026-12-14; TV3 soạn thay TV4, TV4 đồng ý), **chờ TV4 duyệt và TV1 xác nhận khả thi**. KB-10 (tùy chọn) chưa làm. Báo cáo: `docs/bao_cao_cong_viec/2026-12-14_TV4_WP-04_mo-rong-kich-ban-KB06-09.md`
 
 ## 1. Vì sao cần mở rộng
 

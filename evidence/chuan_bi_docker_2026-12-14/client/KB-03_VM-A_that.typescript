@@ -1,0 +1,56 @@
+Script started on 2026-12-14 12:03:38+00:00 [COMMAND="bash --noprofile --norc -i" TTY="/dev/pts/0" COLUMNS="-1" LINES="-1"]
+vm-a-that$ whoami
+labadmin
+vm-a-that$ id
+uid=1001(labadmin) gid=1001(labadmin) groups=1001(labadmin)
+vm-a-that$ uname -a
+Linux d3156bcf2737 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+vm-a-that$ pwd
+/home/labadmin
+vm-a-that$ ls -la
+total 32
+drwxr-x--- 1 labadmin labadmin 4096 Dec 14 11:57 .
+drwxr-xr-x 1 root     root     4096 Dec 14 11:57 ..
+-rw-r--r-- 1 labadmin labadmin  220 Mar 31  2024 .bash_logout
+-rw-r--r-- 1 labadmin labadmin 3771 Mar 31  2024 .bashrc
+-rw-r--r-- 1 labadmin labadmin  807 Mar 31  2024 .profile
+drwxr-xr-x 1 labadmin labadmin 4096 Dec 14 11:58 tv4
+vm-a-that$ cat /etc/passwd
+root:x:0:0:root:/root:/bin/bash
+daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin
+bin:x:2:2:bin:/bin:/usr/sbin/nologin
+sys:x:3:3:sys:/dev:/usr/sbin/nologin
+sync:x:4:65534:sync:/bin:/bin/sync
+games:x:5:60:games:/usr/games:/usr/sbin/nologin
+man:x:6:12:man:/var/cache/man:/usr/sbin/nologin
+lp:x:7:7:lp:/var/spool/lpd:/usr/sbin/nologin
+mail:x:8:8:mail:/var/mail:/usr/sbin/nologin
+news:x:9:9:news:/var/spool/news:/usr/sbin/nologin
+uucp:x:10:10:uucp:/var/spool/uucp:/usr/sbin/nologin
+proxy:x:13:13:proxy:/bin:/usr/sbin/nologin
+www-data:x:33:33:www-data:/var/www:/usr/sbin/nologin
+backup:x:34:34:backup:/var/backups:/usr/sbin/nologin
+list:x:38:38:Mailing List Manager:/var/list:/usr/sbin/nologin
+irc:x:39:39:ircd:/run/ircd:/usr/sbin/nologin
+_apt:x:42:65534::/nonexistent:/usr/sbin/nologin
+nobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin
+ubuntu:x:1000:1000:Ubuntu:/home/ubuntu:/bin/bash
+labadmin:x:1001:1001::/home/labadmin:/bin/bash
+vm-a-that$ ps aux
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+labadmin       1  0.0  0.0   2708  1516 ?        Ss   11:58   0:00 sleep infinit
+labadmin     231  0.4  0.1  18424 14088 ?        Ss   12:03   0:00 python3 /home
+labadmin     237  0.0  0.0   3112  2016 pts/0    Ss+  12:03   0:00 script -q -f 
+labadmin     238  0.0  0.0   2812  1884 pts/1    Ss   12:03   0:00 sh -c bash --
+labadmin     239  0.0  0.0   4984  4216 pts/1    S    12:03   0:00 bash --noprof
+labadmin     245  0.0  0.0   8288  4364 pts/1    R+   12:03   0:00 ps aux
+vm-a-that$ ifconfig
+bash: ifconfig: command not found
+vm-a-that$ ssh -V
+OpenSSH_9.6p1 Ubuntu-3ubuntu13.20, OpenSSL 3.0.13 30 Jan 2024
+vm-a-that$ nt140_cmd_khong_ton_tai
+bash: nt140_cmd_khong_ton_tai: command not found
+vm-a-that$ exit
+exit
+
+Script done on 2026-12-14 12:03:53+00:00 [COMMAND_EXIT_CODE="127"]
