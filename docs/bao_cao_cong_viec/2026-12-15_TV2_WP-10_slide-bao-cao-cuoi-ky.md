@@ -2,15 +2,16 @@
 
 **Ngày:** 2026-12-15 · **Người làm:** TV2 · **Trạng thái:** Xong
 
-Đã viết script `report/tao_slide_cuoi_ky.py` và sinh bộ slide thuyết trình cuối kỳ `report/Slide_Bao_Cao_Cuoi_Ky_NT140_R13.pptx` (bản cập nhật **20 slide**, 16:9, dàn trải thoáng, phóng to cỡ chữ `14–16 pt`, tông màu sáng phong cách UIT) với 2 biểu đồ `matplotlib` vẽ trực tiếp từ `results/RUN-01/*.csv`, bổ sung cả kết quả lượt hỗn hợp H.6 (5/5 đúng).
+Đã viết script `report/tao_slide_cuoi_ky.py` và sinh bộ slide thuyết trình cuối kỳ `report/Slide_Bao_Cao_Cuoi_Ky_NT140_R13.pptx` (bản đồng bộ **format slide báo cáo tiến độ giữa kỳ**: 20 slide, 16:9, tiêu đề navy đậm, tên 4 thành viên màu xanh dương, GVHD ThS. Đỗ Thị Phương Uyên, bảng booktabs kẻ ngang + pill trạng thái, timeline chấm dọc O4, cỡ chữ `13.5–16 pt`), nối mạch trực tiếp từ mốc giữa kỳ (12/11) sang toàn bộ kết quả cuối kỳ.
 
 ## Đã làm gì
-- Thiết kế bộ slide **20 trang** (tỷ lệ 16:9, nền trắng/xanh sáng, thanh tiêu đề xanh dương `25 pt`, 4 slide chuyển mục navy đậm, thẻ bo góc có nhãn pill `14 pt`, chữ nội dung phóng to `14,5–16 pt`, bảng `13–14 pt`, footer đánh số `1/15`–`15/15`).
-- Dàn trải các slide dày chữ (tách riêng Câu hỏi Q1–Q3 & Phạm vi an toàn; tách riêng Thiết lập thực nghiệm phần 1 & phần 2; tách riêng Phân loại hành vi + Lượt hỗn hợp 5/5 với Observable/ATT&CK/KB-04; tách riêng Điểm mạnh/Giới hạn với Khuyến nghị phòng vệ).
-- Sinh tự động 2 biểu đồ từ dữ liệu thật `results/RUN-01/`: ma trận nguồn × dịch vụ O6 (`O6_*.csv`) và phân bố nhóm hành vi B1–B5 (`behavior.csv`) với cỡ chữ lớn hơn.
+- Đồng bộ ngôn ngữ thị giác với slide giữa kỳ: trang bìa nền chấm nhẹ + khối bo tròn sky-blue, tiêu đề navy đậm (`#162742`), tên 4 thành viên xanh dương (`Nguyễn Tấn Danh · Diệc Chí Tường · Nguyễn Thị Tuyết Nhi · Nguyễn Quốc Trường`), footer pill `NT140` + tên đề tài đầy đủ + số trang `1/13`–`13/13`, slide chuyển mục & kết thúc navy đậm.
+- Dùng bảng học thuật kiểu booktabs (đường kẻ ngang đậm trên/dưới, nền trắng sạch, highlight dòng trọng tâm và pill màu `Xong`/`Đã sửa`/`Khớp IP`/`Còn lộ`) và timeline chấm dọc cho phiên mẫu O4 (KB-03).
+- Bố cục 5 phần mạch lạc: (01) Nhắc lại đề tài & mốc giữa kỳ + tháo gỡ 4 nút thắt · (02) Thực nghiệm RUN-01 & kiểm chứng · (03) Phân loại B1–B5 (13/13 + 5/5 lượt hỗn hợp), 41 observable & 13 mã ATT&CK v20.1 · (04) 11 điểm lộ O7 + cải thiện mồi v1→v2, tự động hóa WP-12 & KB-04 · (05) Giới hạn, khuyến nghị phòng vệ & đóng góp 4 thành viên.
+- Sinh tự động 2 biểu đồ từ dữ liệu thật `results/RUN-01/`: O6 (`O6_*.csv`) và B1–B5 (`behavior.csv`).
 
 ## Kết quả
-- Sản phẩm: `report/tao_slide_cuoi_ky.py`, `report/Slide_Bao_Cao_Cuoi_Ky_NT140_R13.pptx` (20 slide, 196,9 KB).
+- Sản phẩm: `report/tao_slide_cuoi_ky.py`, `report/Slide_Bao_Cao_Cuoi_Ky_NT140_R13.pptx` (20 slide, 194,0 KB).
 - Đã kiểm tra bằng cách:
   - `python report/tao_slide_cuoi_ky.py` → exit 0, mở lại bằng `python-pptx` xác nhận đủ 20 slide.
   - `python -m pytest analysis/tests -q` → 40 passed.
