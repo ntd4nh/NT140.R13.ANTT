@@ -42,10 +42,10 @@ Kiểm chứng trên `data/raw/RUN-01/` (ngày 2026-12-14):
   - 13/13 phiên gắn đúng kịch bản (`unmatched = 0`, `ambiguous = 0`, `needs_review = 0`); 0 trường hợp phải suy `protocol` từ cổng hay tự tính `duration_ms`.
 - **Tổng hợp bảng `results/RUN-01/`:**
   - `O1_sessions`: 13 phiên (11 từ `192.168.239.10`, 2 từ `192.168.239.1`; 11 SSH, 2 Telnet).
-  - `O2_events_by_scenario`: 121 sự kiện phân bổ theo loại sự kiện và 9 kịch bản.
+  - `O2_events_by_scenario`: 121 sự kiện phân bổ theo loại sự kiện và 8 kịch bản (KB-01, 02, 03, 05, 06, 07, 08, 09; sửa từ "9" khi TV3 kiểm lại 2026-12-15).
   - `O3_logins`: 19 lần đăng nhập (13 thất bại thuộc 13 cặp khác nhau, 6 thành công đều với `labuser`/`LabOnly-2026`).
   - `O3_commands`: 27 lệnh (= tổng `n_commands` của O1), gồm 16 gốc lệnh khác nhau; sau khi sửa ISS-07 đã bỏ dấu `;` ở `whoami` (`command_count=3`, `compound_count=1`) và đánh dấu lệnh có pipe ở `echo` (`command_count=2`, `compound_count=1`).
-  - `O4_timeline` (`KB-03`, phiên `721079319abc`): 18 sự kiện, thời lượng `16213 ms`, các lệnh cách nhau 1,41–1,44 s.
+  - `O4_timeline` (`KB-03`, phiên `721079319abc`): 21 sự kiện (sửa từ "18" khi TV3 kiểm lại 2026-12-15; đếm dòng `results/RUN-01/O4_timeline.csv`), thời lượng `16213 ms`, các lệnh cách nhau 1,41–1,44 s.
   - `O6`: `.10/ssh` = 10 phiên / 13 lần đăng nhập; `.10/telnet` = 1 / 3; `.1/ssh` = 1 / 0; `.1/telnet` = 1 / 3.
 
 ## 4. Kiểm chứng và tình trạng lỗi (ISS-01 → ISS-07)
