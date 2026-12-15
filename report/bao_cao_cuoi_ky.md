@@ -198,6 +198,7 @@ Mapping thể hiện **phương pháp gắn hành vi với kỹ thuật**, khôn
   - Sửa `ifconfig` theo IP thật.
 
   `ps aux` rỗng và mã terminal `ESC[4h` không có tùy chọn nào trong `cowrie.cfg`; nhiều khả năng nằm trong mã Cowrie, nhưng chưa đọc mã nguồn để khẳng định (dự kiến).
+- **Thử nghiệm cải thiện mồi bổ sung trên lab Docker (`v2`, 2026-12-15, `Implement/lab_docker/cowrie_moi_v2.cfg`):** đổi 3 dòng trong `cowrie.cfg` (`hostname = app-srv-01`, `internet_facing_ip = 192.168.239.20`, `ssh_version = OpenSSH_9.2p1 Debian-2+deb12u3, OpenSSL 3.0.13 30 Jan 2024`). Đối chiếu transcript `v1` vs `v2` (`evidence/cai_thien_moi_docker_2026-12-15/so_sanh_diem_lo_v1_v2.md`) cho thấy **D9, D2/D5 và phần IP của D4 được khắc phục**, trong khi **D3 (`/etc/passwd`), D6 (`ESC[4h`) và bit multicast MAC ở D4 vẫn còn lộ** vì không nằm trong `cowrie.cfg`.
 
 ## 9. Giới hạn
 
@@ -237,5 +238,5 @@ Mapping thể hiện **phương pháp gắn hành vi với kỹ thuật**, khôn
 | Rà soát báo cáo ghép này (BG-13) | TV3 | Xong 2026-12-14 (`review/ra_soat_BG-13_bao_cao_cuoi_ky.md`) |
 | Lượt hỗn hợp để đánh giá bộ phân loại khách quan hơn | TV3 soạn và chạy; TV4 không biết trước | Dự kiến |
 | Cài quy tắc phân loại vào `analysis/` và tự sinh security report từ `results/` | TV2 | Xong 2026-12-14 (`analysis/classify.py`, `analysis/generate_report.py`, `report/security_report.md`) |
-| KB-04 (tải tệp vô hại) để có căn cứ B4/T1105; dữ liệu tham khảo nếu giảng viên đồng ý | TV1, TV2, TV4 | Dự kiến |
-| Thử cải thiện mồi (mục 8) và so điểm lộ trước/sau, với `config_version` mới | TV1, TV3 | Dự kiến |
+| KB-04 (tải tệp vô hại) để có căn cứ B4/T1105; dữ liệu tham khảo nếu giảng viên đồng ý | TV1, TV2, TV4 | Đã chạy bổ sung trên lab Docker 2026-12-15 (`evidence/kb04_docker_2026-12-15/`: `analysis.classify` gán `B4`/`T1105`, phát hiện Cowrie 3.1.6 chặn SSRF tới IP RFC1918); RUN chính thức trên VMware và dataset tham khảo: Dự kiến |
+| Thử cải thiện mồi (mục 8) và so điểm lộ trước/sau, với `config_version` mới | TV1, TV3 (TV2 chạy bổ sung Docker) | Đã thử nghiệm v1 vs v2 trên lab Docker 2026-12-15 (`evidence/cai_thien_moi_docker_2026-12-15/so_sanh_diem_lo_v1_v2.md`: khắc phục D9, D2/D5, IP của D4; D3, D6 vẫn lộ) |
