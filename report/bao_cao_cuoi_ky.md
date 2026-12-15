@@ -15,7 +15,7 @@ Mọi con số dưới đây lấy từ bảng do script sinh trong `results/RUN
 
 ## 1. Tóm tắt
 
-- **Phạm vi:** một honeypot Cowrie 3.1.6 (SSH cổng 2222, Telnet cổng 2223) trong lab cô lập gồm 3 máy. Một lượt chạy chính thức **RUN-01** (2026-12-14, 12:28–12:31 UTC) với 9 kịch bản do nhóm thiết kế, từ 2 nguồn.
+- **Phạm vi:** một honeypot Cowrie 3.1.6 (SSH cổng 2222, Telnet cổng 2223) trong lab cô lập gồm 3 máy. Một lượt chạy chính thức **RUN-01** (2026-12-14, 12:28–12:31 UTC) với 8 kịch bản khác nhau do nhóm thiết kế (9 lượt chạy kịch bản trên honeypot, vì KB-01 chạy từ cả 2 nguồn), từ 2 nguồn; thêm lượt đối chứng KB-03-THAT trên VM-A thật.
 - **Số liệu:** 13 phiên (11 từ VM-A, 2 từ host; 11 SSH, 2 Telnet theo O6), 19 lần đăng nhập (13 thất bại, 6 thành công), 27 lệnh, 121 sự kiện.
 - **Độ đầy đủ của thu thập:** mọi bước trong nhật ký thử nghiệm có sự kiện khớp hoặc có giải thích. Bảng đối chiếu có 100 `khop`, 26 `khong_co_su_kien_rieng`, 0 `khong_khop`. 13/13 phiên gắn đúng kịch bản.
 - **Phân tích:** bộ quy tắc B1–B5 gán đúng nhãn cho 13/13 phiên và phân biệt được rải mật khẩu (T1110.003) với đoán mật khẩu (T1110.001). Có 13 kỹ thuật ATT&CK có căn cứ đến từng dòng log.

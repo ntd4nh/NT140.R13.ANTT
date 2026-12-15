@@ -20,6 +20,8 @@ def k(mo_ta, bao_cao, tinh):
     ok = str(bao_cao) == str(tinh); lech += not ok
     print(f"{'KHỚP' if ok else 'LỆCH'} | {mo_ta} | {bao_cao} | {tinh}")
 k("số dòng JSON", 121, len(raw))
+k("số kịch bản khác nhau trên honeypot (sau sửa 2026-12-15)", 8, len({x["scenario_id"] for x in S}))
+k("lượt chạy kịch bản (KB, nguồn)", 9, len({(x["scenario_id"], x["src_ip"]) for x in S}))
 k("số phiên", 13, len({e['session'] for e in raw}))
 k("phiên từ VM-A / host", "11/2", f"{sum(s['src_ip']=='192.168.239.10' for s in S)}/{sum(s['src_ip']=='192.168.239.1' for s in S)}")
 k("phiên SSH / Telnet", "11/2", f"{sum(s['protocol']=='ssh' for s in S)}/{sum(s['protocol']=='telnet' for s in S)}")
@@ -51,6 +53,9 @@ from datetime import datetime
 t = [datetime.fromisoformat(e["event_time_utc"].replace("Z","+00:00")).timestamp() for e in kb03 if e["event_type"]=="cowrie.command.input"]
 g = [b-a for a,b in zip(t,t[1:])]
 k("KB-03 khoảng cách lệnh (s)", "1.41–1.44", f"{min(g):.2f}–{max(g):.2f}")
+k("O4 KB-03 số sự kiện (TV2 mục 4, sau sửa)", 21, len(rd("results/RUN-01/O4_timeline.csv")))
+k("O3 số gốc lệnh khác nhau", 16, len(O3c))
+k("SHA256SUMS RUN-01 số file", 10, sum(1 for _ in open("data/raw/RUN-01/SHA256SUMS", encoding="utf-8")))
 k("số observable", 41, len(OBS))
 k("observable theo loại (IP/ver/HASSH/cred/lệnh/sha)", "2/2/2/14/20/1", "/".join(str(sum(o["loai"]==x for o in OBS)) for x in ["IPv4 nguồn","phiên bản client SSH","HASSH client","cặp credential","mẫu lệnh","SHA-256"]))
 hassh = [o for o in OBS if o["loai"]=="HASSH client" and o["gia_tri"].startswith("aae6b960")]

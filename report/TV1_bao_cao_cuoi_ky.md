@@ -14,7 +14,7 @@ Mọi số liệu dưới đây lấy từ file trong repo, đường dẫn ghi 
 | Kiểm cách ly trước RUN-01 | Đạt đủ mục 1–4 (tự kiểm của người dựng lab) | `review/kiem_tra_cach_ly.md`, `evidence/kiem_tra_cach_ly_2026-12-14/` |
 | Kiểm yếu tố mồi | Cấu hình chỉ khác bản mặc định 2 dòng | `docs/00_nguyen_ly_deception_telemetry.md` mục 4, `evidence/kiem_cau_hinh_moi_2026-12-14/` |
 | Phiên chuẩn bị | Trả lời mọi điểm `[XM]` của KB-01 → KB-09; sửa 2 lỗi script (K2, K3) | `evidence/chuan_bi_RUN-01/README.md` |
-| Chạy RUN-01 và xuất log | 9 kịch bản, 2 nguồn; log gốc có hash; nhật ký; đối chiếu | `data/raw/RUN-01/`, `experiments/` |
+| Chạy RUN-01 và xuất log | 8 kịch bản khác nhau, 9 lượt chạy trên honeypot (KB-01 từ cả 2 nguồn), 2 nguồn; log gốc có hash; nhật ký; đối chiếu | `data/raw/RUN-01/`, `experiments/` |
 | Chạy bộ xử lý và sinh bảng | `events.csv`, `sessions.csv`, O1–O6 (dùng mã của TV2) | `data/processed/RUN-01/`, `results/RUN-01/` |
 
 Từ 2026-12-14 nhóm bỏ bước review chéo; TV1 làm thêm phần chạy lượt (WP-06, vốn do TV4 chủ trì), kiểm cách ly (vốn của TV3) và chạy bộ sinh bảng của TV2.

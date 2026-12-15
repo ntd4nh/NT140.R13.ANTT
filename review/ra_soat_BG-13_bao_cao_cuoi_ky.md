@@ -78,3 +78,38 @@ Ngoài tên và tactic, tôi kiểm thêm **mỗi lần gán có đúng phạm v
 - **Phần cuối kỳ của TV2 chưa có.** Dòng TV2 ở mục 11 đang ghi theo sản phẩm có trong repo.
 - **ISS-07** (Thấp, TV2) mở.
 - **Lượt hỗn hợp để đánh giá bộ phân loại (H.6): dự kiến.** Bộ quy tắc và lượt kiểm nếu cùng do một phiên AI soạn thì không khách quan. Nội dung lượt hỗn hợp nên do một thành viên tự soạn.
+
+---
+
+## 6. Kiểm lại sau thay đổi của TV2 (2026-12-15, main `81744d2`)
+
+TV2 đã gộp ba thay đổi vào main sau lần rà soát trên:
+
+- phần cuối kỳ của TV2;
+- bản sửa ISS-07;
+- `analysis/classify.py` và `analysis/generate_report.py`.
+
+Hai thay đổi đầu cũng sửa `report/bao_cao_cuoi_ky.md`.
+
+| Phép kiểm | Kết quả |
+| --- | --- |
+| `python -m pytest -q analysis/tests` | 40 passed |
+| `python -I review/tai_hien/kiem_so_bao_cao_cuoi_ky.py`, thêm 5 khẳng định mới: số kịch bản, số lượt chạy kịch bản, O4, số gốc lệnh O3, số file trong manifest | 40/40 khớp |
+| ISS-07: sinh lại O1–O6 vào thư mục tạm | 7 file CSV giống bản trong repo (bỏ qua kiểu xuống dòng) |
+| ISS-07: đếm O3 độc lập (cắt tại `;`, `&&`, `\|\|`, `\|`) | Khớp `command_count` và `compound_count` từng dòng; tổng 27 |
+| `analysis.classify` so với `results/RUN-01/` (bản do script của TV4 sinh) | 4 file trùng nội dung; chỉ khác dòng ghi tên script và một câu chú thích |
+| `analysis.generate_report` sinh lại `report/security_report.md` | Giống hệt bản trong repo |
+
+**Đã sửa thêm 2 số sai** (lỗi diễn đạt, không ảnh hưởng bảng nào):
+
+| Vị trí | Sai | Đúng (căn cứ) |
+| --- | --- | --- |
+| `bao_cao_cuoi_ky.md` mục 1; `TV1_bao_cao_cuoi_ky.md` mục 1; `TV2_bao_cao_cuoi_ky.md` mục 4 | "9 kịch bản" | 8 kịch bản khác nhau, 9 lượt chạy trên honeypot vì KB-01 chạy từ cả 2 nguồn (`sessions.csv`, nhật ký RUN-01). `security_report.md` ghi đúng 8 |
+| `TV2_bao_cao_cuoi_ky.md` mục 4 | O4 KB-03 có "18 sự kiện" | 21 dòng trong `results/RUN-01/O4_timeline.csv` |
+
+**Lưu ý, không phải lỗi:**
+
+- Tách lệnh ghép bằng biểu thức chính quy không xét dấu nháy. Một lệnh như `echo 'a;b'` sẽ bị đánh dấu là lệnh ghép trong `compound_count`, dù gốc lệnh vẫn đúng. RUN-01 không có trường hợp này.
+- `results/RUN-01/` hiện do script của TV4 sinh, còn TV2 đã có `analysis.classify` cho cùng nội dung. Nên chọn một nguồn chính cho các lượt sau, để không phải giữ hai bản quy tắc.
+
+**ISS-07: xác nhận đóng đúng.**
