@@ -1,0 +1,39 @@
+honeypot-1  | 2026-12-15T14:44:38.145568Z [cowrie.core.config#info] Reading configuration from ['etc/cowrie.cfg']
+honeypot-1  | 2026-12-15T14:44:38.295837Z [cowrie.plugin#info] Python Version 3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]
+honeypot-1  | 2026-12-15T14:44:38.295858Z [cowrie.plugin#info] Twisted Version 26.10.0
+honeypot-1  | 2026-12-15T14:44:38.295866Z [cowrie.plugin#info] Cowrie Version 3.1.6
+honeypot-1  | 2026-12-15T14:44:38.295870Z [cowrie.plugin#info] Sensor UUID: cf7c9c7e-dbf6-11f1-9d68-aa30039f2855
+honeypot-1  | 2026-12-15T14:44:38.299952Z [cowrie.core.output#info] Loaded output engine: jsonlog
+honeypot-1  | 2026-12-15T14:44:38.300885Z [twisted.scripts._twistd_unix.UnixAppLogger#info] twistd 26.10.0 (/cowrie/cowrie-env/bin/python3 3.13.5) starting up.
+honeypot-1  | 2026-12-15T14:44:38.300939Z [twisted.scripts._twistd_unix.UnixAppLogger#info] reactor class: twisted.internet.epollreactor.EPollReactor.
+honeypot-1  | 2026-12-15T14:44:38.301252Z [-] CowrieSSHFactory starting on 2222
+honeypot-1  | 2026-12-15T14:44:38.301335Z [cowrie.ssh.factory.CowrieSSHFactory#info] Starting factory <cowrie.ssh.factory.CowrieSSHFactory object at 0x766dbc355d30>
+honeypot-1  | 2026-12-15T14:44:38.385317Z [cowrie.ssh.factory.CowrieSSHFactory#info] Ready to accept SSH connections
+honeypot-1  | 2026-12-15T14:44:38.385920Z [-] HoneyPotTelnetFactory starting on 2223
+honeypot-1  | 2026-12-15T14:44:38.386114Z [cowrie.telnet.factory.HoneyPotTelnetFactory#info] Starting factory <cowrie.telnet.factory.HoneyPotTelnetFactory object at 0x766dbc356660>
+honeypot-1  | 2026-12-15T14:44:38.414172Z [cowrie.telnet.factory.HoneyPotTelnetFactory#info] Ready to accept Telnet connections
+honeypot-1  | 2026-12-15T14:45:12.915082Z [cowrie.ssh.factory.CowrieSSHFactory] No moduli, no diffie-hellman-group-exchange-sha1
+honeypot-1  | 2026-12-15T14:45:12.915444Z [cowrie.ssh.factory.CowrieSSHFactory] No moduli, no diffie-hellman-group-exchange-sha256
+honeypot-1  | 2026-12-15T14:45:12.918488Z [ssh,c1e42114bceb,192.168.239.10] New connection: 192.168.239.10:34512 (192.168.239.20:2222) [session: c1e42114bceb]
+honeypot-1  | 2026-12-15T14:45:12.921302Z [ssh,c1e42114bceb,192.168.239.10] Remote SSH version: SSH-2.0-Twisted_26.10.0
+honeypot-1  | 2026-12-15T14:45:12.922725Z [ssh,c1e42114bceb,192.168.239.10] SSH client hassh fingerprint: 4841e64394a0f8c9bd175d10ea63a6e0
+honeypot-1  | 2026-12-15T14:45:12.932302Z [ssh,c1e42114bceb,192.168.239.10] login attempt [labuser/LabOnly-2026] succeeded
+honeypot-1  | 2026-12-15T14:45:12.932550Z [HoneyPotSSHTransport,0,192.168.239.10] Initialized emulated server as architecture: linux-x64-lsb
+honeypot-1  | 2026-12-15T14:45:12.933506Z [HoneyPotSSHTransport,0,192.168.239.10] channel open
+honeypot-1  | 2026-12-15T14:45:12.934057Z [SSHChannel session (0) on SSHService b'ssh-connection' on HoneyPotSSHTransport,0,192.168.239.10] Handling pty request: b'xterm' (24, 80, 0, 0)
+honeypot-1  | 2026-12-15T14:45:13.079271Z [ssh,c1e42114bceb,192.168.239.10] Terminal Size: 80 24
+honeypot-1  | 2026-12-15T14:45:13.080256Z [SSHChannel session (0) on SSHService b'ssh-connection' on HoneyPotSSHTransport,0,192.168.239.10] requesting shell
+honeypot-1  | 2026-12-15T14:45:14.687791Z [ssh,c1e42114bceb,192.168.239.10] CMD: wget http://192.168.239.10:8000/test_kb04.txt
+honeypot-1  | 2026-12-15T14:45:14.691229Z [HoneyPotSSHTransport,0,192.168.239.10] Command found: wget http://192.168.239.10:8000/test_kb04.txt
+honeypot-1  | 2026-12-15T14:45:14.693418Z [HoneyPotSSHTransport,0,192.168.239.10] Attempt to access blocked network address
+honeypot-1  | 2026-12-15T14:45:18.125689Z [ssh,c1e42114bceb,192.168.239.10] CMD: ls -la test_kb04.txt
+honeypot-1  | 2026-12-15T14:45:18.129062Z [HoneyPotSSHTransport,0,192.168.239.10] Command found: ls -la test_kb04.txt
+honeypot-1  | 2026-12-15T14:45:20.114496Z [ssh,c1e42114bceb,192.168.239.10] CMD: exit
+honeypot-1  | 2026-12-15T14:45:20.116617Z [HoneyPotSSHTransport,0,192.168.239.10] Command found: exit 
+honeypot-1  | 2026-12-15T14:45:20.118661Z [HoneyPotSSHTransport,0,192.168.239.10] exitCode: 2
+honeypot-1  | 2026-12-15T14:45:20.123659Z [ssh,c1e42114bceb,192.168.239.10] Closing TTY Log: var/lib/cowrie/tty/5531b18102744dc897e72f251419e83e8ef7fb89941058c57f45b1437d445fc7 after 7043 milliseconds
+honeypot-1  | 2026-12-15T14:45:20.123784Z [HoneyPotSSHTransport,0,192.168.239.10] sending close 0
+honeypot-1  | 2026-12-15T14:45:20.124493Z [HoneyPotSSHTransport,0,192.168.239.10] remote close
+honeypot-1  | 2026-12-15T14:45:20.626875Z [HoneyPotSSHTransport,0,192.168.239.10] avatar labuser logging out
+honeypot-1  | 2026-12-15T14:45:20.627233Z [HoneyPotSSHTransport,0,192.168.239.10] connection lost
+honeypot-1  | 2026-12-15T14:45:20.628319Z [ssh,c1e42114bceb,192.168.239.10] Connection lost after 7708 milliseconds
