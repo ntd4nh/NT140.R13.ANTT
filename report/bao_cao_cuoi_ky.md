@@ -236,7 +236,7 @@ Mapping thể hiện **phương pháp gắn hành vi với kỹ thuật**, khôn
 | --- | --- | --- |
 | Phần viết cuối kỳ của TV2 | TV2 | Xong 2026-12-14 (`report/TV2_bao_cao_cuoi_ky.md`) |
 | Rà soát báo cáo ghép này (BG-13) | TV3 | Xong 2026-12-14 (`review/ra_soat_BG-13_bao_cao_cuoi_ky.md`) |
-| Lượt hỗn hợp để đánh giá bộ phân loại khách quan hơn | TV3 soạn và chạy; TV4 không biết trước | Dự kiến |
+| Lượt hỗn hợp để đánh giá bộ phân loại khách quan hơn | TV3 soạn và chạy; TV4 không biết trước (TV2 chạy bổ sung Docker) | Đã chạy lượt hỗn hợp 5 phiên đa hành vi + ca bẫy trên lab Docker 2026-12-15 (`evidence/luot_hon_hop_docker_2026-12-15/danh_gia_hon_hop.md`: `analysis.classify` đạt **5/5 đúng**, 0 FP, 0 FN); lượt blind test do TV3 tự soạn không có AI: tùy chọn |
 | Cài quy tắc phân loại vào `analysis/` và tự sinh security report từ `results/` | TV2 | Xong 2026-12-14 (`analysis/classify.py`, `analysis/generate_report.py`, `report/security_report.md`) |
 | KB-04 (tải tệp vô hại) để có căn cứ B4/T1105; dữ liệu tham khảo nếu giảng viên đồng ý | TV1, TV2, TV4 | Đã chạy bổ sung trên lab Docker 2026-12-15 (`evidence/kb04_docker_2026-12-15/`: `analysis.classify` gán `B4`/`T1105`, phát hiện Cowrie 3.1.6 chặn SSRF tới IP RFC1918); RUN chính thức trên VMware và dataset tham khảo: Dự kiến |
 | Thử cải thiện mồi (mục 8) và so điểm lộ trước/sau, với `config_version` mới | TV1, TV3 (TV2 chạy bổ sung Docker) | Đã thử nghiệm v1 vs v2 trên lab Docker 2026-12-15 (`evidence/cai_thien_moi_docker_2026-12-15/so_sanh_diem_lo_v1_v2.md`: khắc phục D9, D2/D5, IP của D4; D3, D6 vẫn lộ) |
